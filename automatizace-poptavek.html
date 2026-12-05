@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5NFFHHFL');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7S4MZM3EDQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-7S4MZM3EDQ');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Automatické zpracování poptávek a objednávek pro logistickou firmu — Petr Soukup</title>
+    <meta
+      name="description"
+      content="Případová studie automatizace příjmu a vytěžování přepravních poptávek a objednávek z e-mailů (PDF/DOC) do Google Sheets pomocí Google Apps Script a Claude API."
+    />
+    <meta name="theme-color" content="#0e1518" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Automatické zpracování poptávek a objednávek pro logistickou firmu" />
+    <meta
+      property="og:description"
+      content="Smysl automatizace a přehled procesů, které šetří AI pipeline nad Gmail, Google Drive, Google Sheets a Claude API."
+    />
+    <meta property="og:locale" content="cs_CZ" />
+
+    <!-- monogram ze značky: Signál plocha, „ps" v Inku -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230FB2A0'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='52' letter-spacing='-3' fill='%230E1518'%3Eps%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/home.css" />
+    <link rel="stylesheet" href="assets/article.css" />
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://petr-soukup.info/automatizace-poptavek.html#article",
+          "headline": "Automatické zpracování poptávek a objednávek pro logistickou firmu",
+          "description": "Případová studie automatizované pipeline pro zpracování e-mailových přepravních poptávek a objednávek v PDF a DOC formátech přímo do Google Sheets.",
+          "datePublished": "2026-12-05",
+          "inLanguage": "cs-CZ",
+          "author": {
+            "@type": "Person",
+            "name": "Petr Soukup",
+            "url": "https://petr-soukup.info/"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Petr Soukup",
+            "url": "https://petr-soukup.info/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://petr-soukup.info/automatizace-poptavek.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Domů",
+              "item": "https://petr-soukup.info/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Práce",
+              "item": "https://petr-soukup.info/#prace"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Automatické zpracování poptávek v logistice",
+              "item": "https://petr-soukup.info/automatizace-poptavek.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress">
+      <div class="reading-progress__bar" id="progressBar"></div>
+    </div>
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NFFHHFL"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+    <!-- Site Header -->
+    <header class="site-header">
+      <a class="logo" href="./" aria-label="Petr Soukup — domů">
+        <svg
+          class="logo__mark"
+          viewBox="0 0 96 96"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g
+            fill="none"
+            stroke="#0E1518"
+            stroke-width="9"
+            stroke-linecap="square"
+          >
+            <path d="M31 20 L9 48 L31 76" />
+            <path d="M65 20 L87 48 L65 76" />
+          </g>
+          <circle cx="48" cy="48" r="10.5" fill="#0FB2A0" />
+        </svg>
+        <span>
+          <span class="logo__name">Petr Soukup</span>
+          <span class="logo__role">E-commerce · AI · tvorba webů</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="./#prace">Práce</a>
+        <a href="./#aktuality">Aktuality</a>
+        <a href="./#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main id="obsah">
+      <!-- Article Hero Header (on-ink dark surface) -->
+      <section class="hero on-ink article-hero">
+        <div class="article-hero__inner">
+          <a href="./#prace" class="link-mono article-hero__back">← Zpět na přehled prací</a>
+
+          <ul class="hero__tags">
+            <li><span class="tag tag--signal">AI v praxi</span></li>
+            <li><span class="tag">Logistika</span></li>
+            <li><span class="tag tag--sand">Claude API</span></li>
+            <li><span class="tag tag--outline" style="border-color: var(--paper); color: var(--paper);">Google Apps Script</span></li>
+          </ul>
+
+          <h1 class="article-hero__title">
+            Automatické zpracování poptávek
+            <span class="accent">pro logistickou firmu</span>
+          </h1>
+
+          <p class="hero__lead" style="max-width: 720px; font-size: 15px; color: var(--on-ink-muted);">
+            E-mailová automatizace, která převádí příchozí přepravní poptávky a objednávky v PDF i Wordu od různých partnerů přímo do provozní tabulky v Google Sheets — bez mezivrstev a ručního přepisování.
+          </p>
+
+          <div class="article-hero__meta">
+            <div class="article-hero__author">
+              <div class="article-hero__avatar">PS</div>
+              <span>Petr Soukup</span>
+            </div>
+            <div>📂 Případová studie</div>
+            <div>🚚 Logistika &amp; spediční provoz</div>
+            <div>⏱️ 4 min čtení</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Parameters Strip (factual architecture scope, not results) -->
+      <section class="article-body" style="padding-top: 2rem; padding-bottom: 0;">
+        <div class="article-body__inner">
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-box__val">15 <span class="accent">min</span></span>
+              <span class="stat-box__label">Kontrola schránky</span>
+              <span class="stat-box__desc">Pravidelný automatický sběr příchozích poptávek a objednávek.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">4 <span class="accent">jazyky</span></span>
+              <span class="stat-box__label">CZ / EN / DE / FR</span>
+              <span class="stat-box__desc">Extrakce položek i z cizojazyčných dokumentů zahraničních partnerů.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">PDF / <span class="accent">DOC</span></span>
+              <span class="stat-box__label">Vstupní formáty</span>
+              <span class="stat-box__desc">Nativní čtení PDF a automatický převod Word příloh před vytěžením.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">0 <span class="accent">mezivrstev</span></span>
+              <span class="stat-box__label">Provozní architektura</span>
+              <span class="stat-box__desc">Běží přímo v Google Workspace bez nutnosti platit n8n či Make.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Article Content Body (Paper background) -->
+      <section class="article-body">
+        <div class="article-body__inner">
+          <p class="lede">
+            V menší či středně velké logistické firmě chodí přepravní poptávky a objednávky denně e-mailem od desítek tuzemských i zahraničních zadavatelů. Každý partner používá jinou šablonu PDF nebo Wordu, jiný jazyk i jiné značení tras — a dispečink musí vše nejdříve ručně přečíst a přepsat do evidence, než vůbec začne plánovat samotnou dopravu.
+          </p>
+
+          <div class="quote">
+            <p class="quote__text">
+              „Smyslem automatizace není nahradit dispečera, ale zbavit ho rutinního přepisování cizích formulářů do tabulky. Člověk má řešit vozidla, ceny dopravců a kapacity — ne kopírovat adresy a PSČ z příloh.“
+            </p>
+            <div class="quote__source">Záměr a filozofie řešení</div>
+          </div>
+
+          <hr />
+
+          <h2>1. Smysl automatizace</h2>
+
+          <p>
+            Hlavním cílem projektu je <strong>odbourat manuální přepisování příchozích přepravních objednávek do sdílené knihy zakázek</strong> a zároveň nenarušit zaběhnutý způsob práce dispečinku. Místo nasazování těžkopádného nového systému automatizace respektuje stávající procesy firmy v prostředí <strong>Google Workspace</strong> (Gmail, Google Drive a Google Sheets).
+          </p>
+
+          <ul>
+            <li>
+              <strong>Jednotný výstup z nejednotných vstupů:</strong> Partneři posílají poptávky v různorodých PDF formulářích i dokumentech .doc/.docx v češtině, angličtině, němčině i francouzštině. Systém z nich vytvoří čisté řádky přesně podle stávajícího mapování sloupců.
+            </li>
+            <li>
+              <strong>Žádné další integrační platformy:</strong> Řešení je postaveno čistě v <strong>Google Apps Scriptu</strong> s přímým voláním <strong>Claude API</strong>. Firma tak neplatí ani nespravuje další externí nástroje typu Make či n8n.
+            </li>
+            <li>
+              <strong>Bez zdržovací schvalovací fronty:</strong> Automatizace nezastavuje provoz čekáním na potvrzení každého řádku. Zapíše objednávku rovnou do tabulky a pole, která v době poptávky ještě nejsou známa (přiřazený dopravce, kontakt na řidiče, nákupní cena), nechá prázdná a <strong>žlutě je zvýrazní</strong> pro rychlé doplnění dispečerem.
+            </li>
+            <li>
+              <strong>Přesné zachování víceúsekových přeprav:</strong> Zpáteční jízdy nebo zakázky s více svozy v jednom dokumentu systém nerozbije do nepřehledné poznámky — automaticky je rozepíše jako samostatné navázané řádky pod stejným číslem objednávky.
+            </li>
+          </ul>
+
+          <hr />
+
+          <h2>2. Jak automatizace funguje</h2>
+
+          <p>
+            Celý proces běží automaticky na pozadí v 15minutovém intervalu nad ostrým e-mailem a je doplněn o samostatný testovací vstup z Google Drive složky pro bezpečné ladění bez zásahu do provozních dat.
+          </p>
+
+          <!-- Pipeline Architecture Grid -->
+          <div class="pipeline-grid">
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 01</span>
+              <h3 class="pipeline-step__title">Sběr &amp; self-service whitelist</h3>
+              <p class="pipeline-step__desc">
+                Časový trigger prochází příchozí e-maily podle tabulky partnerů přímo v Google Sheets (doména/e-mail, klíčové slovo v předmětu a vlastní nápověda pro AI). Přidání nového zadavatele zvládne uživatel sám bez zásahu do kódu.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 02</span>
+              <h3 class="pipeline-step__title">Převod příloh do PDF</h3>
+              <p class="pipeline-step__desc">
+                Dokumenty ve formátech .doc a .docx systém automaticky konvertuje přes Advanced Drive Service do jednotného PDF formátu, aby extrakce probíhala vždy nad spolehlivým podkladem.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 03</span>
+              <h3 class="pipeline-step__title">AI extrakce (Structured Output)</h3>
+              <p class="pipeline-step__desc">
+                Claude API (claude-haiku-4-5) čte PDF nativně bez chybového OCR mezikroku. Vynucený JSON výstup (tool_choice) vytěží data ve 4 jazycích, odfiltruje název vlastní firmy a zachová původní měnu bez nechtěných přepočtů.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 04</span>
+              <h3 class="pipeline-step__title">Rozpad vícedílných svozů</h3>
+              <p class="pipeline-step__desc">
+                Pokud jeden dokument obsahuje více nakládek a vykládek (např. jízdu tam a zpět), schéma vrátí pole samostatných svozů. Každý úsek dostane vlastní řádek se společným číslem zakázky a cenou uvedenou na prvním řádku.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 05</span>
+              <h3 class="pipeline-step__title">Idempotence &amp; ochrana zápisu</h3>
+              <p class="pipeline-step__desc">
+                Skrytý list ImportLog hlídá unikátní ID každé e-mailové zprávy (nikoliv jen celé vlákno), aby nedocházelo k duplicitám ani vynechání nových objednávek v odpovědích. Souběh jistí LockService.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 06</span>
+              <h3 class="pipeline-step__title">Číslování &amp; vizuální navigace</h3>
+              <p class="pipeline-step__desc">
+                Systém vyhledá skutečný konec evidence podle vzoru čísla objednávky, přiřadí další pořadové číslo, zapíše řádky a žlutě označí pole k doplnění při výběru dopravce (případné duplicity označí červeně).
+              </p>
+            </div>
+          </div>
+
+          <div class="article-code-block">
+            <pre>
+[ Gmail schránka (15 min) / Testovací Drive složka ]
+       │
+       ▼
+[ Whitelist v Google Sheets + Klíčová slova předmětu ] ──► Vyloučení již zpracovaných ID (ImportLog)
+       │
+       ▼
+[ Příloha .doc / .docx? ] ──(Ano)──► [ Konverze na PDF přes Drive API ]
+       │
+       ▼
+[ Claude API (claude-haiku-4-5, forced tool_choice) ]
+  ├─► Vytěžení údajů napříč 4 jazyky (CZ / EN / DE / FR)
+  ├─► Vyloučení názvů vlastní firmy ze zadavatele
+  └─► Rozpad více svozů na samostatné položky se shodným číslem zakázky
+       │
+       ▼
+[ Google Sheet „Objednávky“ ]
+  ├─► Automatické číslování a zápis za poslední validní objednávku
+  ├─► Žluté pole: údaje doplňované až při přiřazení dopravce
+  └─► Červené pole: upozornění na případnou duplicitu
+            </pre>
+          </div>
+
+          <hr />
+
+          <h2>3. Jaké procesy automatizace šetří</h2>
+
+          <p>
+            Nasazení pipeline cílí přímo na nejčastější úzká hrdla dispečerské a administrativní práce před samotným plánováním přepravy. Níže je přehled konkrétních činností, které systém přebírá za člověka:
+          </p>
+
+          <div class="article-table-wrapper">
+            <table class="article-table">
+              <thead>
+                <tr>
+                  <th>Původní manuální proces</th>
+                  <th>Co za člověka řeší automatizace</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Průběžné hlídání a třídění e-mailů</strong><br />Otevírání zpráv od partnerů a rozlišování nových objednávek v běžících vláknech.</td>
+                  <td>Automatická kontrola schránky každých 15 minut s evidencí na úrovni ID konkrétní zprávy — nová objednávka ve starém vlákně nezapadne.</td>
+                </tr>
+                <tr>
+                  <td><strong>Otevírání a převod příloh</strong><br />Ruční stahování souborů v různých formátech (PDF, Word) a luštění cizojazyčných šablon.</td>
+                  <td>Automatický převod .doc/.docx do PDF a sjednocená AI extrakce napříč českými, anglickými, německými i francouzskými dokumenty.</td>
+                </tr>
+                <tr>
+                  <td><strong>Přepisování údajů do tabulky</strong><br />Ruční kopírování adres nakládky/vykládky, termínů, cen, měn a kontaktů zadavatele.</td>
+                  <td>Strukturovaný zápis přímo do správných sloupců knihy objednávek včetně rozdělení vícedílných tras na navázané řádky.</td>
+                </tr>
+                <tr>
+                  <td><strong>Číslování zakázek a hledání duplicit</strong><br />Kontrola návaznosti číselné řady, posouvání na konec tabulky a zpětné ověřování, zda již zakázka není zapsaná.</td>
+                  <td>Bezpečná detekce posledního platného řádku podle formátu čísla objednávky, automatické navýšení řady a barevné označení případné shody.</td>
+                </tr>
+                <tr>
+                  <td><strong>Správa pravidel pro nové partnery</strong><br />Nutnost upravovat automatizační scénář nebo kód při každém novém klientovi.</td>
+                  <td>Self-service list Whitelist přímo v Google Sheets — uživatel sám doplní doménu, klíčové slovo či specifický hint pro AI.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Co zůstává na dispečerovi</h3>
+
+          <p>
+            Místo mechanického zadávání dat z příloh se práce člověka zužuje na odborné kroky s přidanou hodnotou:
+          </p>
+
+          <ul>
+            <li>
+              <strong>Přiřazení subdodavatele a ceny:</strong> V tabulce už má připravený kompletní záznam poptávky a doplňuje pouze žlutě označené buňky (konkrétní dopravce, kontakt, domluvená cena přepravy).
+            </li>
+            <li>
+              <strong>Řešení výjimek:</strong> Pokud dorazí nestandardní dokument nebo podezření na duplicitu, systém na situaci upozorní e-mailem či barevným označením řádku.
+            </li>
+          </ul>
+
+          <div class="quote">
+            <p class="quote__text" style="font-family: var(--font-sans); font-style: normal; font-size: 1.05rem; line-height: 1.65;">
+              <strong>Poznámka ke stavu projektu:</strong> Pipeline je technicky zprovozněna a odladěna na reálných dokumentech partnerů včetně testovacího režimu nad Google Drive. V této případové studii záměrně neuvádíme dlouhodobé vyhodnocené výsledky ani procentuální úspory — ty budou předmětem vyhodnocení až po delším ostrém provozu.
+            </p>
+            <div class="quote__source">Aktuální stav · Bez vyhodnocených provozních metrik</div>
+          </div>
+
+          <!-- Call to Action Box -->
+          <div class="cta-box">
+            <span class="eyebrow" style="color: var(--signal);">Automatizace v praxi</span>
+            <h3>Řešíte ruční přepisování poptávek nebo objednávek z e-mailů?</h3>
+            <p>
+              Navrhnu a postavím podobné řešení přímo nad nástroji, které už ve firmě používáte — bez zbytečných licencí a s důrazem na spolehlivost v každodenním provozu.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px;">
+              <a class="btn btn--primary" href="mailto:petrsoukup@outlook.com">Napište mi nezávazně</a>
+              <a class="btn btn--secondary" href="./#prace">Další práce</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer on-ink" id="kontakt">
+      <div class="site-footer__inner">
+        <div>
+          <span class="logo">
+            <svg
+              class="logo__mark"
+              viewBox="0 0 96 96"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g
+                fill="none"
+                stroke="#F4F2EC"
+                stroke-width="9"
+                stroke-linecap="square"
+              >
+                <path d="M31 20 L9 48 L31 76" />
+                <path d="M65 20 L87 48 L65 76" />
+              </g>
+              <circle cx="48" cy="48" r="10.5" fill="#0FB2A0" />
+            </svg>
+            <span>
+              <span class="logo__name">Petr Soukup</span>
+              <span class="logo__role">E-commerce · AI · tvorba webů</span>
+            </span>
+          </span>
+        </div>
+
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <ul class="site-footer__contact">
+            <li><a href="mailto:petrsoukup@outlook.com">petrsoukup@outlook.com</a></li>
+            <li>petr-soukup.info</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© 2026 Petr Soukup</span>
+        <span>Design systém Signál v1.0</span>
+      </div>
+    </footer>
+
+    <!-- Reading Progress Script -->
+    <script>
+      window.addEventListener('scroll', function () {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        const bar = document.getElementById('progressBar');
+        if (bar) {
+          bar.style.width = scrolled + '%';
+        }
+      });
+    </script>
+  </body>
+</html>

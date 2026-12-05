@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5NFFHHFL');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7S4MZM3EDQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-7S4MZM3EDQ');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Osobní AI asistent JARVIS — ranní textový i hlasový briefing — Petr Soukup</title>
+    <meta
+      name="description"
+      content="Případová studie osobního AI asistenta JARVIS: modulární Python runtime s detekcí kolizí v kalendáři, prioritizací e-mailů k vyřízení a českou hlasovou syntézou přes ElevenLabs."
+    />
+    <meta name="theme-color" content="#0e1518" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Osobní AI asistent JARVIS — ranní textový i hlasový briefing" />
+    <meta
+      property="og:description"
+      content="Architektura modulárního AI asistenta s přísným read-only přístupem, filtrací doručené pošty, detekcí časových kolizí a hlasovým výstupem v češtině."
+    />
+    <meta property="og:locale" content="cs_CZ" />
+
+    <!-- monogram ze značky: Signál plocha, „ps" v Inku -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230FB2A0'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='52' letter-spacing='-3' fill='%230E1518'%3Eps%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/home.css" />
+    <link rel="stylesheet" href="assets/article.css" />
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://petr-soukup.info/osobni-ai-asistent.html#article",
+          "headline": "Osobní AI asistent JARVIS — ranní textový i hlasový briefing",
+          "description": "Případová studie modulárního osobního AI asistenta v Pythonu pro ranní přehled kalendáře, třídění e-mailů a českou hlasovou syntézu přes ElevenLabs.",
+          "datePublished": "2026-12-05",
+          "inLanguage": "cs-CZ",
+          "author": {
+            "@type": "Person",
+            "name": "Petr Soukup",
+            "url": "https://petr-soukup.info/"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Petr Soukup",
+            "url": "https://petr-soukup.info/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://petr-soukup.info/osobni-ai-asistent.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Domů",
+              "item": "https://petr-soukup.info/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Práce",
+              "item": "https://petr-soukup.info/#prace"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Osobní AI asistent JARVIS",
+              "item": "https://petr-soukup.info/osobni-ai-asistent.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress">
+      <div class="reading-progress__bar" id="progressBar"></div>
+    </div>
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NFFHHFL"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+    <!-- Site Header -->
+    <header class="site-header">
+      <a class="logo" href="./" aria-label="Petr Soukup — domů">
+        <svg
+          class="logo__mark"
+          viewBox="0 0 96 96"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g
+            fill="none"
+            stroke="#0E1518"
+            stroke-width="9"
+            stroke-linecap="square"
+          >
+            <path d="M31 20 L9 48 L31 76" />
+            <path d="M65 20 L87 48 L65 76" />
+          </g>
+          <circle cx="48" cy="48" r="10.5" fill="#0FB2A0" />
+        </svg>
+        <span>
+          <span class="logo__name">Petr Soukup</span>
+          <span class="logo__role">E-commerce · AI · tvorba webů</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="./#prace">Práce</a>
+        <a href="./#aktuality">Aktuality</a>
+        <a href="./#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main id="obsah">
+      <!-- Article Hero Header (on-ink dark surface) -->
+      <section class="hero on-ink article-hero">
+        <div class="article-hero__inner">
+          <a href="./#prace" class="link-mono article-hero__back">← Zpět na přehled prací</a>
+
+          <ul class="hero__tags">
+            <li><span class="tag tag--signal">AI v praxi</span></li>
+            <li><span class="tag">Python &amp; CLI</span></li>
+            <li><span class="tag tag--sand">ElevenLabs TTS</span></li>
+            <li><span class="tag tag--outline" style="border-color: var(--paper); color: var(--paper);">AI OS / JARVIS</span></li>
+          </ul>
+
+          <h1 class="article-hero__title">
+            Osobní AI asistent JARVIS
+            <span class="accent">pro ranní textový i hlasový briefing</span>
+          </h1>
+
+          <p class="hero__lead" style="max-width: 720px; font-size: 15px; color: var(--on-ink-muted);">
+            Modulární Python asistent navržený pro každodenní ranní přehled: agreguje události z kalendáře, odhaluje časové kolize, vytřídí e-maily čekající na reakci a výsledné shrnutí přečte přirozenou češtinou.
+          </p>
+
+          <div class="article-hero__meta">
+            <div class="article-hero__author">
+              <div class="article-hero__avatar">PS</div>
+              <span>Petr Soukup</span>
+            </div>
+            <div>📂 Případová studie</div>
+            <div>🔒 Striktně read-only MVP</div>
+            <div>⏱️ 4 min čtení</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Parameters Strip -->
+      <section class="article-body" style="padding-top: 2rem; padding-bottom: 0;">
+        <div class="article-body__inner">
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-box__val">Read-<span class="accent">only</span></span>
+              <span class="stat-box__label">Bezpečnostní model</span>
+              <span class="stat-box__desc">Asistent nikdy samostatně neposílá e-maily ani neupravuje schůzky.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">2 <span class="accent">výstupy</span></span>
+              <span class="stat-box__label">Markdown + Hlas</span>
+              <span class="stat-box__desc">Z jednoho datového kontextu vzniká textový report i mluvený scénář.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">CZ <span class="accent">TTS</span></span>
+              <span class="stat-box__label">ElevenLabs + Fallback</span>
+              <span class="stat-box__desc">Česká syntéza řeči s počítadlem znaků a tichou zálohou při výpadku.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">5 / <span class="accent">5</span></span>
+              <span class="stat-box__label">Testy MVP sady</span>
+              <span class="stat-box__desc">Ověřeno unit testy pro běžný den, kolize, prázdný den, filtry i fallback.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Article Content Body (Paper background) -->
+      <section class="article-body">
+        <div class="article-body__inner">
+          <p class="lede">
+            Ráno ještě před prvním pracovním hovorem potřebujete vědět dvě věci: co vás dnes čeká v kalendáři (a jestli se dvě schůzky nekryjí) a které zprávy v doručené poště skutečně čekají na vaši odpověď. Projekt AI OS / JARVIS vznikl jako lehký, bezpečný základ osobního asistenta, který tohle ráno vyřeší za vás — v textu i hlasem.
+          </p>
+
+          <div class="quote">
+            <p class="quote__text">
+              „Osobní AI asistent nemá být černá skříňka s neomezenými právy. Musí být předvídatelný, mít oddělené zdroje dat, hlídat si náklady a v případě výpadku hlasové služby bez zaváhání doručit alespoň čistý text.“
+            </p>
+            <div class="quote__source">Architektonický princip projektu JARVIS</div>
+          </div>
+
+          <hr />
+
+          <h2>1. Smysl projektu a návrhová rozhodnutí</h2>
+
+          <p>
+            Většina uživatelů využívá AI reaktivně až ve chvíli, kdy otevře chatovací okno. Cílem projektu <strong>AI-OS JARVIS</strong> bylo postavit vlastní modulární runtime v Pythonu na Linuxu, který připraví <strong>strukturovaný ranní briefing</strong> na jedno spuštění CLI příkazu — a architektonicky počítá s napojením na MCP servery či plánované spouštění.
+          </p>
+
+          <ul>
+            <li>
+              <strong>Striktně čtecí přístup (read-only):</strong> Asistent má výhradně čtecí oprávnění ke kalendáři a poště. Tím se eliminuje riziko, že by autonomně odeslal nechtěnou odpověď nebo posunul schůzku.
+            </li>
+            <li>
+              <strong>Odlišení „přečteno“ vs. „vyřešeno“:</strong> Běžná chyba poštovních přehledů je sledovat pouze nepřečtené zprávy. JARVIS vyhodnocuje, zda bylo na vlákno odpovězeno — upozorní tak i na e-mail, který jste včera otevřeli, ale zatím na něj nezareagovali.
+            </li>
+            <li>
+              <strong>Graceful degradation u hlasu:</strong> Hlasová syntéza přes ElevenLabs je postavená jako volitelná nadstavba s kontrolou spotřebovaných znaků. Pokud chybí API klíč, vyčerpá se kredit nebo vypadne síť, skript nespadne — textový briefing zůstává vždy 100% dostupný.
+            </li>
+            <li>
+              <strong>Čisté oddělení rozhraní a dat:</strong> Poskytovatelé kalendáře i e-mailu jsou navrženi jako abstraktní vrstvy (CalendarProvider, EmailProvider), takže stejná logika zpracování běží jak nad testovacími scénáři, tak po připojení živého Google Calendar a Gmailu.
+            </li>
+          </ul>
+
+          <hr />
+
+          <h2>2. Jak asistent funguje (Architektura MVP)</h2>
+
+          <p>
+            Vstupním bodem je CLI rozhraní (spustitelné ručně i z časovače), které orchestruje sběr dat, analytická pravidla a generování obou výstupních formátů.
+          </p>
+
+          <!-- Pipeline Architecture Grid -->
+          <div class="pipeline-grid">
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 01</span>
+              <h3 class="pipeline-step__title">Načtení denního programu</h3>
+              <p class="pipeline-step__desc">
+                Modul calendar_provider načte všechny události pro cílové datum v časové zóně Europe/Prague včetně času, místa konání a rozlišení celodenních bloků.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 02</span>
+              <h3 class="pipeline-step__title">Detekce časových kolizí</h3>
+              <p class="pipeline-step__desc">
+                Algoritmus seřadí časované schůzky a zkontroluje překryvy (začátek další události před koncem předchozí). Na případné kolize upozorní jak v textu, tak v mluveném přehledu.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 03</span>
+              <h3 class="pipeline-step__title">Třídění akčních e-mailů</h3>
+              <p class="pipeline-step__desc">
+                Modul email_provider vyřadí již zodpovězená vlákna a automatické odesílatele (noreply, newslettery, systémové notifikace). Ponechá jen zprávy vyžadující lidskou reakci.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 04</span>
+              <h3 class="pipeline-step__title">Markdown ranní přehled</h3>
+              <p class="pipeline-step__desc">
+                MorningBriefService sestaví přehledný český dokument s časovou osou dne, výstrahou kolizí a seznamem zpráv včetně odesílatele, shrnutí a přímého odkazu.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 05</span>
+              <h3 class="pipeline-step__title">Scénář pro mluvené slovo</h3>
+              <p class="pipeline-step__desc">
+                Souběžně vzniká přirozený český text uzpůsobený poslechu — počet událostí, první bod dne, upozornění na případnou kolizi a nejdůležitější e-mail k vyřízení.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">KROK 06</span>
+              <h3 class="pipeline-step__title">ElevenLabs TTS &amp; kontrola nákladů</h3>
+              <p class="pipeline-step__desc">
+                VoiceSynthesizer převede scénář do MP3 pomocí modelu eleven_multilingual_v2, započítá spotřebu znaků a při chybě (401/402/429) bezpečně přepne na tichý režim.
+              </p>
+            </div>
+          </div>
+
+          <div class="article-code-block">
+            <pre>
+[ CLI: python -m assistant.cli brief (--date / --voice / --sample) ]
+       │
+       ├──► [ CalendarProvider (Europe/Prague) ] ──► [ Detekce časových kolizí ]
+       │
+       └──► [ EmailProvider (Read-only) ] ─────────► [ Filtr: nezodpovězené & ne-automaty ]
+                                                              │
+                                                              ▼
+                                            [ MorningBriefService ]
+                                              ├─► Markdown report (přehled + odkazy)
+                                              └─► Mluvený scénář v češtině
+                                                      │
+                                                      ▼
+                                            [ VoiceSynthesizer (ElevenLabs) ]
+                                              ├─► HTTP 200 ──► MP3 audio + záznam znaků
+                                              └─► Fallback ──► Textový brief zůstává zachován
+            </pre>
+          </div>
+
+          <hr />
+
+          <h2>3. Co asistent řeší v každodenním provozu</h2>
+
+          <p>
+            Místo ručního otevírání několika aplikací hned po probuzení nebo po příchodu k počítači sdružuje JARVIS ranní orientaci do jediného přehledu.
+          </p>
+
+          <div class="article-table-wrapper">
+            <table class="article-table">
+              <thead>
+                <tr>
+                  <th>Ranní rutina bez asistenta</th>
+                  <th>Řešení v rámci JARVIS MVP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kontrola denního kalendáře</strong><br />Ruční prohlížení časů schůzek a hledání nechtěných souběhů v různých blocích.</td>
+                  <td>Automatický výpis událostí v zóně Europe/Prague s okamžitým zvýrazněním každé časové kolize.</td>
+                </tr>
+                <tr>
+                  <td><strong>Probírání doručené pošty</strong><br />Přeskakování mezi notifikacemi z nástrojů, newslettery a zprávami, které už jsou dávno vyřešené.</td>
+                  <td>Filtrování automatických adres a uzavřených vláken — ve výpisu zůstanou pouze zprávy čekající na reakci (včetně již přečtených).</td>
+                </tr>
+                <tr>
+                  <td><strong>Dohledávání kontextu</strong><br />Otevírání jednotlivých e-mailů jen kvůli zjištění, co odesílatel potřebuje.</td>
+                  <td>Každá položka obsahuje jméno odesílatele, předmět, důvod reakce, krátké shrnutí i přímý odkaz do schránky.</td>
+                </tr>
+                <tr>
+                  <td><strong>Orientace bez obrazovky</strong><br />Nutnost sedět u monitoru a číst všechny přehledy ručně.</td>
+                  <td>Krátký hlasový briefing v češtině vygenerovaný do MP3 pro rychlý poslech během ranní přípravy.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Bezpečnost a ověření kvality</h3>
+
+          <ul>
+            <li>
+              <strong>Správa tajných klíčů mimo kód:</strong> Konfigurace i API klíče jsou odděleny v lokálním souboru prostředí podle vzoru .env.example a nikdy nejsou součástí repozitáře.
+            </li>
+            <li>
+              <strong>Reproducibilní prostředí a testy:</strong> Součástí projektu je instalační skript install.sh pro Linux a testovací sada pytest (5 ze 5 testů úspěšných: běžný den, detekce kolizí, prázdný den, filtrace e-mailů i fallback bez klíče ElevenLabs).
+            </li>
+            <li>
+              <strong>Připravenost na další rozvoj:</strong> Oddělená architektura umožňuje plynule vyměnit testovací providery za živé konektory (Gmail / Google Calendar MCP) bez zásahu do samotné logiky briefingu.
+            </li>
+          </ul>
+
+          <!-- Call to Action Box -->
+          <div class="cta-box">
+            <span class="eyebrow" style="color: var(--signal);">AI asistenti na míru</span>
+            <h3>Zajímá vás vlastní AI asistent propojený s vašimi nástroji?</h3>
+            <p>
+              Navrhuji praktické AI asistenty i automatizace s důrazem na bezpečnost dat, kontrolu nákladů a spolehlivost v reálném nasazení.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px;">
+              <a class="btn btn--primary" href="mailto:petrsoukup@outlook.com">Napište mi nezávazně</a>
+              <a class="btn btn--secondary" href="./#prace">Další práce</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer on-ink" id="kontakt">
+      <div class="site-footer__inner">
+        <div>
+          <span class="logo">
+            <svg
+              class="logo__mark"
+              viewBox="0 0 96 96"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g
+                fill="none"
+                stroke="#F4F2EC"
+                stroke-width="9"
+                stroke-linecap="square"
+              >
+                <path d="M31 20 L9 48 L31 76" />
+                <path d="M65 20 L87 48 L65 76" />
+              </g>
+              <circle cx="48" cy="48" r="10.5" fill="#0FB2A0" />
+            </svg>
+            <span>
+              <span class="logo__name">Petr Soukup</span>
+              <span class="logo__role">E-commerce · AI · tvorba webů</span>
+            </span>
+          </span>
+        </div>
+
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <ul class="site-footer__contact">
+            <li><a href="mailto:petrsoukup@outlook.com">petrsoukup@outlook.com</a></li>
+            <li>petr-soukup.info</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© 2026 Petr Soukup</span>
+        <span>Design systém Signál v1.0</span>
+      </div>
+    </footer>
+
+    <!-- Reading Progress Script -->
+    <script>
+      window.addEventListener('scroll', function () {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        const bar = document.getElementById('progressBar');
+        if (bar) {
+          bar.style.width = scrolled + '%';
+        }
+      });
+    </script>
+  </body>
+</html>

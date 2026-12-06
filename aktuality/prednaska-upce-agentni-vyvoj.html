@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5NFFHHFL');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7S4MZM3EDQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-7S4MZM3EDQ');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Přednáška na UPCE: Od B2B Marketplace k agentnímu vývoji — Petr Soukup</title>
+    <meta
+      name="description"
+      content="Shrnutí přednášky pro studenty FEI a FES Univerzity Pardubice: jak B2B marketplace AVAplace řeší enterprise integrace a jak AI mění roli Product Ownera směrem k agentnímu vývoji."
+    />
+    <meta name="theme-color" content="#0e1518" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Přednáška na UPCE: Od B2B Marketplace k agentnímu vývoji" />
+    <meta
+      property="og:description"
+      content="Jak AI mění roli Product Ownera a vývoj enterprise softwaru — přednáška pro studenty Univerzity Pardubice včetně živé ukázky agentního workflow a nabídky témat závěrečných prací."
+    />
+    <meta property="og:locale" content="cs_CZ" />
+
+    <!-- monogram ze značky: Signál plocha, „ps" v Inku -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230FB2A0'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='52' letter-spacing='-3' fill='%230E1518'%3Eps%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/home.css" />
+    <link rel="stylesheet" href="../assets/article.css" />
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "NewsArticle",
+          "@id": "https://petr-soukup.info/aktuality/prednaska-upce-agentni-vyvoj.html#article",
+          "headline": "Přednáška na UPCE: Od B2B Marketplace k agentnímu vývoji",
+          "description": "Shrnutí přednášky pro studenty FEI a FES Univerzity Pardubice o B2B marketplace AVAplace, transformaci role Product Ownera a agentním vývoji pomocí protokolu PACT.",
+          "datePublished": "2026-12-06",
+          "inLanguage": "cs-CZ",
+          "author": {
+            "@type": "Person",
+            "name": "Petr Soukup",
+            "url": "https://petr-soukup.info/"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Petr Soukup",
+            "url": "https://petr-soukup.info/"
+          },
+          "articleSection": "Přednáška"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://petr-soukup.info/aktuality/prednaska-upce-agentni-vyvoj.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Domů",
+              "item": "https://petr-soukup.info/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Aktuality",
+              "item": "https://petr-soukup.info/#aktuality"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Přednáška na UPCE",
+              "item": "https://petr-soukup.info/aktuality/prednaska-upce-agentni-vyvoj.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress">
+      <div class="reading-progress__bar" id="progressBar"></div>
+    </div>
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NFFHHFL"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+    <!-- Site Header -->
+    <header class="site-header">
+      <a class="logo" href="../" aria-label="Petr Soukup — domů">
+        <svg
+          class="logo__mark"
+          viewBox="0 0 96 96"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g
+            fill="none"
+            stroke="#0E1518"
+            stroke-width="9"
+            stroke-linecap="square"
+          >
+            <path d="M31 20 L9 48 L31 76" />
+            <path d="M65 20 L87 48 L65 76" />
+          </g>
+          <circle cx="48" cy="48" r="10.5" fill="#0FB2A0" />
+        </svg>
+        <span>
+          <span class="logo__name">Petr Soukup</span>
+          <span class="logo__role">E-commerce · AI · tvorba webů</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="../#prace">Práce</a>
+        <a href="../#aktuality">Aktuality</a>
+        <a href="../#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main id="obsah">
+      <!-- Article Hero Header -->
+      <section class="hero on-ink article-hero">
+        <div class="article-hero__inner">
+          <a href="../#aktuality" class="link-mono article-hero__back">← Zpět na aktuality</a>
+
+          <ul class="hero__tags">
+            <li><span class="tag tag--signal">Přednáška</span></li>
+            <li><span class="tag">UPCE · FEI &amp; FES</span></li>
+            <li><span class="tag tag--sand">Agentní vývoj</span></li>
+            <li><span class="tag tag--outline" style="border-color: var(--paper); color: var(--paper);">B2B Marketplace</span></li>
+          </ul>
+
+          <h1 class="article-hero__title">
+            Přednáška na Univerzitě Pardubice:
+            <span class="accent">Od B2B Marketplace k agentnímu vývoji</span>
+          </h1>
+
+          <p class="hero__lead" style="max-width: 720px; font-size: 15px; color: var(--on-ink-muted);">
+            Jak AI mění roli Product Ownera a vývoj enterprise softwaru. Praktický pohled z prostředí Asseco Solutions a platformy AVAplace pro studenty Fakulty elektrotechniky a informatiky i Fakulty ekonomicko-správní UPCE.
+          </p>
+
+          <div class="article-hero__meta">
+            <div class="article-hero__author">
+              <div class="article-hero__avatar">PS</div>
+              <span>Petr Soukup</span>
+            </div>
+            <div>🎓 Univerzita Pardubice (UPCE)</div>
+            <div>📅 06. 12. 2026</div>
+            <div>⏱️ 60 min + Q&amp;A</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Highlights Strip -->
+      <section class="article-body" style="padding-top: 2rem; padding-bottom: 0;">
+        <div class="article-body__inner">
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-box__val">4 <span class="accent">pilíře</span></span>
+              <span class="stat-box__label">Osnova přednášky</span>
+              <span class="stat-box__desc">AVAplace, tradiční PO, agentní vývoj PACT a spolupráce se studenty.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">24 <span class="accent">slidů</span></span>
+              <span class="stat-box__label">Struktura decku</span>
+              <span class="stat-box__desc">Vizuální srovnání, reálné integrační toky a živá ukázka workflow.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">FEI + <span class="accent">FES</span></span>
+              <span class="stat-box__label">Cílové fakulty</span>
+              <span class="stat-box__desc">Softwarové inženýrství, aplikovaná informatika a business IT.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__val">4 <span class="accent">témata</span></span>
+              <span class="stat-box__label">Závěrečné práce</span>
+              <span class="stat-box__desc">Nabídka bakalářek, diplomek i placených stáží pro studenty UPCE.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Article Body -->
+      <section class="article-body">
+        <div class="article-body__inner">
+          <p class="lede">
+            Cílem přednášky pro studenty Univerzity Pardubice je ukázat bez učebnicových klišé, jak vypadá současná praxe v enterprise vývoji: jak se staví moderní B2B cloudový ekosystém nad robustními ERP systémy a proč umělá inteligence zásadně mění každodenní práci Product Ownera i vývojových týmů.
+          </p>
+
+          <div class="quote">
+            <p class="quote__text">
+              „Role Product Ownera se posouvá od zapisovatele ticketů a oběti nekonečných meetingů k systémovému architektovi a dirigentovi autonomních AI agentů.“
+            </p>
+            <div class="quote__source">Hlavní teze přednášky · UPCE</div>
+          </div>
+
+          <hr />
+
+          <h2>1. Čtyři hlavní pilíře přednášky</h2>
+
+          <p>
+            Celá prezentace o rozsahu 50–60 minut (plus prostor pro otevřenou diskusi Q&amp;A) propojuje byznysový kontext, architekturu a reálnou ukázku práce s AI nástroji:
+          </p>
+
+          <div class="pipeline-grid">
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">PILÍŘ 01</span>
+              <h3 class="pipeline-step__title">B2B Marketplace AVAplace</h3>
+              <p class="pipeline-step__desc">
+                Jak v Asseco Solutions CZ řešíme problém tzv. spaghetti integrací u ERP rodiny HELIOS (Inuvio, Nephrite). Jednotné IAM, předplatné, self-billing a API napojení aplikací (BankApp, E-link/Peppol, Advanto, Pinya HR, APIS Docházka).
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">PILÍŘ 02</span>
+              <h3 class="pipeline-step__title">Starý svět Product Ownera</h3>
+              <p class="pipeline-step__desc">
+                Otevřený pohled na tradiční agilní vývoj bez AI: „lidský router“, tichá pošta mezi stakeholdery a vývojem, asynchronní čekání na specifikace a ztráta času v rutinní administrativě backlogu.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">PILÍŘ 03</span>
+              <h3 class="pipeline-step__title">Agentní vývoj &amp; protokol PACT</h3>
+              <p class="pipeline-step__desc">
+                Přechod od manuálního ticketingu k orchestraci specializovaných rolí agentů (orchestrator, researcher, coder, reviewer) napojených přes Linear MCP server — včetně ukázky průchodu od zadání k otestovanému kódu.
+              </p>
+            </div>
+
+            <div class="pipeline-step">
+              <span class="pipeline-step__num">PILÍŘ 04</span>
+              <h3 class="pipeline-step__title">Spolupráce pro studenty UPCE</h3>
+              <p class="pipeline-step__desc">
+                Konkrétní nabídka témat závěrečných prací s daty z praxe, placené stáže s vazbou na královéhradeckou pobočku (15 minut vlakem z Pardubic) i hybridní spolupráce.
+              </p>
+            </div>
+          </div>
+
+          <hr />
+
+          <h2>2. Ukázka posunu: Starý svět vs. Agentní workflow</h2>
+
+          <p>
+            Studenti během přednášky vidí nejen teoretické rozdíly, ale i interaktivní simulaci agentního běhu a rozpad reálného pracovního dne Product Ownera:
+          </p>
+
+          <div class="article-table-wrapper">
+            <table class="article-table">
+              <thead>
+                <tr>
+                  <th>Oblast práce</th>
+                  <th>Tradiční přístup bez AI</th>
+                  <th>Programatický agentní vývoj (PACT)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tvorba zadání</strong></td>
+                  <td>Ruční psaní user stories a přepisování kontextu do Jira / Confluence.</td>
+                  <td>Strukturovaná specifikace napojená přímo přes MCP na kontext repozitáře a domény.</td>
+                </tr>
+                <tr>
+                  <td><strong>Předávání mezi rolemi</strong></td>
+                  <td>Tichá pošta a čekání v komunikačních kanálech mezi PO, UX, vývojem a QA.</td>
+                  <td>Atomické předávání kontextu (Handoff) mezi specializovanými rolemi agentů.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ověření výstupu</strong></td>
+                  <td>Dlouhé sprintové cykly a pozdní odhalení nedorozumění při review.</td>
+                  <td>Rychlé prototypování, automatizované testy a průběžná kontrola proti akceptačním kritériím.</td>
+                </tr>
+                <tr>
+                  <td><strong>Role člověka</strong></td>
+                  <td>Operativní koordinace a přeposílání informací („lidský router“).</td>
+                  <td>Architektura řešení, rozhodování o prioritách, bezpečnost a řízení kvality.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <hr />
+
+          <h2>3. Témata prací a příležitosti pro studenty</h2>
+
+          <p>
+            Součástí přednášky je také katalog témat pro bakalářské a diplomové práce na FEI a FES UPCE zaměřených na technologie, které se reálně používají při stavbě AVAplace:
+          </p>
+
+          <ul>
+            <li><strong>Multi-agentní orchestrace a PACT workflow:</strong> návrh stavového automatu, MCP integrací a ochranných mechanismů (guardrails) nad podnikovými procesy.</li>
+            <li><strong>Moderní cloudové IAM (Zitadel):</strong> architektura a Proof of Concept migrace identity pro B2B marketplace s podporou OAuth 2.1, OIDC a Passkeys.</li>
+            <li><strong>AI párování plateb a automatizace fakturace:</strong> vytěžování a validace účetních dokladů v ekosystému backoffice služeb.</li>
+            <li><strong>B2B microfrontendy v Angular 21:</strong> škálovatelný frontend pro více nezávislých týmů a aplikací v jednotném portálu.</li>
+          </ul>
+
+          <!-- Call to Action Box -->
+          <div class="cta-box">
+            <span class="eyebrow" style="color: var(--signal);">Spolupráce &amp; přednášky</span>
+            <h3>Studujete na UPCE nebo vás zajímá agentní vývoj v praxi?</h3>
+            <p>
+              Pokud vás téma přednášky zaujalo, zajímají vás stáže, konzultace závěrečné práce nebo praktické nasazení AI workflow ve firmě, ozvěte se přímo e-mailem.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px;">
+              <a class="btn btn--primary" href="mailto:petr@petr-soukup.cz">Napište mi e-mail</a>
+              <a class="btn btn--secondary" href="../#aktuality">Další aktuality</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer on-ink" id="kontakt">
+      <div class="site-footer__inner">
+        <div>
+          <span class="logo">
+            <svg
+              class="logo__mark"
+              viewBox="0 0 96 96"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g
+                fill="none"
+                stroke="#F4F2EC"
+                stroke-width="9"
+                stroke-linecap="square"
+              >
+                <path d="M31 20 L9 48 L31 76" />
+                <path d="M65 20 L87 48 L65 76" />
+              </g>
+              <circle cx="48" cy="48" r="10.5" fill="#0FB2A0" />
+            </svg>
+            <span>
+              <span class="logo__name">Petr Soukup</span>
+              <span class="logo__role">E-commerce · AI · tvorba webů</span>
+            </span>
+          </span>
+        </div>
+
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <ul class="site-footer__contact">
+            <li><a href="mailto:petr@petr-soukup.cz">petr@petr-soukup.cz</a></li>
+            <li>petr-soukup.info</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© 2026 Petr Soukup</span>
+        <span>Design systém Signál v1.0</span>
+      </div>
+    </footer>
+
+    <!-- Reading Progress Script -->
+    <script>
+      window.addEventListener('scroll', function () {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        const bar = document.getElementById('progressBar');
+        if (bar) {
+          bar.style.width = scrolled + '%';
+        }
+      });
+    </script>
+  </body>
+</html>

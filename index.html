@@ -136,6 +136,25 @@
               "position": 3,
               "item": {
                 "@type": "NewsArticle",
+                "headline": "Osobní AI asistent běžící 24/7: Domácí mini server vs. cloudové VPS",
+                "description": "Srovnání a architektura pro provoz neustále běžícího AI asistenta (Intel N100, Mac Mini, Hetzner VPS a hybridní síť přes Tailscale).",
+                "datePublished": "2026-08-05",
+                "url": "https://petr-soukup.info/aktuality/osobni-ai-asistent-247.html",
+                "inLanguage": "cs-CZ",
+                "author": {
+                  "@id": "https://petr-soukup.info/#author"
+                },
+                "publisher": {
+                  "@id": "https://petr-soukup.info/#author"
+                },
+                "articleSection": "AI v praxi"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "NewsArticle",
                 "headline": "Přednáška o praktické implementaci AI nástrojů v e-commerce",
                 "description": "Jak využít umělou inteligenci pro automatizaci každodenních procesů v e-shopu bez nutnosti složitého kódování.",
                 "datePublished": "2026-08-05",
@@ -151,7 +170,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 4,
+              "position": 5,
               "item": {
                 "@type": "NewsArticle",
                 "headline": "Nový design systém Signál v1.0 pro osobní projekty",
@@ -169,7 +188,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 5,
+              "position": 6,
               "item": {
                 "@type": "NewsArticle",
                 "headline": "Srovnání e-commerce platforem Fénix vs. eE 2.0 publikováno",
@@ -391,8 +410,8 @@
             <span class="section-head__note">krátké postřehy, články a aktualizace</span>
           </div>
 
-          <div class="news__grid">
-            <article class="card news-card">
+          <div class="news__grid" id="aktuality-grid">
+            <a class="card news-card" href="clanky/ai-v-kancelari/">
               <div class="news-card__meta">
                 <time class="card__date" datetime="2026-12-13">13. 12. 2026</time>
                 <span class="tag tag--signal">Příručka · AI v praxi</span>
@@ -401,10 +420,10 @@
               <p class="card__desc">
                 Nová případová studie a stažitelná 18stránková PDF příručka ukazující systematické nasazení AI v administrativě pomocí kontextu PACT a řízených rolí agentů.
               </p>
-              <a class="link-mono news-card__cue" href="clanky/ai-v-kancelari/">číst více →</a>
-            </article>
+              <span class="link-mono news-card__cue">číst více →</span>
+            </a>
 
-            <article class="card news-card">
+            <a class="card news-card" href="aktuality/prednaska-upce-agentni-vyvoj.html">
               <div class="news-card__meta">
                 <time class="card__date" datetime="2026-12-06">06. 12. 2026</time>
                 <span class="tag tag--signal">Přednáška · UPCE</span>
@@ -413,10 +432,22 @@
               <p class="card__desc">
                 Jak AI mění roli Product Ownera a vývoj enterprise softwaru na příkladu platformy AVAplace a workflow PACT. Shrnutí pro studenty FEI a FES UPCE včetně nabídky stáží a závěrečných prací.
               </p>
-              <a class="link-mono news-card__cue" href="aktuality/prednaska-upce-agentni-vyvoj.html">číst více →</a>
-            </article>
+              <span class="link-mono news-card__cue">číst více →</span>
+            </a>
 
-            <article class="card news-card">
+            <a class="card news-card" href="aktuality/osobni-ai-asistent-247.html">
+              <div class="news-card__meta">
+                <time class="card__date" datetime="2026-08-05">05. 08. 2026</time>
+                <span class="tag tag--signal">AI v praxi</span>
+              </div>
+              <h3 class="card__title">Osobní AI asistent běžící 24/7: Domácí mini server vs. cloudové VPS</h3>
+              <p class="card__desc">
+                Srovnání a architektura pro provoz neustále běžícího AI asistenta — domácí mini server (Intel N100, Mac Mini), cloudové VPS i hybridní model přes Tailscale.
+              </p>
+              <span class="link-mono news-card__cue">číst článek →</span>
+            </a>
+
+            <a class="card news-card" href="#kontakt" data-news-extra>
               <div class="news-card__meta">
                 <time class="card__date" datetime="2026-08-05">05. 08. 2026</time>
                 <span class="tag tag--signal">AI v praxi</span>
@@ -425,10 +456,10 @@
               <p class="card__desc">
                 Jak využít umělou inteligenci pro automatizaci každodenních procesů v e-shopu bez nutnosti složitého kódování.
               </p>
-              <a class="link-mono news-card__cue" href="#kontakt">zjistit více →</a>
-            </article>
+              <span class="link-mono news-card__cue">poptat přednášku →</span>
+            </a>
 
-            <article class="card news-card">
+            <a class="card news-card" href="#kontakt" data-news-extra>
               <div class="news-card__meta">
                 <time class="card__date" datetime="2026-07-28">28. 07. 2026</time>
                 <span class="tag tag--outline">Design</span>
@@ -437,10 +468,10 @@
               <p class="card__desc">
                 Představení vlastního minimálního design systému založeného na typografii, kontrastu a vizuální čistotě.
               </p>
-              <a class="link-mono news-card__cue" href="#kontakt">číst více →</a>
-            </article>
+              <span class="link-mono news-card__cue">ozvat se →</span>
+            </a>
 
-            <article class="card news-card">
+            <a class="card news-card" href="fenix_vs_ee20.html" data-news-extra>
               <div class="news-card__meta">
                 <time class="card__date" datetime="2026-07-15">15. 07. 2026</time>
                 <span class="tag tag--sand">E-commerce</span>
@@ -449,8 +480,21 @@
               <p class="card__desc">
                 Detailní srovnání výkonu, funkcí a celkových nákladů dvou populárních e-commerce řešení na trhu.
               </p>
-              <a class="link-mono news-card__cue" href="fenix_vs_ee20.html">otevřít analýzu →</a>
-            </article>
+              <span class="link-mono news-card__cue">otevřít analýzu →</span>
+            </a>
+          </div>
+
+          <div class="news__actions">
+            <button
+              type="button"
+              class="btn btn--secondary"
+              id="toggle-aktuality"
+              aria-controls="aktuality-grid"
+              aria-expanded="false"
+              hidden
+            >
+              Zobrazit všechny články (6)
+            </button>
           </div>
         </div>
       </section>
@@ -498,5 +542,34 @@
         <span>Design systém Signál v1.0</span>
       </div>
     </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("toggle-aktuality");
+        var extras = document.querySelectorAll("#aktuality-grid [data-news-extra]");
+        if (!btn || !extras.length) return;
+
+        var total = document.querySelectorAll("#aktuality-grid .news-card").length;
+        var expanded = false;
+
+        function render() {
+          for (var i = 0; i < extras.length; i++) {
+            extras[i].hidden = !expanded;
+          }
+          btn.setAttribute("aria-expanded", String(expanded));
+          btn.textContent = expanded
+            ? "Zobrazit jen nejnovější"
+            : "Zobrazit všechny články (" + total + ")";
+        }
+
+        btn.hidden = false;
+        render();
+
+        btn.addEventListener("click", function () {
+          expanded = !expanded;
+          render();
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -165,7 +165,7 @@
       }
       .deck-progress__fill {
         height: 100%;
-        width: 6.67%;
+        width: 6.25%;
         background: linear-gradient(90deg, var(--court), var(--signal-glow));
         box-shadow: 0 0 14px rgba(25, 227, 203, 0.7);
         transition: width 420ms var(--ease-out);
@@ -1338,7 +1338,136 @@
         .compare-3col { grid-template-columns: 1fr; }
       }
 
-      /* --- Slide 15: Share card --- */
+      /* --- Slide 7: Interaktivní atlas AI (Chat/IDE/CLI, Online/Offline, Modely, Agent) --- */
+      .ai-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .ai-tab {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.04em;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--hairline-strong);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: all 150ms ease;
+      }
+      .ai-tab:hover {
+        border-color: var(--signal-glow);
+        color: var(--ink);
+      }
+      .ai-tab.is-active {
+        background: linear-gradient(120deg, rgba(15, 178, 160, 0.28), rgba(232, 104, 44, 0.2));
+        border-color: var(--signal-glow);
+        color: var(--ink);
+        box-shadow: 0 0 18px rgba(25, 227, 203, 0.22);
+      }
+      .ai-panel { display: none; }
+      .ai-panel.is-active {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        animation: riseIn 240ms var(--ease-out) both;
+      }
+      .mini-ui {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1.38;
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: #090c10;
+        border: 1px solid var(--hairline);
+        color: var(--signal-glow);
+      }
+      .mini-ui--ide {
+        color: #93c5fd;
+        border-color: rgba(147, 197, 253, 0.3);
+      }
+      .mini-ui--cli {
+        color: #4ade80;
+        border-color: rgba(74, 222, 128, 0.3);
+      }
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 2px 0;
+      }
+      .tag-chip {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--hairline);
+        color: var(--ink);
+      }
+      .ai-strip {
+        border-radius: 12px;
+        padding: 10px 14px;
+        border: 1px solid rgba(25, 227, 203, 0.35);
+        background: rgba(15, 178, 160, 0.08);
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+      .ai-strip strong { color: var(--ink); }
+      .agent-header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 11px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(232, 104, 44, 0.45);
+        background: linear-gradient(120deg, rgba(232, 104, 44, 0.14), rgba(17, 18, 17, 0.92));
+      }
+      .agent-flow {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .agent-step {
+        border-radius: 14px;
+        padding: 12px;
+        background: rgba(22, 24, 26, 0.92);
+        border: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        opacity: 0.62;
+        transition: all 240ms var(--ease-out);
+      }
+      .agent-step.is-lit {
+        opacity: 1;
+        border-color: var(--signal-glow);
+        background: rgba(15, 178, 160, 0.14);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(15, 178, 160, 0.2);
+      }
+      .agent-step h4 {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--ink);
+      }
+      .agent-step p {
+        margin: 0;
+        font-size: 0.8rem;
+        line-height: 1.32;
+        color: var(--ink-soft);
+      }
+      @media (max-width: 980px) {
+        .agent-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 600px) {
+        .agent-flow { grid-template-columns: 1fr; }
+      }
+
+      /* --- Slide 16: Share card --- */
       .share-card {
         border-radius: 18px;
         border: 1px solid rgba(25, 227, 203, 0.45);
@@ -1504,7 +1633,7 @@
         <!-- SLIDE 1: VERRITY-STYLE VRSTVENÝ 3D HERO -->
         <section class="slide is-active" data-slide="1">
           <div class="slide-head">
-            <span class="slide-meta"><strong>01 / 15</strong> · Rozehřátí</span>
+            <span class="slide-meta"><strong>01 / 16</strong> · Rozehřátí</span>
             <span class="pill pill--court">🏀 Trenér × Product Owner</span>
           </div>
 
@@ -1585,7 +1714,7 @@
         <!-- SLIDE 2: DVA SVĚTY JEDNOHO ČLOVĚKA -->
         <section class="slide" data-slide="2">
           <div class="slide-head">
-            <span class="slide-meta"><strong>02 / 15</strong> · Dva světy</span>
+            <span class="slide-meta"><strong>02 / 16</strong> · Dva světy</span>
             <span class="pill pill--signal">Stejný princip</span>
           </div>
 
@@ -1639,7 +1768,7 @@
         <!-- SLIDE 3: 3D BASKETBALOVÁ TAKTICKÁ TABULE -->
         <section class="slide" data-slide="3">
           <div class="slide-head">
-            <span class="slide-meta"><strong>03 / 15</strong> · Hlavní myšlenka</span>
+            <span class="slide-meta"><strong>03 / 16</strong> · Hlavní myšlenka</span>
             <span class="pill pill--court">Interaktivní 3D hřiště</span>
           </div>
 
@@ -1705,7 +1834,7 @@
         <!-- SLIDE 4: PRÁCE PO VS. STAROSTI TRENÉRA -->
         <section class="slide" data-slide="4">
           <div class="slide-head">
-            <span class="slide-meta"><strong>04 / 15</strong> · Práce PO vs. Trenér</span>
+            <span class="slide-meta"><strong>04 / 16</strong> · Práce PO vs. Trenér</span>
             <span class="pill pill--court">💼 PO vs. 🏀 Trenér</span>
           </div>
 
@@ -1803,7 +1932,7 @@
         <!-- SLIDE 5: TICHÁ POŠTA (3D KASKÁDA) -->
         <section class="slide" data-slide="5">
           <div class="slide-head">
-            <span class="slide-meta"><strong>05 / 15</strong> · Jak to drhlo dřív</span>
+            <span class="slide-meta"><strong>05 / 16</strong> · Jak to drhlo dřív</span>
             <span class="pill">Před příchodem AI</span>
           </div>
 
@@ -1856,7 +1985,7 @@
         <!-- SLIDE 6: 3 GENERACE AI -->
         <section class="slide" data-slide="6">
           <div class="slide-head">
-            <span class="slide-meta"><strong>06 / 15</strong> · Nový spoluhráč</span>
+            <span class="slide-meta"><strong>06 / 16</strong> · Nový spoluhráč</span>
             <span class="pill pill--signal">Evoluce AI</span>
           </div>
 
@@ -1897,10 +2026,197 @@
           <p class="speaker-note">Poznámka: Zeptej se 2–3 dětí na nejvtipnější věc, kterou zkusily s AI.</p>
         </section>
 
-        <!-- SLIDE 7: 3D FLIP KARTY — POZNEJ FAUL AI -->
+        <!-- SLIDE 7: JAK AI FUNGUJE (CHAT / IDE / CLI, ONLINE / OFFLINE, MODELY, AGENT) -->
         <section class="slide" data-slide="7">
           <div class="slide-head">
-            <span class="slide-meta"><strong>07 / 15</strong> · Kritické myšlení</span>
+            <span class="slide-meta"><strong>07 / 16</strong> · Jak AI funguje v praxi</span>
+            <span class="pill pill--signal">🎛️ Interaktivní atlas AI</span>
+          </div>
+
+          <div class="slide-body" style="gap: 12px;">
+            <h2 class="display-title stagger" style="--d: 0">
+              Jak AI používáme: <span class="teal">nástroje, modely</span> a <span class="accent">agenti</span>
+            </h2>
+
+            <div class="ai-tabs stagger" style="--d: 1" role="tablist" aria-label="Témata o AI">
+              <button class="ai-tab is-active" type="button" role="tab" aria-selected="true" data-ai-tab="tools">1. 💬 Chat vs. 💻 IDE vs. ⌨️ CLI</button>
+              <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="hosting">2. ☁️ Online vs. 💻 Offline</button>
+              <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="modalities">3. 🎨 Text · Video · Hudba</button>
+              <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="agent">4. 🤖 Co je AI Agent?</button>
+            </div>
+
+            <!-- Záložka 1: Chat vs IDE vs CLI -->
+            <div class="ai-panel is-active" data-ai-panel="tools">
+              <div class="bento-3">
+                <article class="card-3d depth-1" style="padding: 15px 16px;">
+                  <span class="kicker">💬 Chat aplikace</span>
+                  <h3>SMS s trenérem</h3>
+                  <div class="mini-ui">Já: „Vymysli 5 názvů týmu.“<br/>AI: „1. Sokol Draci, 2. Blitzen…“</div>
+                  <p style="font-size: 0.88rem;"><strong>ChatGPT, Gemini, Claude web.</strong> Napíšeš zprávu v prohlížeči nebo mobilu. Skvělé na nápady a učení, ale soubory si pak kopíruješ sám.</p>
+                </article>
+
+                <article class="card-3d card-3d--court depth-2" style="padding: 15px 16px;">
+                  <span class="kicker">💻 IDE (Vývojářské studio)</span>
+                  <h3>Šatna s taktickou tabulí</h3>
+                  <div class="mini-ui mini-ui--ide">📁 hra.js | ✏️ kód + 🤖 „Přidej skóre“ → upraví soubor</div>
+                  <p style="font-size: 0.88rem;"><strong>Antigravity, Cursor, VS Code.</strong> AI sedí přímo uvnitř programu na tvorbu webů a her. Vidí celý projekt a upravuje kód za tebe.</p>
+                </article>
+
+                <article class="card-3d depth-3" style="padding: 15px 16px; border-color: rgba(74, 222, 128, 0.4);">
+                  <span class="kicker" style="color: #4ade80;">⌨️ CLI (Příkazový řádek)</span>
+                  <h3>Vysílačka na hřiště</h3>
+                  <div class="mini-ui mini-ui--cli">$ gemini "spusť testy a oprav chyby"<br/>✓ Opraveno 2/2 souborů</div>
+                  <p style="font-size: 0.88rem;"><strong>Claude Code, Gemini CLI, Codex.</strong> Čisté textové okno bez zbytečných tlačítek. Rychlé rozkazy, spouštění testů i automatizací.</p>
+                </article>
+              </div>
+              <div class="ai-strip">
+                <strong>Zkrátka:</strong> <strong>Chat</strong> je na povídání a nápady, <strong>IDE</strong> je dílna na stavění aplikací a <strong>CLI</strong> je nejrychlejší dálkové ovládání pro profíky a automatizace.
+              </div>
+            </div>
+
+            <!-- Záložka 2: Online vs Offline -->
+            <div class="ai-panel" data-ai-panel="hosting">
+              <div class="bento-2">
+                <article class="card-3d depth-2" style="padding: 16px 18px; border-color: rgba(25, 227, 203, 0.45);">
+                  <span class="kicker">☁️ Online modely (v cloudu)</span>
+                  <h3>Obří stadion přes internet</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">GPT-5 / ChatGPT</span>
+                    <span class="tag-chip">Gemini</span>
+                    <span class="tag-chip">Claude</span>
+                    <span class="tag-chip">Veo / Sora</span>
+                    <span class="tag-chip">Suno</span>
+                  </div>
+                  <p style="font-size: 0.88rem;">Běží na obřích serverech firem. Stačí ti i obyčejný mobil nebo školní počítač.</p>
+                  <p style="font-size: 0.86rem;"><strong style="color: var(--ok);">+ Plus:</strong> Největší „mozek“, umí i video či hudbu.<br/><strong style="color: var(--danger);">− Mínus:</strong> Nutný internet, data posíláš ven na server, pokročilé verze se platí.</p>
+                </article>
+
+                <article class="card-3d card-3d--court depth-2" style="padding: 16px 18px;">
+                  <span class="kicker">💻 Offline modely (lokálně u tebe)</span>
+                  <h3>Domácí trénink bez Wi-Fi</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">Llama</span>
+                    <span class="tag-chip">Gemma</span>
+                    <span class="tag-chip">Qwen</span>
+                    <span class="tag-chip">Mistral</span>
+                    <span class="tag-chip">Flux (obrázky)</span>
+                  </div>
+                  <p style="font-size: 0.88rem;">Model stáhneš k sobě do PC (např. přes <strong>Ollama</strong> nebo <strong>LM Studio</strong>) a vypneš internet.</p>
+                  <p style="font-size: 0.86rem;"><strong style="color: var(--ok);">+ Plus:</strong> 100% soukromí, funguje i v letadle, zdarma.<br/><strong style="color: var(--danger);">− Mínus:</strong> Chce silný PC / herní grafiku, menší modely občas víc chybují.</p>
+                </article>
+              </div>
+              <div class="ai-strip">
+                <strong>Bezpečnostní tip:</strong> Hesla, rodné číslo nebo tajné firemní dokumenty nikdy neposílej na cizí online server — na citlivé věci je bezpečnější <strong>offline</strong> AI.
+              </div>
+            </div>
+
+            <!-- Záložka 3: Modely na text, obrázky, video, hudbu -->
+            <div class="ai-panel" data-ai-panel="modalities">
+              <div class="bento-4">
+                <article class="card-3d depth-1" style="padding: 14px;">
+                  <span class="kicker">📝 Text &amp; Kód</span>
+                  <h3>Mozek a programátor</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">GPT</span>
+                    <span class="tag-chip">Gemini</span>
+                    <span class="tag-chip">Claude</span>
+                    <span class="tag-chip">Llama</span>
+                  </div>
+                  <p style="font-size: 0.85rem;">Píše příběhy, vysvětluje matiku, překládá jazyky a programuje hry i webové stránky.</p>
+                </article>
+
+                <article class="card-3d card-3d--court depth-2" style="padding: 14px;">
+                  <span class="kicker">🖼️ Obrázky &amp; Design</span>
+                  <h3>Digitální malíř</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">Nano Banana</span>
+                    <span class="tag-chip">Midjourney</span>
+                    <span class="tag-chip">Flux</span>
+                  </div>
+                  <p style="font-size: 0.85rem;">Vytvoří plakát, logo týmu, postavu do hry nebo komiks přesně podle popisu.</p>
+                </article>
+
+                <article class="card-3d depth-2" style="padding: 14px;">
+                  <span class="kicker">🎬 Video</span>
+                  <h3>Režisér z pár fotek</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">Veo</span>
+                    <span class="tag-chip">Sora</span>
+                    <span class="tag-chip">Kling</span>
+                    <span class="tag-chip">Runway</span>
+                  </div>
+                  <p style="font-size: 0.85rem;">Z textu nebo 2–3 snímků vygeneruje pohyblivý klip se zvukem (uvidíte u rekonstrukce školy!).</p>
+                </article>
+
+                <article class="card-3d card-3d--court depth-3" style="padding: 14px;">
+                  <span class="kicker">🎵 Hudba &amp; Hlas</span>
+                  <h3>Kapela i dabér</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">Suno</span>
+                    <span class="tag-chip">Udio</span>
+                    <span class="tag-chip">ElevenLabs</span>
+                  </div>
+                  <p style="font-size: 0.85rem;">Složí celý song s kapelou a českým zpěvem nebo nadabuje hlasy postav do tvojí hry.</p>
+                </article>
+              </div>
+              <div class="ai-strip">
+                <strong>Multimodální modely:</strong> Dnešní moderní AI (např. Gemini) už není jen na jedno — umí číst text, vidět obrázky i video a rovnou mluvit.
+              </div>
+            </div>
+
+            <!-- Záložka 4: Co je AI Agent? -->
+            <div class="ai-panel" data-ai-panel="agent">
+              <div class="agent-header-bar">
+                <div style="flex: 1; min-width: 240px;">
+                  <span class="question-bar__label">Rozdíl: Chatbot jen odpoví vs. Agent sám jedná</span>
+                  <p class="question-bar__text" style="font-size: 0.94rem;">
+                    Úkol pro agenta: <em>„Zkontroluj zítřejší počasí na 16:00 a rozhodni, jestli máme trénink venku, nebo v hale.“</em>
+                  </p>
+                </div>
+                <button class="cta-btn cta-btn--court" id="btnRunAgentDemo" type="button" style="padding: 8px 15px;">▶ Spustit ukázku agenta</button>
+              </div>
+
+              <div class="agent-flow" id="agentFlow">
+                <div class="agent-step is-lit" data-step="0">
+                  <span class="kicker">1. Cíl</span>
+                  <h4>🎯 Plánování</h4>
+                  <p>Rozdělí zadání na kroky: zjistit počasí → ověřit halu → napsat zprávu.</p>
+                </div>
+                <div class="agent-step" data-step="1">
+                  <span class="kicker">2. Nástroj 🌐</span>
+                  <h4>🌦️ Předpověď</h4>
+                  <p>Sám zavolá nástroj pro počasí: zítra v 16:00 hlásí <strong>silný déšť a 9 °C</strong>.</p>
+                </div>
+                <div class="agent-step" data-step="2">
+                  <span class="kicker">3. Mozek 🧠</span>
+                  <h4>⚡ Rozhodnutí</h4>
+                  <p>„Venku se nedá driblovat na mokru. Trénink musíme přesunout pod střechu!“</p>
+                </div>
+                <div class="agent-step" data-step="3">
+                  <span class="kicker">4. Nástroj 📅</span>
+                  <h4>🏟️ Kalendář</h4>
+                  <p>Zkontroluje volnou tělocvičnu a připraví zprávu pro rodiče i hráče.</p>
+                </div>
+                <div class="agent-step" data-step="4">
+                  <span class="kicker">5. Hotovo ✅</span>
+                  <h4>📲 Schválení</h4>
+                  <p>Navrhne trenérovi: <em>„Mám odeslat přesun do haly B?“</em> Člověk jen potvrdí!</p>
+                </div>
+              </div>
+
+              <div class="ai-strip" id="agentDemoStatus">
+                <strong>Chatbot:</strong> odpoví textem a čeká. <strong>AI Agent:</strong> má <strong>Cíl + Nástroje + Smyčku rozhodování</strong>, takže dokáže práci samostatně dotáhnout.
+              </div>
+            </div>
+          </div>
+
+          <p class="speaker-note">Poznámka: Projdi záložky 1–4 a na záložce 4 spusť živou animaci kroků AI agenta.</p>
+        </section>
+
+        <!-- SLIDE 8: 3D FLIP KARTY — POZNEJ FAUL AI -->
+        <section class="slide" data-slide="8">
+          <div class="slide-head">
+            <span class="slide-meta"><strong>08 / 16</strong> · Kritické myšlení</span>
             <span class="pill pill--court">3D Otočný kvíz</span>
           </div>
 
@@ -1974,10 +2290,10 @@
           <p class="speaker-note">Poznámka: Nech třídu nejdřív tipnout A/B/C a pak každou kartu efektně otoč v 3D.</p>
         </section>
 
-        <!-- SLIDE 8: NOVÉ PŘEMÝŠLENÍ -->
-        <section class="slide" data-slide="8">
+        <!-- SLIDE 9: NOVÉ PŘEMÝŠLENÍ -->
+        <section class="slide" data-slide="9">
           <div class="slide-head">
-            <span class="slide-meta"><strong>08 / 15</strong> · Změna hry</span>
+            <span class="slide-meta"><strong>09 / 16</strong> · Změna hry</span>
             <span class="pill pill--signal">Mindset</span>
           </div>
 
@@ -2014,10 +2330,10 @@
           <p class="speaker-note">Poznámka: Důležité poselství — AI nenahrazuje přemýšlení, ale odměňuje lidi, kteří mají nápady a umí se ptát.</p>
         </section>
 
-        <!-- SLIDE 9: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
-        <section class="slide" data-slide="9">
+        <!-- SLIDE 10: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
+        <section class="slide" data-slide="10">
           <div class="slide-head">
-            <span class="slide-meta"><strong>09 / 15</strong> · Tvořit může každý</span>
+            <span class="slide-meta"><strong>10 / 16</strong> · Tvořit může každý</span>
             <span class="pill pill--court">Hry · Apky · Weby · Grafika</span>
           </div>
 
@@ -2072,10 +2388,10 @@
           <p class="speaker-note">Poznámka: Vyvolej 3–4 děti a nech je říct jejich nápad nahlas.</p>
         </section>
 
-        <!-- SLIDE 10: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
-        <section class="slide" data-slide="10">
+        <!-- SLIDE 11: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
+        <section class="slide" data-slide="11">
           <div class="slide-head">
-            <span class="slide-meta"><strong>10 / 15</strong> · Taktika trenéra</span>
+            <span class="slide-meta"><strong>11 / 16</strong> · Taktika trenéra</span>
             <span class="pill pill--signal">Klikací zadání</span>
           </div>
 
@@ -2119,10 +2435,10 @@
           <p class="speaker-note">Poznámka: Klikání na zelená slova ve větě mění celý prompt vpravo v reálném čase (inspirace interaktivní kalkulačkou z šablony Verrity).</p>
         </section>
 
-        <!-- SLIDE 11: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
-        <section class="slide" data-slide="11">
+        <!-- SLIDE 12: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
+        <section class="slide" data-slide="12">
           <div class="slide-head">
-            <span class="slide-meta"><strong>11 / 15</strong> · Živá dílna &amp; Hra</span>
+            <span class="slide-meta"><strong>12 / 16</strong> · Živá dílna &amp; Hra</span>
             <span class="pill pill--court">Tvoříme za 3 minuty</span>
           </div>
 
@@ -2177,10 +2493,10 @@
           <p class="speaker-note">Poznámka: Pozvi jednoho žáka dopředu, ať zkusí dát sérii 3 košů — každý koš spustí spršku konfet.</p>
         </section>
 
-        <!-- SLIDE 12: 3 PRAVIDLA TRENÉRA -->
-        <section class="slide" data-slide="12">
+        <!-- SLIDE 13: 3 PRAVIDLA TRENÉRA -->
+        <section class="slide" data-slide="13">
           <div class="slide-head">
-            <span class="slide-meta"><strong>12 / 15</strong> · 3 pravidla domů</span>
+            <span class="slide-meta"><strong>13 / 16</strong> · 3 pravidla domů</span>
             <span class="pill pill--signal">Na zapamatování</span>
           </div>
 
@@ -2218,10 +2534,10 @@
           <p class="speaker-note">Poznámka: Nech třídu zvednout ruce, kdo to tenhle týden doma vyzkouší.</p>
         </section>
 
-        <!-- SLIDE 13: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
-        <section class="slide" data-slide="13">
+        <!-- SLIDE 14: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
+        <section class="slide" data-slide="14">
           <div class="slide-head">
-            <span class="slide-meta"><strong>13 / 15</strong> · Grafika s AI</span>
+            <span class="slide-meta"><strong>14 / 16</strong> · Grafika s AI</span>
             <span class="pill pill--court">🍌 Banana 3</span>
           </div>
 
@@ -2267,10 +2583,10 @@
           <p class="speaker-note">Poznámka: Spočítejte společně se třídou hráče na obrázku (5 oranžových vs. 5 tyrkysových) a ukaž taktickou desku v ruce trenéra — přesně to, co dostalo zadání.</p>
         </section>
 
-        <!-- SLIDE 14: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
-        <section class="slide" data-slide="14">
+        <!-- SLIDE 15: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
+        <section class="slide" data-slide="15">
           <div class="slide-head">
-            <span class="slide-meta"><strong>14 / 15</strong> · Video s AI</span>
+            <span class="slide-meta"><strong>15 / 16</strong> · Video s AI</span>
             <span class="pill pill--signal">🎬 3 snímky → AI video</span>
           </div>
 
@@ -2337,10 +2653,10 @@
           <p class="speaker-note">Poznámka: Klikni na „▶ Přehrát video“ na velké obrazovce a upozorni děti na to, jak AI sama plynule postavila i sundala lešení mezi fotkami.</p>
         </section>
 
-        <!-- SLIDE 15: FINÁLE & ODKAZ NA DOMA -->
-        <section class="slide" data-slide="15">
+        <!-- SLIDE 16: FINÁLE & ODKAZ NA DOMA -->
+        <section class="slide" data-slide="16">
           <div class="slide-head">
-            <span class="slide-meta"><strong>15 / 15</strong> · Dotazy &amp; start</span>
+            <span class="slide-meta"><strong>16 / 16</strong> · Dotazy &amp; start</span>
             <span class="pill pill--court">Q&amp;A</span>
           </div>
 
@@ -2399,15 +2715,16 @@
         <option value="3">04 · Práce PO vs. starosti Trenéra</option>
         <option value="4">05 · Hra na tichou poštu</option>
         <option value="5">06 · Nový spoluhráč: AI parťák</option>
-        <option value="6">07 · Pozor na fauly (3D karty)</option>
-        <option value="7">08 · Přemýšlej jako trenér</option>
-        <option value="8">09 · Co můžeš vytvořit už dnes</option>
-        <option value="9">10 · Tajný recept: klikací zadání</option>
-        <option value="10">11 · Živá dílna &amp; mini-hra</option>
-        <option value="11">12 · 3 pravidla trenéra v době AI</option>
-        <option value="12">13 · Grafika přes Banana 3 (5 vs. 5)</option>
-        <option value="13">14 · AI video: Rekonstrukce školy</option>
-        <option value="14">15 · Tak co vytvoříš jako první?</option>
+        <option value="6">07 · Jak AI funguje: nástroje, modely, agenti</option>
+        <option value="7">08 · Pozor na fauly (3D karty)</option>
+        <option value="8">09 · Přemýšlej jako trenér</option>
+        <option value="9">10 · Co můžeš vytvořit už dnes</option>
+        <option value="10">11 · Tajný recept: klikací zadání</option>
+        <option value="11">12 · Živá dílna &amp; mini-hra</option>
+        <option value="12">13 · 3 pravidla trenéra v době AI</option>
+        <option value="13">14 · Grafika přes Banana 3 (5 vs. 5)</option>
+        <option value="14">15 · AI video: Rekonstrukce školy</option>
+        <option value="15">16 · Tak co vytvoříš jako první?</option>
       </select>
       <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
     </nav>
@@ -2998,7 +3315,56 @@
           });
         }
 
-        /* --- 12b. Ovládání AI videa (Slide 13) --- */
+        /* --- 12a. Interaktivní atlas AI + simulace agenta (Slide 7) --- */
+        const aiTabs = Array.from(document.querySelectorAll('.ai-tab'));
+        const aiPanels = Array.from(document.querySelectorAll('.ai-panel'));
+        aiTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const key = tab.getAttribute('data-ai-tab');
+            aiTabs.forEach((t) => {
+              const active = t === tab;
+              t.classList.toggle('is-active', active);
+              t.setAttribute('aria-selected', String(active));
+            });
+            aiPanels.forEach((p) => {
+              p.classList.toggle('is-active', p.getAttribute('data-ai-panel') === key);
+            });
+          });
+        });
+
+        const btnRunAgentDemo = document.getElementById('btnRunAgentDemo');
+        const agentSteps = Array.from(document.querySelectorAll('#agentFlow .agent-step'));
+        const agentDemoStatus = document.getElementById('agentDemoStatus');
+        const agentStepTexts = [
+          'Krok 1/5: Agent chápe cíl a chystá si postup.',
+          'Krok 2/5: Agent volá nástroj pro počasí — hlásí silný déšť v 16:00!',
+          'Krok 3/5: Agent vyhodnotil déšť → mění plán na trénink v hale.',
+          'Krok 4/5: Agent kontroluje kalendář tělocvičny a sepisuje zprávu.',
+          'Krok 5/5: Hotovo! Zpráva je připravená, trenér ji jedním klikem schválí.'
+        ];
+        let agentTimers = [];
+        if (btnRunAgentDemo && agentSteps.length) {
+          btnRunAgentDemo.addEventListener('click', () => {
+            agentTimers.forEach((id) => clearTimeout(id));
+            agentTimers = [];
+            agentSteps.forEach((s) => s.classList.remove('is-lit'));
+            btnRunAgentDemo.textContent = '⏳ Agent pracuje…';
+            agentSteps.forEach((step, idx) => {
+              const t = setTimeout(() => {
+                step.classList.add('is-lit');
+                if (agentDemoStatus && agentStepTexts[idx]) {
+                  agentDemoStatus.innerHTML = `<strong>${agentStepTexts[idx]}</strong>`;
+                }
+                if (idx === agentSteps.length - 1) {
+                  btnRunAgentDemo.textContent = '↻ Spustit ukázku znovu';
+                }
+              }, idx * 650);
+              agentTimers.push(t);
+            });
+          });
+        }
+
+        /* --- 12b. Ovládání AI videa (Slide 15) --- */
         const schoolVideo = document.getElementById('schoolVideo');
         const btnPlaySchoolVideo = document.getElementById('btnPlaySchoolVideo');
         const btnLoopSchoolVideo = document.getElementById('btnLoopSchoolVideo');

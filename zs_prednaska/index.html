@@ -165,7 +165,7 @@
       }
       .deck-progress__fill {
         height: 100%;
-        width: 7.69%;
+        width: 7.14%;
         background: linear-gradient(90deg, var(--court), var(--signal-glow));
         box-shadow: 0 0 14px rgba(25, 227, 203, 0.7);
         transition: width 420ms var(--ease-out);
@@ -1200,7 +1200,68 @@
         .banana-stage { grid-template-columns: 1fr; }
       }
 
-      /* --- Slide 13: Share card --- */
+      /* --- Slide 13: AI Video rekonstrukce školy --- */
+      .video-stage {
+        display: grid;
+        grid-template-columns: 0.95fr 1.2fr;
+        gap: 20px;
+        align-items: center;
+      }
+      .keyframes-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .keyframe-thumb {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--hairline-strong);
+        background: #080a0d;
+      }
+      .keyframe-thumb img {
+        display: block;
+        width: 100%;
+        height: 82px;
+        object-fit: cover;
+      }
+      .keyframe-thumb span {
+        display: block;
+        padding: 5px 7px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--ink-soft);
+        text-align: center;
+      }
+      .video-frame {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(25, 227, 203, 0.55);
+        background: #05070a;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+        display: flex;
+        flex-direction: column;
+      }
+      .video-frame video {
+        display: block;
+        width: 100%;
+        max-height: 335px;
+        background: #05070a;
+      }
+      .video-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        background: rgba(14, 18, 24, 0.96);
+        border-top: 1px solid var(--hairline);
+      }
+      @media (max-width: 980px) {
+        .video-stage { grid-template-columns: 1fr; }
+      }
+
+      /* --- Slide 14: Share card --- */
       .share-card {
         border-radius: 18px;
         border: 1px solid rgba(25, 227, 203, 0.45);
@@ -1366,7 +1427,7 @@
         <!-- SLIDE 1: VERRITY-STYLE VRSTVENÝ 3D HERO -->
         <section class="slide is-active" data-slide="1">
           <div class="slide-head">
-            <span class="slide-meta"><strong>01 / 13</strong> · Rozehřátí</span>
+            <span class="slide-meta"><strong>01 / 14</strong> · Rozehřátí</span>
             <span class="pill pill--court">🏀 Trenér × Product Owner</span>
           </div>
 
@@ -1447,7 +1508,7 @@
         <!-- SLIDE 2: DVA SVĚTY JEDNOHO ČLOVĚKA -->
         <section class="slide" data-slide="2">
           <div class="slide-head">
-            <span class="slide-meta"><strong>02 / 13</strong> · Dva světy</span>
+            <span class="slide-meta"><strong>02 / 14</strong> · Dva světy</span>
             <span class="pill pill--signal">Stejný princip</span>
           </div>
 
@@ -1487,7 +1548,7 @@
         <!-- SLIDE 3: 3D BASKETBALOVÁ TAKTICKÁ TABULE -->
         <section class="slide" data-slide="3">
           <div class="slide-head">
-            <span class="slide-meta"><strong>03 / 13</strong> · Hlavní myšlenka</span>
+            <span class="slide-meta"><strong>03 / 14</strong> · Hlavní myšlenka</span>
             <span class="pill pill--court">Interaktivní 3D hřiště</span>
           </div>
 
@@ -1553,7 +1614,7 @@
         <!-- SLIDE 4: TICHÁ POŠTA (3D KASKÁDA) -->
         <section class="slide" data-slide="4">
           <div class="slide-head">
-            <span class="slide-meta"><strong>04 / 13</strong> · Jak to drhlo dřív</span>
+            <span class="slide-meta"><strong>04 / 14</strong> · Jak to drhlo dřív</span>
             <span class="pill">Před příchodem AI</span>
           </div>
 
@@ -1606,7 +1667,7 @@
         <!-- SLIDE 5: 3 GENERACE AI -->
         <section class="slide" data-slide="5">
           <div class="slide-head">
-            <span class="slide-meta"><strong>05 / 13</strong> · Nový spoluhráč</span>
+            <span class="slide-meta"><strong>05 / 14</strong> · Nový spoluhráč</span>
             <span class="pill pill--signal">Evoluce AI</span>
           </div>
 
@@ -1650,7 +1711,7 @@
         <!-- SLIDE 6: 3D FLIP KARTY — POZNEJ FAUL AI -->
         <section class="slide" data-slide="6">
           <div class="slide-head">
-            <span class="slide-meta"><strong>06 / 13</strong> · Kritické myšlení</span>
+            <span class="slide-meta"><strong>06 / 14</strong> · Kritické myšlení</span>
             <span class="pill pill--court">3D Otočný kvíz</span>
           </div>
 
@@ -1727,7 +1788,7 @@
         <!-- SLIDE 7: NOVÉ PŘEMÝŠLENÍ -->
         <section class="slide" data-slide="7">
           <div class="slide-head">
-            <span class="slide-meta"><strong>07 / 13</strong> · Změna hry</span>
+            <span class="slide-meta"><strong>07 / 14</strong> · Změna hry</span>
             <span class="pill pill--signal">Mindset</span>
           </div>
 
@@ -1767,7 +1828,7 @@
         <!-- SLIDE 8: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
         <section class="slide" data-slide="8">
           <div class="slide-head">
-            <span class="slide-meta"><strong>08 / 13</strong> · Tvořit může každý</span>
+            <span class="slide-meta"><strong>08 / 14</strong> · Tvořit může každý</span>
             <span class="pill pill--court">Hry · Apky · Weby · Grafika</span>
           </div>
 
@@ -1825,7 +1886,7 @@
         <!-- SLIDE 9: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
         <section class="slide" data-slide="9">
           <div class="slide-head">
-            <span class="slide-meta"><strong>09 / 13</strong> · Taktika trenéra</span>
+            <span class="slide-meta"><strong>09 / 14</strong> · Taktika trenéra</span>
             <span class="pill pill--signal">Klikací zadání</span>
           </div>
 
@@ -1872,7 +1933,7 @@
         <!-- SLIDE 10: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
         <section class="slide" data-slide="10">
           <div class="slide-head">
-            <span class="slide-meta"><strong>10 / 13</strong> · Živá dílna &amp; Hra</span>
+            <span class="slide-meta"><strong>10 / 14</strong> · Živá dílna &amp; Hra</span>
             <span class="pill pill--court">Tvoříme za 3 minuty</span>
           </div>
 
@@ -1930,7 +1991,7 @@
         <!-- SLIDE 11: 3 PRAVIDLA TRENÉRA -->
         <section class="slide" data-slide="11">
           <div class="slide-head">
-            <span class="slide-meta"><strong>11 / 13</strong> · 3 pravidla domů</span>
+            <span class="slide-meta"><strong>11 / 14</strong> · 3 pravidla domů</span>
             <span class="pill pill--signal">Na zapamatování</span>
           </div>
 
@@ -1971,7 +2032,7 @@
         <!-- SLIDE 12: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
         <section class="slide" data-slide="12">
           <div class="slide-head">
-            <span class="slide-meta"><strong>12 / 13</strong> · Grafika s AI</span>
+            <span class="slide-meta"><strong>12 / 14</strong> · Grafika s AI</span>
             <span class="pill pill--court">🍌 Banana 3</span>
           </div>
 
@@ -2017,10 +2078,80 @@
           <p class="speaker-note">Poznámka: Spočítejte společně se třídou hráče na obrázku (5 oranžových vs. 5 tyrkysových) a ukaž taktickou desku v ruce trenéra — přesně to, co dostalo zadání.</p>
         </section>
 
-        <!-- SLIDE 13: FINÁLE & ODKAZ NA DOMA -->
+        <!-- SLIDE 13: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
         <section class="slide" data-slide="13">
           <div class="slide-head">
-            <span class="slide-meta"><strong>13 / 13</strong> · Dotazy &amp; start</span>
+            <span class="slide-meta"><strong>13 / 14</strong> · Video s AI</span>
+            <span class="pill pill--signal">🎬 3 snímky → AI video</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="display-title stagger" style="--d: 0">
+              AI video v praxi: <span class="teal">Rekonstrukce školy ze 3 fotek</span>
+            </h2>
+
+            <div class="video-stage stagger" style="--d: 1">
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div class="card-3d depth-1">
+                  <span class="kicker">Vstup pro AI · 3 reálné snímky</span>
+                  <div class="keyframes-row">
+                    <div class="keyframe-thumb">
+                      <img src="/zs_prednaska/skola-1-stara.jpg" alt="1. Stará škola" loading="lazy" />
+                      <span>1. Stará škola</span>
+                    </div>
+                    <div class="keyframe-thumb">
+                      <img src="/zs_prednaska/skola-2-leseni.jpg" alt="2. Lešení" loading="lazy" />
+                      <span>2. Lešení</span>
+                    </div>
+                    <div class="keyframe-thumb">
+                      <img src="/zs_prednaska/skola-3-nova.jpg" alt="3. Nová škola" loading="lazy" />
+                      <span>3. Nová škola</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-3d card-3d--court depth-2">
+                  <span class="kicker">Co AI sama domyslela</span>
+                  <p style="margin: 0; color: var(--ink-soft);">
+                    Ze tří obyčejných fotek AI vytvořila celý plynulý časosběr: <strong>postavení plotu a modrého lešení</strong>, průběh opravy fasády i <strong>rozebrání lešení na novou budovu</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="video-frame depth-3">
+                <video
+                  id="schoolVideo"
+                  src="/zs_prednaska/rekonstrukce-skoly.mp4"
+                  poster="/zs_prednaska/skola-1-stara.jpg"
+                  controls
+                  playsinline
+                  preload="metadata"
+                ></video>
+                <div class="video-bar">
+                  <span class="kicker">🎬 Výsledek AI · 10 s časosběr (se zvukem)</span>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="cta-btn cta-btn--signal" id="btnPlaySchoolVideo" type="button" style="padding: 7px 14px;">▶ Přehrát video</button>
+                    <button class="cta-btn cta-btn--ghost" id="btnLoopSchoolVideo" type="button" aria-pressed="false" style="padding: 7px 12px;">↺ Smyčka: VYP</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-bar stagger" style="--d: 2">
+              <div class="question-bar__content">
+                <span class="question-bar__label">Otázka pro třídu</span>
+                <p class="question-bar__text">„Kdybyste vzali 3 fotky z vašeho života, ze školy nebo z tréninku — jaký příběh nebo proměnu byste z nich nechali AI rozpohybovat?“</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="speaker-note">Poznámka: Klikni na „▶ Přehrát video“ na velké obrazovce a upozorni děti na to, jak AI sama plynule postavila i sundala lešení mezi fotkami.</p>
+        </section>
+
+        <!-- SLIDE 14: FINÁLE & ODKAZ NA DOMA -->
+        <section class="slide" data-slide="14">
+          <div class="slide-head">
+            <span class="slide-meta"><strong>14 / 14</strong> · Dotazy &amp; start</span>
             <span class="pill pill--court">Q&amp;A</span>
           </div>
 
@@ -2085,7 +2216,8 @@
         <option value="9">10 · Živá dílna &amp; mini-hra</option>
         <option value="10">11 · 3 pravidla trenéra v době AI</option>
         <option value="11">12 · Grafika přes Banana 3 (5 vs. 5)</option>
-        <option value="12">13 · Tak co vytvoříš jako první?</option>
+        <option value="12">13 · AI video: Rekonstrukce školy</option>
+        <option value="13">14 · Tak co vytvoříš jako první?</option>
       </select>
       <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
     </nav>
@@ -2247,6 +2379,10 @@
           if (slideSelect) slideSelect.value = String(currentIndex);
           if (btnPrev) btnPrev.disabled = currentIndex === 0;
           if (btnNext) btnNext.disabled = currentIndex === totalSlides - 1;
+          const schoolVid = document.getElementById('schoolVideo');
+          if (schoolVid && currentIndex !== 12 && !schoolVid.paused) {
+            schoolVid.pause();
+          }
           if (updateHash) history.replaceState(null, '', `#slide-${currentIndex + 1}`);
         }
 
@@ -2671,7 +2807,25 @@
           });
         }
 
-        /* --- 12. Oslava & kopírování --- */
+        /* --- 12b. Ovládání AI videa (Slide 13) --- */
+        const schoolVideo = document.getElementById('schoolVideo');
+        const btnPlaySchoolVideo = document.getElementById('btnPlaySchoolVideo');
+        const btnLoopSchoolVideo = document.getElementById('btnLoopSchoolVideo');
+        if (btnPlaySchoolVideo && schoolVideo) {
+          btnPlaySchoolVideo.addEventListener('click', () => {
+            schoolVideo.currentTime = 0;
+            schoolVideo.play?.();
+          });
+        }
+        if (btnLoopSchoolVideo && schoolVideo) {
+          btnLoopSchoolVideo.addEventListener('click', () => {
+            schoolVideo.loop = !schoolVideo.loop;
+            btnLoopSchoolVideo.setAttribute('aria-pressed', String(schoolVideo.loop));
+            btnLoopSchoolVideo.textContent = schoolVideo.loop ? '↺ Smyčka: ZAP' : '↺ Smyčka: VYP';
+          });
+        }
+
+        /* --- 13. Oslava & kopírování --- */
         const btnCelebrate = document.getElementById('btnCelebrate');
         if (btnCelebrate) {
           btnCelebrate.addEventListener('click', () => {

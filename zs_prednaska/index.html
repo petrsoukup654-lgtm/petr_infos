@@ -22,107 +22,1185 @@
     <title>Trenér na palubovce i v IT: Jak díky AI můžeš tvořit cokoliv — Petr Soukup</title>
     <meta
       name="description"
-      content="Interaktivní prezentace pro žáky 6.–9. třídy ZŠ o práci Product Ownera, basketbalovém trénování a tom, jak díky AI může každý tvořit hry, programy, weby i grafiku."
+      content="Interaktivní pohyblivá prezentace pro žáky 6.–9. třídy ZŠ o práci Product Ownera, basketbalovém trénování a tom, jak díky AI může každý tvořit hry, programy, weby i grafiku."
     />
-    <meta name="theme-color" content="#0e1518" />
+    <meta name="theme-color" content="#070b10" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Trenér na palubovce i v IT: Jak díky AI můžeš tvořit cokoliv" />
     <meta
       property="og:description"
-      content="Interaktivní přednáška pro 6.–9. třídu ZŠ. Product Owner jako trenér týmu a nový způsob přemýšlení s AI."
+      content="Extravagantní interaktivní přednáška pro 6.–9. třídu ZŠ. Product Owner jako trenér týmu a nový způsob přemýšlení s AI."
     />
     <meta property="og:locale" content="cs_CZ" />
 
-    <!-- monogram ze značky: Signál plocha, „ps" v Inku -->
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230FB2A0'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='52' letter-spacing='-3' fill='%230E1518'%3Eps%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2300F5D4'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='52' letter-spacing='-3' fill='%23070B10'%3Eps%3C/text%3E%3C/svg%3E"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
     />
-    <link rel="stylesheet" href="../assets/site.css" />
-    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      /* ======================================================================
+         petr-soukup.info/zs_prednaska — Kinetická Cyber-Court prezentace
+         100% self-contained (funguje na /zs_prednaska i /zs_prednaska/ i offline)
+         ====================================================================== */
+      :root {
+        --bg: #070b10;
+        --bg-panel: rgba(14, 22, 32, 0.84);
+        --bg-card: rgba(20, 31, 45, 0.88);
+        --ink: #f4f7fb;
+        --muted: #9eb0c4;
+        --signal: #00f5d4;
+        --court: #ff6b1a;
+        --gold: #ffd166;
+        --danger: #ff4d6d;
+        --ok: #22c55e;
+        --border: rgba(158, 176, 196, 0.22);
+        --font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+        --font-serif: "Instrument Serif", Georgia, serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+        --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-size: 16.5px;
+        line-height: 1.55;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255, 107, 26, 0.16), transparent 42%),
+          radial-gradient(circle at 86% 14%, rgba(0, 245, 212, 0.16), transparent 44%),
+          radial-gradient(circle at 50% 92%, rgba(255, 209, 102, 0.1), transparent 45%),
+          var(--bg);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button, select {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--signal);
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: fixed;
+        left: -9999px;
+        top: 10px;
+        z-index: 200;
+        background: var(--signal);
+        color: #070b10;
+        font-family: var(--font-mono);
+        font-weight: 600;
+        padding: 10px 16px;
+      }
+      .skip-link:focus {
+        left: 16px;
+      }
+
+      /* --- Ambientní pozadí & konfety canvas --- */
+      #arenaCanvas,
+      #confettiCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #arenaCanvas { z-index: 0; opacity: 0.75; }
+      #confettiCanvas { z-index: 120; }
+
+      /* Jemné pohyblivé hřiště na pozadí */
+      .court-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(0, 245, 212, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 245, 212, 0.04) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+        animation: gridDrift 28s linear infinite;
+      }
+
+      @keyframes gridDrift {
+        from { background-position: 0 0, 0 0; }
+        to { background-position: 56px 56px, 56px 56px; }
+      }
+
+      /* --- Horní neonový Shot-Clock progress bar --- */
+      .deck-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.08);
+        z-index: 80;
+      }
+      .deck-progress__fill {
+        height: 100%;
+        width: 8.33%;
+        background: linear-gradient(90deg, var(--court), var(--gold), var(--signal));
+        box-shadow: 0 0 18px rgba(0, 245, 212, 0.8);
+        transition: width 360ms var(--ease-spring);
+      }
+
+      /* --- Kinetická marquee lišta --- */
+      .ticker {
+        position: relative;
+        z-index: 20;
+        overflow: hidden;
+        background: linear-gradient(90deg, rgba(255, 107, 26, 0.16), rgba(0, 245, 212, 0.14));
+        border-bottom: 1px solid var(--border);
+        padding: 6px 0;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        white-space: nowrap;
+      }
+      .ticker__track {
+        display: inline-flex;
+        gap: 36px;
+        padding-left: 100%;
+        animation: tickerMove 34s linear infinite;
+      }
+      @keyframes tickerMove {
+        from { transform: translateX(0); }
+        to { transform: translateX(-100%); }
+      }
+
+      /* --- Horní hlavička --- */
+      .deck-header {
+        position: sticky;
+        top: 4px;
+        z-index: 60;
+        margin: 10px clamp(12px, 4vw, 48px) 0;
+        padding: 10px 18px;
+        background: rgba(10, 16, 24, 0.84);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .deck-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo__mark {
+        width: 38px;
+        height: 38px;
+        flex: none;
+      }
+      .logo__name {
+        display: block;
+        font-weight: 800;
+        font-size: 1.15rem;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      .logo__role {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 6px 11px;
+        background: rgba(255, 107, 26, 0.16);
+        border: 1px solid rgba(255, 107, 26, 0.55);
+        color: #ff9c66;
+      }
+      .live-pill__dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--court);
+        box-shadow: 0 0 10px var(--court);
+        animation: pulseDot 1.4s ease-in-out infinite;
+      }
+      @keyframes pulseDot {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.45); opacity: 0.55; }
+      }
+
+      .deck-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .mode-btn {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 160ms ease;
+      }
+      .mode-btn:hover {
+        border-color: var(--signal);
+        transform: translateY(-1px);
+      }
+      .mode-btn[aria-pressed="true"] {
+        background: var(--signal);
+        color: #070b10;
+        border-color: var(--signal);
+        font-weight: 600;
+        box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);
+      }
+
+      /* --- Hlavní plocha slidů --- */
+      .deck-main {
+        position: relative;
+        z-index: 10;
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: clamp(18px, 3vw, 30px) clamp(12px, 4vw, 48px) 108px;
+      }
+
+      body.is-deck .slide {
+        display: none;
+      }
+      body.is-deck .slide.is-active {
+        display: flex;
+        animation: slideEnter 520ms var(--ease-spring) both;
+      }
+      body.is-scroll .slide {
+        display: flex;
+        margin-bottom: 34px;
+      }
+      body.is-scroll .deck-footer-bar {
+        display: none;
+      }
+
+      @keyframes slideEnter {
+        from {
+          opacity: 0;
+          transform: perspective(1100px) translateY(22px) scale(0.975) rotateX(2deg);
+        }
+        to {
+          opacity: 1;
+          transform: perspective(1100px) translateY(0) scale(1) rotateX(0);
+        }
+      }
+
+      /* Stagger animace uvnitř aktivního slidu */
+      body.is-deck .slide.is-active .anim {
+        animation: itemRise 560ms var(--ease-spring) both;
+        animation-delay: calc(var(--stagger, 0) * 85ms);
+      }
+      @keyframes itemRise {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .slide {
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+        min-height: min(670px, calc(100vh - 195px));
+        padding: clamp(22px, 4vw, 46px);
+        background: var(--bg-panel);
+        backdrop-filter: blur(18px);
+        border: 1px solid var(--border);
+        box-shadow:
+          0 24px 70px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Pohyblivý neonový roh na každém slidu */
+      .slide::before {
+        content: "";
+        position: absolute;
+        top: -90px;
+        right: -90px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 245, 212, 0.2), transparent 70%);
+        pointer-events: none;
+        animation: orbFloat 7s ease-in-out infinite alternate;
+      }
+      .slide--court-glow::before {
+        background: radial-gradient(circle, rgba(255, 107, 26, 0.26), transparent 70%);
+      }
+      @keyframes orbFloat {
+        from { transform: translate(0, 0) scale(1); }
+        to { transform: translate(-24px, 22px) scale(1.18); }
+      }
+
+      .slide__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 14px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .scoreboard-num {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--signal);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .scoreboard-num b {
+        background: var(--signal);
+        color: #070b10;
+        padding: 2px 7px;
+      }
+
+      .block-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 5px 11px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--gold);
+      }
+
+      .slide__body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .slide__title {
+        margin: 0;
+        font-size: clamp(1.9rem, 4.4vw, 3.35rem);
+        font-weight: 800;
+        line-height: 1.07;
+        letter-spacing: -0.04em;
+        max-width: 22ch;
+      }
+
+      .accent-court {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        background: linear-gradient(120deg, var(--court), var(--gold), var(--signal));
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradientShift 5s ease infinite;
+      }
+      @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      .slide__lead {
+        margin: 0;
+        font-size: clamp(1.03rem, 1.55vw, 1.25rem);
+        color: var(--muted);
+        max-width: 66ch;
+      }
+      .slide__lead strong {
+        color: var(--ink);
+      }
+
+      /* Skákající basketbalový míč na titulce */
+      .hero-split {
+        display: grid;
+        grid-template-columns: 1.3fr auto;
+        gap: 24px;
+        align-items: center;
+      }
+      .bounce-court {
+        width: 116px;
+        height: 132px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        position: relative;
+      }
+      .bounce-ball {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 30%, #ff9b54, #ff6b1a 60%, #9a2f00);
+        border: 2px solid #160a02;
+        box-shadow: 0 0 32px rgba(255, 107, 26, 0.55);
+        position: relative;
+        animation: ballBounce 1.15s cubic-bezier(0.35, 0.05, 0.55, 0.95) infinite;
+      }
+      .bounce-ball::before,
+      .bounce-ball::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid rgba(15, 10, 5, 0.55);
+      }
+      .bounce-ball::before {
+        clip-path: inset(0 46% 0 46%);
+        background: rgba(15, 10, 5, 0.55);
+      }
+      .bounce-ball::after {
+        clip-path: inset(46% 0 46% 0);
+        background: rgba(15, 10, 5, 0.55);
+      }
+      .bounce-shadow {
+        width: 64px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(0, 245, 212, 0.35);
+        filter: blur(4px);
+        margin-top: 12px;
+        animation: shadowPulse 1.15s ease-in-out infinite;
+      }
+      @keyframes ballBounce {
+        0%, 100% { transform: translateY(-34px) scale(1, 1); }
+        48% { transform: translateY(0) scale(1.08, 0.92); }
+      }
+      @keyframes shadowPulse {
+        0%, 100% { transform: scaleX(0.65); opacity: 0.4; }
+        48% { transform: scaleX(1.1); opacity: 0.95; }
+      }
+
+      /* --- Otázka pro třídu --- */
+      .question-box {
+        border: 1px solid rgba(255, 107, 26, 0.55);
+        border-left: 5px solid var(--court);
+        background: linear-gradient(135deg, rgba(255, 107, 26, 0.14), rgba(14, 22, 32, 0.9));
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .question-box__label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #ff9c66;
+        font-weight: 600;
+      }
+      .question-box__text {
+        margin: 0;
+        font-size: clamp(1.03rem, 1.55vw, 1.22rem);
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .reveal-btn {
+        align-self: flex-start;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 8px 14px;
+        background: var(--signal);
+        color: #070b10;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 140ms ease, box-shadow 140ms ease;
+      }
+      .reveal-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 245, 212, 0.35);
+      }
+      .reveal-answer {
+        padding-top: 8px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.2);
+        color: #dce7f3;
+        font-size: 0.98rem;
+        animation: itemRise 320ms var(--ease-spring) both;
+      }
+
+      /* --- Karty & 3D Tilt efekt --- */
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+      .tilt-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        transform-style: preserve-3d;
+        position: relative;
+      }
+      .tilt-card:hover {
+        border-color: var(--signal);
+        box-shadow: 0 14px 36px rgba(0, 245, 212, 0.14);
+      }
+      .tilt-card--court { border-color: rgba(255, 107, 26, 0.55); }
+      .tilt-card--court:hover { border-color: var(--court); box-shadow: 0 14px 36px rgba(255, 107, 26, 0.2); }
+      .tilt-card--signal { border-color: rgba(0, 245, 212, 0.6); }
+      .tilt-card--warn { border-color: rgba(255, 77, 109, 0.55); background: rgba(45, 16, 24, 0.72); }
+      .tilt-card--ok { border-color: rgba(34, 197, 94, 0.55); background: rgba(14, 40, 26, 0.72); }
+
+      .card-kicker {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--signal);
+      }
+      .tilt-card--court .card-kicker { color: #ff9c66; }
+      .card-title {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 800;
+      }
+      .tilt-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      /* --- Živá anketa (Slide 1) --- */
+      .poll-list { display: grid; gap: 10px; }
+      .poll-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        padding: 13px 16px;
+        color: var(--ink);
+        text-align: left;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 140ms ease, transform 120ms ease;
+      }
+      .poll-item:hover {
+        border-color: var(--signal);
+        transform: translateX(4px);
+      }
+      .poll-item__bar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 0%;
+        background: linear-gradient(90deg, rgba(255, 107, 26, 0.35), rgba(0, 245, 212, 0.32));
+        transition: width 320ms var(--ease-spring);
+      }
+      .poll-item__text, .poll-item__count { position: relative; z-index: 1; }
+      .poll-item__count {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--signal);
+        font-weight: 600;
+      }
+
+      /* --- Taktická tabule hřiště (Slide 3) --- */
+      .court-layout {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .tactical-svg-wrap {
+        position: relative;
+        background: linear-gradient(160deg, #101b27, #0b131c);
+        border: 1px solid rgba(255, 107, 26, 0.45);
+        padding: 16px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        overflow: hidden;
+      }
+      .tactical-lines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.45;
+      }
+      .pass-line {
+        stroke-dasharray: 8 6;
+        animation: dashFlow 1.6s linear infinite;
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -28; }
+      }
+      .court-role {
+        position: relative;
+        z-index: 1;
+        border: 1px solid var(--border);
+        background: rgba(14, 22, 32, 0.88);
+        color: var(--ink);
+        padding: 14px;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: all 160ms ease;
+      }
+      .court-role:hover,
+      .court-role.is-selected {
+        border-color: var(--court);
+        background: rgba(255, 107, 26, 0.18);
+        transform: translateY(-2px);
+        box-shadow: 0 0 24px rgba(255, 107, 26, 0.25);
+      }
+      .court-role__pos {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+      }
+      .court-role__name { font-weight: 800; font-size: 1.05rem; }
+
+      .court-detail {
+        border: 1px solid var(--signal);
+        background: rgba(0, 245, 212, 0.06);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      /* --- Tichá pošta dopravníkový pás (Slide 4) --- */
+      .whisper-chain {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .whisper-step {
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: relative;
+      }
+      body.is-deck .slide.is-active .whisper-step {
+        animation: itemRise 480ms var(--ease-spring) both;
+        animation-delay: calc(var(--w, 0) * 140ms);
+      }
+      .whisper-step--broken {
+        border-color: var(--danger);
+        background: rgba(255, 77, 109, 0.14);
+        animation: glitchPulse 2.4s ease-in-out infinite !important;
+      }
+      @keyframes glitchPulse {
+        0%, 92%, 100% { transform: translate(0, 0); }
+        94% { transform: translate(-2px, 1px); }
+        96% { transform: translate(2px, -1px); }
+        98% { transform: translate(-1px, 0); }
+      }
+      .whisper-step__who {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--signal);
+      }
+
+      /* --- Kvíz halucinací (Slide 6) --- */
+      .foul-card {
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--ink);
+        padding: 18px;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: all 180ms ease;
+      }
+      .foul-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-3px);
+      }
+      .foul-card.is-checked.is-foul {
+        border-color: var(--danger);
+        background: rgba(255, 77, 109, 0.16);
+      }
+      .foul-card.is-checked.is-clean {
+        border-color: var(--ok);
+        background: rgba(34, 197, 94, 0.15);
+      }
+      .foul-card__verdict {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--gold);
+      }
+
+      /* --- Slide 7 rychlostní ukazatel --- */
+      .speed-bar {
+        height: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .speed-bar__fill {
+        height: 100%;
+      }
+      .speed-bar__fill--slow {
+        width: 18%;
+        background: var(--danger);
+      }
+      .speed-bar__fill--fast {
+        width: 96%;
+        background: linear-gradient(90deg, var(--court), var(--signal));
+        animation: barSweep 2s var(--ease-spring) infinite alternate;
+      }
+      @keyframes barSweep {
+        from { width: 78%; }
+        to { width: 100%; }
+      }
+
+      /* --- Slide 8 karty tvorby --- */
+      .create-card {
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--ink);
+        padding: 18px;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: all 160ms ease;
+      }
+      .create-card:hover,
+      .create-card.is-active {
+        border-color: var(--signal);
+        background: rgba(0, 245, 212, 0.12);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0, 245, 212, 0.18);
+      }
+      .create-preview {
+        border: 1px solid var(--signal);
+        background: rgba(0, 245, 212, 0.09);
+        padding: 16px 20px;
+        font-size: 1rem;
+      }
+      .create-preview strong { color: var(--signal); }
+
+      /* --- Slide 9 prompt přepínač --- */
+      .prompt-switch { display: flex; gap: 10px; flex-wrap: wrap; }
+      .prompt-board {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .prompt-code {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.55;
+        background: #05080c;
+        border: 1px solid var(--border);
+        padding: 18px;
+        white-space: pre-wrap;
+        min-height: 140px;
+      }
+
+      /* --- Slide 10 simulátor + mini-hra --- */
+      .demo-stage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .sim-terminal {
+        background: #05080c;
+        border: 1px solid var(--signal);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .sim-log {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--muted);
+        min-height: 165px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .sim-log li.is-done { color: var(--signal); font-weight: 600; }
+
+      .game-box {
+        border: 1px solid var(--court);
+        background: rgba(20, 29, 40, 0.92);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .game-hud {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+      }
+      .game-court {
+        position: relative;
+        height: 185px;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(255, 107, 26, 0.25), transparent 65%),
+          #091018;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        user-select: none;
+      }
+      .game-hoop {
+        position: absolute;
+        top: 24px;
+        width: 68px;
+        height: 14px;
+        background: var(--court);
+        border: 2px solid var(--ink);
+        transform: translateX(-50%);
+        box-shadow: 0 0 18px rgba(255, 107, 26, 0.6);
+      }
+      .game-hoop::after {
+        content: "";
+        position: absolute;
+        left: 9px;
+        right: 9px;
+        top: 12px;
+        height: 24px;
+        border: 2px dashed rgba(244, 247, 251, 0.72);
+        border-top: none;
+        transition: transform 200ms ease;
+      }
+      .game-hoop.is-swish::after {
+        transform: scaleY(1.25) skewX(6deg);
+      }
+      .game-ball {
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 30%, #ffb067, #ff6b1a 68%, #9a2f00);
+        border: 2px solid #070b10;
+        box-shadow: 0 0 16px rgba(255, 107, 26, 0.65);
+        transform: translate(-50%, 0);
+        transition: bottom 250ms cubic-bezier(0.2, 0.85, 0.4, 1);
+      }
+      .game-msg {
+        position: absolute;
+        bottom: 8px;
+        left: 12px;
+        right: 12px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--signal);
+      }
+
+      .action-btn {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 600;
+        padding: 11px 18px;
+        border: none;
+        cursor: pointer;
+        transition: transform 140ms ease, box-shadow 140ms ease;
+      }
+      .action-btn:hover { transform: translateY(-2px); }
+      .action-btn--court {
+        background: var(--court);
+        color: #070b10;
+        box-shadow: 0 6px 22px rgba(255, 107, 26, 0.4);
+      }
+      .action-btn--signal {
+        background: var(--signal);
+        color: #070b10;
+        box-shadow: 0 6px 22px rgba(0, 245, 212, 0.35);
+      }
+      .action-btn--ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+
+      /* --- Slide 12 share box --- */
+      .share-card {
+        border: 1px solid var(--signal);
+        background: rgba(0, 245, 212, 0.07);
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .share-url {
+        font-family: var(--font-mono);
+        font-size: clamp(1rem, 2.2vw, 1.45rem);
+        color: var(--signal);
+        font-weight: 600;
+        word-break: break-all;
+      }
+
+      /* --- Spodní ovládací lišta --- */
+      .deck-footer-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        background: rgba(7, 11, 16, 0.92);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--signal);
+        padding: 10px clamp(12px, 4vw, 48px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .deck-nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .nav-btn {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 9px 14px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+      .nav-btn:hover:not(:disabled) { border-color: var(--signal); color: var(--signal); }
+      .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+      .nav-btn--primary {
+        background: var(--signal);
+        color: #070b10;
+        border-color: var(--signal);
+        font-weight: 600;
+      }
+      .nav-btn--primary:hover:not(:disabled) {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #070b10;
+      }
+      .slide-select {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        background: #0f1722;
+        color: var(--ink);
+        border: 1px solid var(--border);
+        padding: 9px 10px;
+        max-width: 240px;
+      }
+      .deck-hint {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* Poznámky lektora */
+      .speaker-note {
+        display: none;
+        margin: 4px 0 0;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--gold);
+      }
+      body.show-notes .speaker-note { display: block; }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      @media (max-width: 840px) {
+        .hero-split,
+        .court-layout,
+        .prompt-board,
+        .demo-stage {
+          grid-template-columns: 1fr;
+        }
+        .bounce-court { display: none; }
+        .deck-hint { display: none; }
+        .slide { min-height: auto; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
   <body class="is-deck">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NFFHHFL"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
     <a class="skip-link" href="#prezentace">Přeskočit na prezentaci</a>
 
-    <!-- Progress bar -->
+    <div class="court-backdrop" aria-hidden="true"></div>
+    <canvas id="arenaCanvas" aria-hidden="true"></canvas>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- Shot-clock Progress Bar -->
     <div class="deck-progress" aria-hidden="true">
       <div class="deck-progress__fill" id="deckProgressFill"></div>
     </div>
 
+    <!-- Kinetic Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>🏀 TRENÉR BASKETBALU × PRODUCT OWNER × AI PARŤÁK</span>
+        <span>⚡ PRO 6.–9. TŘÍDU ZŠ</span>
+        <span>🎮 TVOŘ HRY · PROGRAMY · WEBY · GRAFIKU</span>
+        <span>🧠 PŘEMÝŠLEJ JINAK NEŽ OSTATNÍ</span>
+        <span>🏀 TRENÉR BASKETBALU × PRODUCT OWNER × AI PARŤÁK</span>
+        <span>⚡ PRO 6.–9. TŘÍDU ZŠ</span>
+      </div>
+    </div>
+
     <!-- Top Header -->
     <header class="deck-header">
-      <div class="deck-header__brand">
-        <a class="logo" href="../" aria-label="Petr Soukup — domů">
-          <svg
-            class="logo__mark"
-            viewBox="0 0 96 96"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <g fill="none" stroke="#0E1518" stroke-width="9" stroke-linecap="square">
-              <path d="M31 20 L9 48 L31 76" />
-              <path d="M65 20 L87 48 L65 76" />
+      <div class="deck-brand">
+        <a class="logo" href="/" aria-label="Petr Soukup — domů">
+          <svg class="logo__mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <rect width="96" height="96" fill="#0f1722" stroke="#00F5D4" stroke-width="3" />
+            <g fill="none" stroke="#F4F7FB" stroke-width="8" stroke-linecap="square">
+              <path d="M31 20 L11 48 L31 76" />
+              <path d="M65 20 L85 48 L65 76" />
             </g>
-            <circle cx="48" cy="48" r="10.5" fill="#0FB2A0" />
+            <circle cx="48" cy="48" r="10.5" fill="#FF6B1A" />
           </svg>
           <span>
             <span class="logo__name">Petr Soukup</span>
-            <span class="logo__role">ZŠ přednáška · 6.–9. třída</span>
+            <span class="logo__role">ZŠ · 6.–9. třída</span>
           </span>
         </a>
-        <span class="deck-header__badge">🏀 Basket × AI</span>
+        <span class="live-pill"><span class="live-pill__dot"></span> Live Aréna</span>
       </div>
 
-      <div class="deck-header__controls">
-        <button class="mode-btn mode-btn--signal" id="btnModeDeck" type="button" aria-pressed="true">
-          Prezentace
-        </button>
-        <button class="mode-btn" id="btnModeScroll" type="button" aria-pressed="false">
-          Čtení / Mobil
-        </button>
-        <button class="mode-btn" id="btnNotes" type="button" aria-pressed="false" title="Klávesa N">
-          Poznámky
-        </button>
-        <button class="mode-btn" id="btnFullscreen" type="button" title="Klávesa F">
-          Celá obrazovka
-        </button>
+      <div class="deck-controls">
+        <button class="mode-btn" id="btnModeDeck" type="button" aria-pressed="true">Prezentace</button>
+        <button class="mode-btn" id="btnModeScroll" type="button" aria-pressed="false">Čtení / Mobil</button>
+        <button class="mode-btn" id="btnNotes" type="button" aria-pressed="false" title="Klávesa N">Poznámky</button>
+        <button class="mode-btn" id="btnFullscreen" type="button" title="Klávesa F">Fullscreen</button>
       </div>
     </header>
 
     <main class="deck-main" id="prezentace">
-      <!-- ================================================================
-           SLIDE 1 — TITULNÍ & ŽIVÁ ANKETA
-           ================================================================ -->
-      <section class="slide slide--ink is-active" data-slide="1">
+      <!-- SLIDE 1 -->
+      <section class="slide slide--court-glow is-active" data-slide="1">
         <div class="slide__top">
-          <span class="slide__num">Slide 01 / 12</span>
-          <span class="slide__block-tag">Blok 1 · Rozehřátí</span>
+          <span class="scoreboard-num"><b>Q1</b> Slide 01 / 12</span>
+          <span class="block-tag">Blok 1 · Rozehřátí</span>
         </div>
-
         <div class="slide__body">
-          <h1 class="slide__title">
-            Trenér, nebo šéf počítačů?
-            <span class="accent-court">(Spoiler: obojí.)</span>
-          </h1>
-          <p class="slide__lead">
-            Ahoj! Jmenuji se <strong>Petr Soukup</strong>. Přes den pracuji v IT jako <strong>Product Owner</strong> a po práci trénuji <strong>basketbal</strong>. Zní to jako dvě úplně jiné planety — ale ve skutečnosti je to skoro stejná práce.
-          </p>
+          <div class="hero-split">
+            <div>
+              <h1 class="slide__title anim" style="--stagger: 0">
+                Trenér, nebo šéf počítačů?
+                <span class="accent-court">(Spoiler: obojí.)</span>
+              </h1>
+              <p class="slide__lead anim" style="--stagger: 1; margin-top: 14px;">
+                Ahoj! Jmenuji se <strong>Petr Soukup</strong>. Přes den pracuji v IT jako <strong>Product Owner</strong> a po práci trénuji <strong>basketbal</strong>. Zní to jako dvě úplně jiné planety — ale ve skutečnosti je to skoro stejná hra.
+              </p>
+            </div>
+            <div class="bounce-court anim" style="--stagger: 2" aria-hidden="true">
+              <div class="bounce-ball"></div>
+              <div class="bounce-shadow"></div>
+            </div>
+          </div>
 
-          <div>
-            <p class="eyebrow" style="color: var(--signal); margin-bottom: 10px;">
+          <div class="anim" style="--stagger: 3">
+            <p class="eyebrow" style="color: var(--signal); margin-bottom: 8px;">
               Rychlá anketa na rozjezd (zvedněte ruku — kliknutím sečteme hlasy):
             </p>
             <div class="poll-list">
@@ -142,92 +1220,73 @@
                 <span class="poll-item__count">0 hlasů (0 %)</span>
               </button>
             </div>
-            <button
-              id="pollReset"
-              type="button"
-              style="margin-top: 8px; background: none; border: none; color: var(--on-ink-muted); font-family: var(--font-mono); font-size: 11px; cursor: pointer; text-decoration: underline;"
-            >
+            <button id="pollReset" type="button" style="margin-top: 8px; background: none; border: none; color: var(--muted); font-family: var(--font-mono); font-size: 11px; cursor: pointer; text-decoration: underline;">
               Vynulovat anketu
             </button>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka pro tebe: Než začneš vysvětlovat, nech je hlasovat zvednutím ruky a klikej na lišty. Výborně to prolomí ledy hned v první minutě.
-        </p>
+        <p class="speaker-note">Poznámka: Než začneš vysvětlovat, nech je hlasovat zvednutím ruky a klikej na lišty. Okamžitě to vtáhne celou třídu.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 2 — DVA SVĚTY JEDNOHO ČLOVĚKA
-           ================================================================ -->
+      <!-- SLIDE 2 -->
       <section class="slide" data-slide="2">
         <div class="slide__top">
-          <span class="slide__num">Slide 02 / 12</span>
-          <span class="slide__block-tag">Blok 1 · Kdo jsem</span>
+          <span class="scoreboard-num"><b>Q1</b> Slide 02 / 12</span>
+          <span class="block-tag">Blok 1 · Dva světy</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Dva světy, <span class="accent-court">jedno pravidlo</span>
           </h2>
-
-          <div class="grid-2">
-            <div class="panel panel--court">
-              <span class="panel__kicker">Odpoledne · Tělocvična</span>
-              <h3 class="panel__title">🏀 Trenér basketbalu</h3>
-              <p>
-                Píšťalka, taktická tabule, střídání a hlas v tělocvičně. Hlídám, aby tým věděl, co hraje, držel spolu a v důležité chvíli nepanikařil.
-              </p>
+          <div class="grid-2 anim" style="--stagger: 1">
+            <div class="tilt-card tilt-card--court">
+              <span class="card-kicker">Odpoledne · Tělocvična</span>
+              <h3 class="card-title">🏀 Trenér basketbalu</h3>
+              <p>Píšťalka, taktická tabule, střídání a energie u lavičky. Hlídám, aby tým věděl, co hraje, držel spolu a v poslední minutě nepanikařil.</p>
             </div>
-
-            <div class="panel panel--dark">
-              <span class="panel__kicker">Přes den · Technologie</span>
-              <h3 class="panel__title">💻 Product Owner v IT</h3>
-              <p>
-                Tým programátorů, grafiků a dnes už i umělé inteligence. Hlídám, aby nevznikaly zbytečné věci a aplikace lidem opravdu pomáhala.
-              </p>
+            <div class="tilt-card tilt-card--signal">
+              <span class="card-kicker">Přes den · Technologie</span>
+              <h3 class="card-title">💻 Product Owner v IT</h3>
+              <p>Tým grafiků, programátorů, testerů — a dnes už i AI parťáků. Hlídám, aby nevznikaly zbytečné funkce a aplikace lidem opravdu fungovala.</p>
             </div>
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 2">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Co mají společného basketbalový tým v poslední minutě zápasu a aplikace v mobilu, která vám zrovna zamrzla?“
-            </p>
+            <p class="question-box__text">„Co mají společného basketbalový tým v poslední minutě zápasu a aplikace v mobilu, která vám zrovna zamrzla?“</p>
             <button class="reveal-btn" type="button">Ukázat pointu</button>
             <div class="reveal-answer" hidden>
-              <strong>Pointa:</strong> Obojí drží pohromadě jen tehdy, když každý ví, co má dělat, a tým si navzájem rozumí. Jakmile si každý hraje na vlastním písečku, je z toho zmatek.
+              <strong>Pointa:</strong> Obojí funguje jen tehdy, když každý ví, co má dělat, a tým si rozumí. Jakmile si každý hraje na vlastním písečku, je z toho zmatek.
             </div>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Nech 2–3 žáky tipnout odpověď, než klikneš na „Ukázat pointu“. Často řeknou něco vtipného o nervózním trenérovi nebo lagující Wi-Fi.
-        </p>
+        <p class="speaker-note">Poznámka: Nech 2–3 žáky tipnout odpověď, než klikneš na „Ukázat pointu“.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 3 — PRODUCT OWNER = TRENÉR TÝMU
-           ================================================================ -->
-      <section class="slide slide--sand" data-slide="3">
+      <!-- SLIDE 3 -->
+      <section class="slide slide--court-glow" data-slide="3">
         <div class="slide__top">
-          <span class="slide__num">Slide 03 / 12</span>
-          <span class="slide__block-tag">Blok 1 · Hlavní myšlenka</span>
+          <span class="scoreboard-num"><b>Q1</b> Slide 03 / 12</span>
+          <span class="block-tag">Blok 1 · Hlavní myšlenka</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Product Owner je vlastně <span class="accent-court">trenér týmu</span>
           </h2>
-          <p class="slide__lead">
-            Klikni na jednotlivé hráče na palubovce a podívej se, kdo je kdo při tvorbě aplikace nebo hry:
+          <p class="slide__lead anim" style="--stagger: 1">
+            Klikni na pozice na pohyblivé taktické tabuli a zjisti, kdo má jaký úkol při tvorbě aplikace nebo hry:
           </p>
-
-          <div class="court-layout">
-            <div class="court-board">
+          <div class="court-layout anim" style="--stagger: 2">
+            <div class="tactical-svg-wrap">
+              <svg class="tactical-lines" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="8" y="8" width="384" height="244" fill="none" stroke="#ff6b1a" stroke-width="2" />
+                <circle cx="200" cy="130" r="48" fill="none" stroke="#ff6b1a" stroke-width="2" />
+                <path class="pass-line" d="M 95 65 Q 200 20 305 65" fill="none" stroke="#00f5d4" stroke-width="2.5" />
+                <path class="pass-line" d="M 305 65 Q 340 130 305 195" fill="none" stroke="#ffd166" stroke-width="2.5" />
+                <path class="pass-line" d="M 95 195 Q 200 235 305 195" fill="none" stroke="#ff6b1a" stroke-width="2.5" />
+              </svg>
               <button class="court-role is-selected" type="button" data-role="coach">
                 <span class="court-role__pos">Lavička</span>
-                <span class="court-role__name">📋 Trenér</span>
+                <span class="court-role__name">📋 Trenér (PO)</span>
               </button>
               <button class="court-role" type="button" data-role="pg">
                 <span class="court-role__pos">Rozehrávač</span>
@@ -242,322 +1301,250 @@
                 <span class="court-role__name">🛡️ Tester</span>
               </button>
             </div>
-
             <div class="court-detail">
-              <span class="panel__kicker" id="courtDetailKicker">Lavička · Taktika</span>
-              <h3 class="panel__title" id="courtDetailTitle">Trenér = Product Owner</h3>
-              <p id="courtDetailDesc">
+              <span class="card-kicker" id="courtDetailKicker">Lavička · Taktika</span>
+              <h3 class="card-title" id="courtDetailTitle">Trenér = Product Owner</h3>
+              <p id="courtDetailDesc" style="margin: 0; color: #dce7f3;">
                 Nehází všechny trojky sám. Rozumí tomu, proč zápas hrajeme, kreslí strategii na tabuli, domlouvá spolupráci mezi hráči a hlídá, aby tým hrál jako jeden celek.
               </p>
             </div>
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 3">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Kdyby trenér během zápasu vběhl na hřiště a chtěl hrát za všech pět hráčů sám — vyhrál by?“
-            </p>
+            <p class="question-box__text">„Kdyby trenér během zápasu vběhl na hřiště a chtěl hrát za všech pět hráčů sám — vyhrál by?“</p>
             <button class="reveal-btn" type="button">Ukázat pointu</button>
             <div class="reveal-answer" hidden>
-              <strong>Pointa:</strong> Ne! Trenér tu není od toho, aby dělal práci za ostatní. Dohlíží na to, aby <strong>tým hrál chytřeji a lépe</strong>. Úplně stejně funguje Product Owner.
+              <strong>Pointa:</strong> Ne! Trenér tu není od toho, aby dělal práci za ostatní. Dohlíží na to, aby <strong>tým pracoval chytřeji a lépe</strong>. Úplně stejně funguje Product Owner.
             </div>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Projdi postupně všechny 4 role kliknutím. Zeptej se, jestli někdo ze třídy hraje nějaký týmový sport (fotbal, florbal, volejbal) — funguje to všude stejně.
-        </p>
+        <p class="speaker-note">Poznámka: Proklikni všechny 4 hráče. Zeptej se třídy, kdo hraje nějaký týmový sport — role fungují úplně stejně.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 4 — TICHÁ POŠTA BEZ AI (ZE ZKUŠENOSTI UPCE)
-           ================================================================ -->
+      <!-- SLIDE 4 -->
       <section class="slide" data-slide="4">
         <div class="slide__top">
-          <span class="slide__num">Slide 04 / 12</span>
-          <span class="slide__block-tag">Blok 2 · Jak to drhlo dřív</span>
+          <span class="scoreboard-num"><b>Q2</b> Slide 04 / 12</span>
+          <span class="block-tag">Blok 2 · Tichá pošta</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Proč to dřív připomínalo <span class="accent-court">tichou poštu</span>
           </h2>
-          <p class="slide__lead">
-            Než přišla AI, trvala cesta od nápadu k hotové věci týdny. Každý v řetězu si to přeložil trochu po svém:
+          <p class="slide__lead anim" style="--stagger: 1">
+            Než přišla AI, musel nápad projít přes řetěz lidí. A pokaždé se po cestě něco trochu ztratilo nebo popletlo:
           </p>
-
           <div class="whisper-chain">
-            <div class="whisper-step">
+            <div class="whisper-step" style="--w: 1">
               <span class="whisper-step__who">1. Nápad</span>
               <strong>„Chci super basketbalový koš!“</strong>
             </div>
-            <div class="whisper-step">
+            <div class="whisper-step" style="--w: 2">
               <span class="whisper-step__who">2. Zápis úkolu</span>
               <span>„Kruh s obroučkou ve výšce…“</span>
             </div>
-            <div class="whisper-step">
+            <div class="whisper-step" style="--w: 3">
               <span class="whisper-step__who">3. Grafik</span>
               <span>Nakreslí oranžový kruh s kolečky.</span>
             </div>
-            <div class="whisper-step">
+            <div class="whisper-step" style="--w: 4">
               <span class="whisper-step__who">4. Programátor</span>
-              <span>Napíše kód pro pohyb do stran.</span>
+              <span>Napíše kód pro jízdu do stran.</span>
             </div>
-            <div class="whisper-step whisper-step--broken">
+            <div class="whisper-step whisper-step--broken" style="--w: 5">
               <span class="whisper-step__who">5. Výsledek po měsíci</span>
               <strong>🚕 Žlutý taxík bez obroučky!</strong>
             </div>
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 2">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Zkoušeli jste někdy po telefonu vysvětlit kamarádovi, jak přesně má postavit základnu v Minecraftu nebo najít věc ve hře? Dopadlo to přesně podle vás?“
-            </p>
+            <p class="question-box__text">„Zkoušeli jste někdy po telefonu vysvětlit kamarádovi, jak přesně má postavit základnu v Minecraftu? Dopadlo to podle vás?“</p>
             <button class="reveal-btn" type="button">Ukázat pointu</button>
             <div class="reveal-answer" hidden>
-              <strong>Pointa:</strong> Mezi lidmi se při předávání informací vždycky něco ztratí („tichá pošta“) a čeká se na odpovědi. Proto bylo potřeba tolik schůzek.
+              <strong>Pointa:</strong> Při předávání mezi mnoha lidmi vzniká zpoždění a šum („tichá pošta“). Proto dřív jednoduchá změna trvala týdny.
             </div>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Tady si klidně udělej legraci ze „schůzek dospělých“, které trvají hodinu a pak se všichni domluví na další schůzku.
-        </p>
+        <p class="speaker-note">Poznámka: Udělej legraci z nekonečných schůzek, kde se lidi hodinu domlouvají na tom, kdy bude další schůzka.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 5 — NOVÝ SPOLUHRÁČ: AI NA LAVIČCE
-           ================================================================ -->
-      <section class="slide slide--ink" data-slide="5">
+      <!-- SLIDE 5 -->
+      <section class="slide" data-slide="5">
         <div class="slide__top">
-          <span class="slide__num">Slide 05 / 12</span>
-          <span class="slide__block-tag">Blok 2 · Příchod AI</span>
+          <span class="scoreboard-num"><b>Q2</b> Slide 05 / 12</span>
+          <span class="block-tag">Blok 2 · Nový spoluhráč</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Nový spoluhráč na lavičce: <span class="accent-court">AI parťák</span>
           </h2>
-          <p class="slide__lead">
-            Umělá inteligence se za poslední roky změnila z obyčejného chatu na skutečného spoluhráče v týmu:
+          <p class="slide__lead anim" style="--stagger: 1">
+            Umělá inteligence prošla během chvilky třemi levely — od chytrého chatu až po aktivního hráče v týmu:
           </p>
-
-          <div class="grid-3">
-            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
-              <span class="panel__kicker">1. Generace</span>
-              <h3 class="panel__title">💬 Chytrý slovník</h3>
-              <p>Zeptáš se v okně chatu, odpoví ti textem. Jako když se ptáš kamaráda přes zprávy, ale všechno si musíš zkopírovat a udělat sám.</p>
+          <div class="grid-3 anim" style="--stagger: 2">
+            <div class="tilt-card">
+              <span class="card-kicker">Level 1</span>
+              <h3 class="card-title">💬 Chytrý slovník</h3>
+              <p>Zeptáš se v okně chatu, odpoví ti textem. Jako chytrý kamarád na zprávách — ale všechno pak musíš udělat sám.</p>
             </div>
-            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
-              <span class="panel__kicker">2. Generace</span>
-              <h3 class="panel__title">🤝 Přihrávač</h3>
-              <p>Sedí přímo vedle tebe v programu a rovnou ti doplňuje věty, kód nebo obrázky podle toho, co zrovna tvoříš.</p>
+            <div class="tilt-card tilt-card--court">
+              <span class="card-kicker">Level 2</span>
+              <h3 class="card-title">🤝 Přihrávač</h3>
+              <p>Sedí vedle tebe přímo v programu a rovnou doplňuje věty, obrázky nebo kousky kódu v reálném čase.</p>
             </div>
-            <div class="panel panel--dark" style="border-color: var(--signal);">
-              <span class="panel__kicker">3. Generace · Dnes</span>
-              <h3 class="panel__title">🤖 Spoluhráč na hřišti</h3>
-              <p>Dostane od tebe jako od trenéra jasný úkol a pravidla — a sám vytvoří soubory, otestuje výsledek a připraví ho ke kontrole.</p>
+            <div class="tilt-card tilt-card--signal">
+              <span class="card-kicker">Level 3 · Dnes</span>
+              <h3 class="card-title">🤖 Spoluhráč na hřišti</h3>
+              <p>Dostane od tebe jako od trenéra jasný úkol a mantinely — a sám odmaká rutinu, vytvoří soubory i zkontroluje chyby.</p>
             </div>
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 3">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Kdo z vás už někdy použil AI (ChatGPT, Gemini…)? Ruku nahoru! A teď upřímně: kdo na referát do školy a kdo na nějakou totální blbost?“
-            </p>
+            <p class="question-box__text">„Kdo z vás už použil AI (ChatGPT, Gemini…)? Ruku nahoru! A teď upřímně: kdo na úkol do školy a kdo na nějakou totální blbost?“</p>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Zeptej se 2–3 dětí, na jakou největší blbost nebo zajímavou věc AI zkusily. Bývají z toho super odpovědi (písnička o učiteli, omluvenka, vtipný obrázek).
-        </p>
+        <p class="speaker-note">Poznámka: Zeptej se 2–3 dětí na nejvtipnější věc, kterou zkusily s AI vygenerovat.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 6 — POZOR NA FAULY (HALUCINACE AI)
-           ================================================================ -->
-      <section class="slide" data-slide="6">
+      <!-- SLIDE 6 -->
+      <section class="slide slide--court-glow" data-slide="6">
         <div class="slide__top">
-          <span class="slide__num">Slide 06 / 12</span>
-          <span class="slide__block-tag">Blok 2 · Kritické myšlení</span>
+          <span class="scoreboard-num"><b>Q2</b> Slide 06 / 12</span>
+          <span class="block-tag">Blok 2 · Kvíz rozhodčího</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Pozor na fauly: <span class="accent-court">AI umí suverénně kecat</span>
           </h2>
-          <p class="slide__lead">
-            Klikni na jednotlivé věty, které vypadají „chytře“, a zjisti, kde AI udělala faul (vymyslela si nesmysl):
+          <p class="slide__lead anim" style="--stagger: 1">
+            Klikněte na každou kartu a pískněte jako rozhodčí — kde si AI sebevědomě vymyslela nesmysl?
           </p>
-
-          <div class="grid-3">
+          <div class="grid-3 anim" style="--stagger: 2">
             <button class="foul-card" type="button" data-foul="true">
-              <span class="panel__kicker">Tvrzení A</span>
+              <span class="card-kicker">Tvrzení A</span>
               <strong>„Basketbal vznikl v roce 1998 na základě počítačové hry FIFA.“</strong>
               <span class="foul-card__verdict">Klikni a posuď jako rozhodčí →</span>
             </button>
-
             <button class="foul-card" type="button" data-foul="false">
-              <span class="panel__kicker">Tvrzení B</span>
+              <span class="card-kicker">Tvrzení B</span>
               <strong>„V basketbalu hraje na hřišti za jeden tým 5 hráčů současně.“</strong>
               <span class="foul-card__verdict">Klikni a posuď jako rozhodčí →</span>
             </button>
-
             <button class="foul-card" type="button" data-foul="true">
-              <span class="panel__kicker">Tvrzení C</span>
+              <span class="card-kicker">Tvrzení C</span>
               <strong>„V úterý máte v 7.B odpadlou první hodinu matematiky.“</strong>
               <span class="foul-card__verdict">Klikni a posuď jako rozhodčí →</span>
             </button>
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 3">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Když AI napíše do tvého projektu blbost nebo ti rozbije hru — kdo za to může: počítač, nebo trenér, který to po něm nezkontroloval?“
-            </p>
+            <p class="question-box__text">„Když AI napíše do projektu blbost nebo rozbije hru — kdo za to může: počítač, nebo trenér, který to nezkontroloval?“</p>
             <button class="reveal-btn" type="button">Ukázat pointu</button>
             <div class="reveal-answer" hidden>
-              <strong>Pointa:</strong> Vždycky člověk! AI jen hádá nejpravděpodobnější odpověď — a když něco neví (třeba váš školní rozvrh), umí si to sebevědomě vymyslet. Proto musíš u práce přemýšlet.
+              <strong>Pointa:</strong> Vždycky člověk! AI jen tipuje nejpravděpodobnější odpověď — a když nezná váš rozvrh, klidně si ho vymyslí. Proto musíš přemýšlet.
             </div>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Děti často věří AI na 100 %, když odpovídá hezkými větami. Tvrzení C jim krásně ukáže, že AI nevidí do věcí, které jí nikdo neřekl.
-        </p>
+        <p class="speaker-note">Poznámka: Nech třídu nejdřív hlasovat A/B/C a teprve pak karty odklikávej.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 7 — NOVÝ ZPŮSOB PŘEMÝŠLENÍ
-           ================================================================ -->
-      <section class="slide slide--sand" data-slide="7">
+      <!-- SLIDE 7 -->
+      <section class="slide" data-slide="7">
         <div class="slide__top">
-          <span class="slide__num">Slide 07 / 12</span>
-          <span class="slide__block-tag">Blok 3 · Nové přemýšlení</span>
+          <span class="scoreboard-num"><b>Q3</b> Slide 07 / 12</span>
+          <span class="block-tag">Blok 3 · Změna přemýšlení</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Dnes vítězí ten, kdo umí <span class="accent-court">přemýšlet jako trenér</span>
           </h2>
-
-          <div class="grid-2">
-            <div class="panel panel--warn">
-              <span class="panel__kicker">Svět před AI</span>
-              <h3 class="panel__title">⏳ Nejdřív šprtat, pak teprve tvořit</h3>
-              <p>
-                Máš v hlavě super nápad na hru. Než se ale naučíš desítky příkazů v programování, uteče půl roku — a půlka lidí to mezitím vzdá.
-              </p>
+          <div class="grid-2 anim" style="--stagger: 1">
+            <div class="tilt-card tilt-card--warn">
+              <span class="card-kicker">Svět před AI</span>
+              <h3 class="card-title">⏳ Nejdřív šprtat, pak teprve tvořit</h3>
+              <p>Máš v hlavě super nápad na hru. Než se ale naučíš stovky příkazů v kódu, uteče půl roku — a většina lidí to vzdá.</p>
+              <div class="speed-bar"><div class="speed-bar__fill speed-bar__fill--slow"></div></div>
             </div>
-
-            <div class="panel panel--ok">
-              <span class="panel__kicker">Svět s AI</span>
-              <h3 class="panel__title">🚀 Máš nápad → zadáš ho → testuješ</h3>
-              <p>
-                Dnes můžeš tvořit hned. Ale musíš umět <strong>přemýšlet</strong>: rozdělit velký nápad na malé kroky, přesně ho popsat a zkontrolovat výsledek.
-              </p>
+            <div class="tilt-card tilt-card--ok">
+              <span class="card-kicker">Svět s AI</span>
+              <h3 class="card-title">🚀 Máš nápad → zadáš ho → testuješ</h3>
+              <p>Dnes můžeš tvořit hned. Ale musíš umět <strong>přemýšlet</strong>: rozdělit velký nápad na kroky, přesně ho popsat a ohlídat výsledek.</p>
+              <div class="speed-bar"><div class="speed-bar__fill speed-bar__fill--fast"></div></div>
             </div>
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 2">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Co je dnes podle vás cennější: umět nazpaměť 100 cizích slovíček a příkazů, nebo vymyslet skvělou věc a umět ji jasně vysvětlit?“
-            </p>
+            <p class="question-box__text">„Co je dnes cennější: umět nazpaměť 100 cizích příkazů z učebnice, nebo vymyslet skvělou věc a umět ji jasně vysvětlit?“</p>
             <button class="reveal-btn" type="button">Ukázat pointu</button>
             <div class="reveal-answer" hidden>
-              <strong>Pointa:</strong> Neznamená to, že se nemáte nic učit — právě naopak! Když znáte základy (matiku, angličtinu, logiku), poznáte chyby AI a dokážete vést svůj „AI tým“ mnohem líp než ostatní.
+              <strong>Pointa:</strong> Základy (matiku, angličtinu, logiku) pořád potřebuješ — právě díky nim poznáš chyby AI a povedeš svůj tým líp než ostatní.
             </div>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Důležité poselství i pro přítomné učitele — AI neznamená „vypnout mozek“, naopak vyžaduje schopnost chápat souvislosti a klást dobré otázky.
-        </p>
+        <p class="speaker-note">Poznámka: Zdůrazni, že AI neodměňuje lenost, ale zvědavost a schopnost klást chytré otázky.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 8 — KAŽDÝ Z VÁS MŮŽE TVOŘIT
-           ================================================================ -->
-      <section class="slide" data-slide="8">
+      <!-- SLIDE 8 -->
+      <section class="slide slide--court-glow" data-slide="8">
         <div class="slide__top">
-          <span class="slide__num">Slide 08 / 12</span>
-          <span class="slide__block-tag">Blok 3 · Tvořit může každý</span>
+          <span class="scoreboard-num"><b>Q3</b> Slide 08 / 12</span>
+          <span class="block-tag">Blok 3 · Tvořit může každý</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Co všechno můžeš vytvořit <span class="accent-court">už dnes odpoledne</span>
           </h2>
-          <p class="slide__lead">
-            Díky AI nepotřebuješ vlastní firmu ani roky praxe. Klikni na kategorii a podívej se, co zvládneš vytvořit klidně v šesté třídě:
+          <p class="slide__lead anim" style="--stagger: 1">
+            Klikni na kteroukoliv kartu a podívej se, co zvládne vytvořit každý šesťák až deváťák:
           </p>
-
-          <div class="grid-4">
+          <div class="grid-4 anim" style="--stagger: 2">
             <button class="create-card is-active" type="button" data-create="hra">
-              <span class="panel__kicker">01</span>
-              <h3 class="panel__title">🎮 Vlastní hru</h3>
+              <span class="card-kicker">01 · Hry</span>
+              <h3 class="card-title">🎮 Vlastní hru</h3>
               <p>Postřehovky, kvízy, logické hádanky nebo mini-hry přímo do prohlížeče.</p>
             </button>
             <button class="create-card" type="button" data-create="apka">
-              <span class="panel__kicker">02</span>
-              <h3 class="panel__title">🛠️ Program / apku</h3>
-              <p>Nástroje, které vyřeší konkrétní problém ve třídě, doma nebo na tréninku.</p>
+              <span class="card-kicker">02 · Nástroje</span>
+              <h3 class="card-title">🛠️ Program / apku</h3>
+              <p>Chytré pomůcky do školy, na trénink nebo pro partu kamarádů.</p>
             </button>
             <button class="create-card" type="button" data-create="web">
-              <span class="panel__kicker">03</span>
-              <h3 class="panel__title">🌐 Webovku</h3>
-              <p>Vlastní stránky pro třídu, tým, kapelu nebo školní projekt.</p>
+              <span class="card-kicker">03 · Weby</span>
+              <h3 class="card-title">🌐 Webovku</h3>
+              <p>Vlastní stránky pro třídu, tým, kapelu nebo projekt do informatiky.</p>
             </button>
             <button class="create-card" type="button" data-create="grafika">
-              <span class="panel__kicker">04</span>
-              <h3 class="panel__title">🎨 Grafiku &amp; loga</h3>
-              <p>Návrhy znaků na dres, plakáty na turnaj nebo obrázky do referátu.</p>
+              <span class="card-kicker">04 · Vizuály</span>
+              <h3 class="card-title">🎨 Grafiku &amp; loga</h3>
+              <p>Návrhy znaků na dres, plakáty na turnaj nebo obrázky do prezentace.</p>
             </button>
           </div>
-
-          <div class="create-preview" id="createPreview">
+          <div class="create-preview anim" style="--stagger: 3" id="createPreview">
             <strong>Příklad pro ZŠ:</strong> Postřehovka v prohlížeči, kvíz o vaší třídě, textová únikovka nebo basketbalový simulátor trestných hodů.
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 4">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Kdyby sis dnes odpoledne mohl nechat vyrobit jednu vlastní věc — hru, web nebo apku — co by to bylo?“
-            </p>
+            <p class="question-box__text">„Kdyby sis dnes odpoledne mohl nechat postavit jednu vlastní věc — hru, web nebo apku — co by to bylo?“</p>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Vyvolej 3–4 děti a nech je říct jejich nápad nahlas. Jeden z jejich nápadů (nebo hlasování o úpravě) můžeš hned použít u ukázky na Slidu 10!
-        </p>
+        <p class="speaker-note">Poznámka: Vyvolej 3–4 žáky a nech je říct vlastní nápad nahlas.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 9 — TAKTIKA TRENÉRA: JAK ZADAT ÚKOL AI
-           ================================================================ -->
-      <section class="slide slide--sand" data-slide="9">
+      <!-- SLIDE 9 -->
+      <section class="slide" data-slide="9">
         <div class="slide__top">
-          <span class="slide__num">Slide 09 / 12</span>
-          <span class="slide__block-tag">Blok 3 · Taktika na tabuli</span>
+          <span class="scoreboard-num"><b>Q3</b> Slide 09 / 12</span>
+          <span class="block-tag">Blok 3 · Taktika trenéra</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Tajný recept trenéra: <span class="accent-court">Jak dát dobré zadání</span>
           </h2>
-
-          <div class="prompt-switch">
-            <button class="mode-btn" id="btnPromptBad" type="button" aria-pressed="true">
-              ❌ Špatný pokyn trenéra
-            </button>
-            <button class="mode-btn mode-btn--signal" id="btnPromptGood" type="button" aria-pressed="false">
-              ✅ Dobrý pokyn trenéra
-            </button>
+          <div class="prompt-switch anim" style="--stagger: 1">
+            <button class="mode-btn" id="btnPromptBad" type="button" aria-pressed="true">❌ Špatný pokyn trenéra</button>
+            <button class="mode-btn" id="btnPromptGood" type="button" aria-pressed="false">✅ Dobrý pokyn trenéra</button>
           </div>
-
-          <div class="prompt-board">
+          <div class="prompt-board anim" style="--stagger: 2">
             <div>
               <span class="eyebrow" style="display: block; margin-bottom: 8px;">Co napíšeš AI (zadání):</span>
               <div class="prompt-code" id="promptInputView">„Udělej mi nějakou hru s basketem. Ať je dobrá.“</div>
@@ -567,45 +1554,33 @@
               <div class="prompt-code" id="promptOutputView" style="color: var(--signal);">Výsledek: Prázdný bílý čtvereček, nudný text, žádná pravidla a po kliknutí se nic nestane. Stejně jako když trenér zakřičí jen „Hrajte líp!“</div>
             </div>
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 3">
             <span class="question-box__label">Úkol pro třídu</span>
-            <p class="question-box__text">
-              „Zkuste teď společně vylepšit zadání ‚Udělej mi hru‘. Co všechno musíme AI říct, aby to za něco stálo?“
-            </p>
+            <p class="question-box__text">„Zkuste společně vylepšit zadání ‚Udělej mi hru‘. Co všechno musíme AI říct, aby to za něco stálo?“</p>
             <button class="reveal-btn" type="button">Ukázat 4 body trenéra</button>
             <div class="reveal-answer" hidden>
-              <strong>4 body dobrého zadání:</strong> 1) <strong>Co</strong> tvoříme · 2) <strong>Pro koho</strong> to je · 3) <strong>Jak přesně</strong> to má fungovat (pravidla) · 4) <strong>Co má zkontrolovat</strong>, aby to nemělo chybu.
+              <strong>4 body dobrého zadání:</strong> 1) <strong>Co</strong> tvoříme · 2) <strong>Pro koho</strong> to je · 3) <strong>Jak přesně</strong> to má fungovat · 4) <strong>Co zkontrolovat</strong>, aby to nemělo chybu.
             </div>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Nejdřív nech přepínač na „Špatný pokyn“, zeptej se třídy, co by doplnili, a pak přepni na „Dobrý pokyn trenéra“.
-        </p>
+        <p class="speaker-note">Poznámka: Přepnutí na „Dobrý pokyn trenéra“ spustí i malý efekt vítězných jisker.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 10 — ŽIVÁ UKÁZKA + HRATELNÁ MINI-HRA
-           ================================================================ -->
-      <section class="slide" data-slide="10">
+      <!-- SLIDE 10 -->
+      <section class="slide slide--court-glow" data-slide="10">
         <div class="slide__top">
-          <span class="slide__num">Slide 10 / 12</span>
-          <span class="slide__block-tag">Blok 3 · Tvoříme naživo</span>
+          <span class="scoreboard-num"><b>Q3</b> Slide 10 / 12</span>
+          <span class="block-tag">Blok 3 · Živá dílna &amp; Hra</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Ukázka: <span class="accent-court">Od nápadu ke hře za chvilku</span>
           </h2>
-
-          <div class="demo-stage">
+          <div class="demo-stage anim" style="--stagger: 1">
             <div class="sim-terminal">
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
                 <span class="eyebrow" style="color: var(--signal);">AI dílna · Jak vzniká hra</span>
-                <button class="nav-btn nav-btn--primary" id="btnRunDemo" type="button">
-                  ▶ Spustit tvorbu AI
-                </button>
+                <button class="action-btn action-btn--signal" id="btnRunDemo" type="button">▶ Spustit tvorbu AI</button>
               </div>
               <ul class="sim-log" id="simLog">
                 <li>Připraveno na zadání trenéra. Klikni na „Spustit tvorbu AI“.</li>
@@ -615,145 +1590,110 @@
             <div class="game-box">
               <div class="game-hud">
                 <span>🏀 TREF KOŠ!</span>
-                <span>Skóre: <strong id="gameScore">0</strong> · Pokusy: <strong id="gameShots">0</strong></span>
+                <span>Skóre: <strong id="gameScore" style="color: var(--signal)">0</strong> · Série: <strong id="gameStreak" style="color: var(--gold)">0🔥</strong> · Pokusy: <strong id="gameShots">0</strong></span>
               </div>
               <div class="game-court" aria-label="Mini-hra Tref koš">
                 <div class="game-hoop" id="gameHoop" style="left: 50%;"></div>
                 <div class="game-ball" id="gameBall"></div>
-                <div class="game-msg" id="gameMsg">Nejdřív spusť tvorbu AI vlevo (nebo rovnou hoď!).</div>
+                <div class="game-msg" id="gameMsg">Klikej na „Hodit na koš!“ ve správnou chvíli!</div>
               </div>
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button class="btn btn--primary" id="btnShoot" type="button" style="padding: 10px 18px;">
-                  Hodit na koš!
-                </button>
-                <button class="btn btn--secondary" id="btnGameReset" type="button" style="padding: 8px 14px;">
-                  Reset skóre
-                </button>
+                <button class="action-btn action-btn--court" id="btnShoot" type="button">Hodit na koš!</button>
+                <button class="action-btn action-btn--ghost" id="btnGameReset" type="button">Reset skóre</button>
               </div>
             </div>
           </div>
 
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 2">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Hra funguje! Ale jako trenéři ji můžeme vylepšit: co byste do ní teď nechali AI přidat jako další věc?“
-            </p>
+            <p class="question-box__text">„Hra funguje! Ale jako trenéři ji můžeme vylepšit: co byste do ní teď nechali AI přidat jako další věc?“</p>
             <button class="reveal-btn" type="button">Ukázat nápady</button>
             <div class="reveal-answer" hidden>
-              <strong>Příklady vylepšení:</strong> Odpočet 30 sekund, rychlejší koš po každém zásahu, trojky za 3 body, zvuky nebo tabulka rekordů třídy! Přesně takhle iteruje Product Owner.
+              <strong>Příklady vylepšení:</strong> Odpočet 30 sekund, rychlejší koš po každém zásahu, trojky za 3 body, zvuky nebo tabulka rekordů třídy!
             </div>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Funguje 100 % offline i bez Wi-Fi! Pozvi klidně jednoho žáka dopředu, ať si zkusí trefit koš, a zeptej se třídy, co by do hry doplnili.
-        </p>
+        <p class="speaker-note">Poznámka: Pozvi jednoho žáka k notebooku, ať zkusí dát 3 koše v řadě (každý koš spustí spršku konfet!).</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 11 — 3 PRAVIDLA TRENÉRA V DOBĚ AI
-           ================================================================ -->
-      <section class="slide slide--sand" data-slide="11">
+      <!-- SLIDE 11 -->
+      <section class="slide" data-slide="11">
         <div class="slide__top">
-          <span class="slide__num">Slide 11 / 12</span>
-          <span class="slide__block-tag">Blok 4 · 3 pravidla domů</span>
+          <span class="scoreboard-num"><b>Q4</b> Slide 11 / 12</span>
+          <span class="block-tag">Blok 4 · 3 pravidla domů</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             3 pravidla trenéra <span class="accent-court">v době AI</span>
           </h2>
-
-          <div class="grid-3">
-            <div class="panel">
-              <span class="panel__kicker">Pravidlo 01</span>
-              <h3 class="panel__title">🎬 Nebuď jen divák, buď tvůrce</h3>
-              <p>
-                Mobily a AI nejsou jen na koukání na videa jiných lidí. Můžeš na nich tvořit vlastní hry, weby, grafiku i nástroje.
-              </p>
+          <div class="grid-3 anim" style="--stagger: 1">
+            <div class="tilt-card">
+              <span class="card-kicker">Pravidlo 01</span>
+              <h3 class="card-title">🎬 Nebuď jen divák, buď tvůrce</h3>
+              <p>Mobily a AI nejsou jen na koukání na videa jiných lidí. Můžeš na nich tvořit vlastní hry, weby, grafiku i nástroje.</p>
             </div>
-            <div class="panel">
-              <span class="panel__kicker">Pravidlo 02</span>
-              <h3 class="panel__title">🏀 Neboj se minout koš</h3>
-              <p>
-                Žádný hráč netrefí každou střelu. Když něco nefunguje napoprvé, prostě řekneš AI, co se pokazilo, a zkusíš jiný úhel.
-              </p>
+            <div class="tilt-card tilt-card--court">
+              <span class="card-kicker">Pravidlo 02</span>
+              <h3 class="card-title">🏀 Neboj se minout koš</h3>
+              <p>Žádný hráč netrefí každou střelu. Když něco nefunguje napoprvé, řekneš AI, co opravit, a zkusíš jiný úhel.</p>
             </div>
-            <div class="panel panel--court">
-              <span class="panel__kicker">Pravidlo 03</span>
-              <h3 class="panel__title">🧠 Ty jsi trenér, AI je tým</h3>
-              <p>
-                Nápad, přemýšlení a kontrola výsledku jsou vždycky na tobě. Ten, kdo umí dobře zadávat práci a kontrolovat chyby, vyhrává.
-              </p>
+            <div class="tilt-card tilt-card--signal">
+              <span class="card-kicker">Pravidlo 03</span>
+              <h3 class="card-title">🧠 Ty jsi trenér, AI je tým</h3>
+              <p>Nápad, přemýšlení a kontrola jsou vždycky na tobě. Ten, kdo umí dobře zadávat práci a hlídat chyby, vyhrává.</p>
             </div>
           </div>
-
-          <div class="question-box">
+          <div class="question-box anim" style="--stagger: 2">
             <span class="question-box__label">Otázka pro třídu</span>
-            <p class="question-box__text">
-              „Které z těch tří pravidel vám přijde nejdůležitější — a kdo z vás si tenhle týden zkusí něco vlastního vytvořit?“
-            </p>
+            <p class="question-box__text">„Které z těch tří pravidel vám přijde nejdůležitější — a kdo z vás si tenhle týden zkusí něco vlastního vytvořit?“</p>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Nech třídu zvednout ruce na „Kdo to zkusí ještě tenhle týden?“. Je to skvělý závěrečný závazek.
-        </p>
+        <p class="speaker-note">Poznámka: Nech děti zvednout ruce, kdo to tenhle týden doma zkusí.</p>
       </section>
 
-      <!-- ================================================================
-           SLIDE 12 — ZÁVĚR, TAHÁK NA DOMA & DOTAZY
-           ================================================================ -->
-      <section class="slide slide--ink" data-slide="12">
+      <!-- SLIDE 12 -->
+      <section class="slide slide--court-glow" data-slide="12">
         <div class="slide__top">
-          <span class="slide__num">Slide 12 / 12</span>
-          <span class="slide__block-tag">Blok 4 · Dotazy &amp; start</span>
+          <span class="scoreboard-num"><b>OT</b> Slide 12 / 12</span>
+          <span class="block-tag">Blok 4 · Dotazy &amp; Start</span>
         </div>
-
         <div class="slide__body">
-          <h2 class="slide__title">
+          <h2 class="slide__title anim" style="--stagger: 0">
             Tak co vytvoříš <span class="accent-court">jako první?</span>
           </h2>
-          <p class="slide__lead">
+          <p class="slide__lead anim" style="--stagger: 1">
             Díky za pozornost i za všechny nápady! Teď je prostor na vaše otázky — ptejte se na cokoliv kolem IT, AI i basketbalu.
           </p>
-
-          <div class="grid-3">
-            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
-              <span class="panel__kicker">Krok 1 doma</span>
-              <h3 class="panel__title">💡 Vymysli malý cíl</h3>
+          <div class="grid-3 anim" style="--stagger: 2">
+            <div class="tilt-card">
+              <span class="card-kicker">Krok 1 doma</span>
+              <h3 class="card-title">💡 Vymysli malý cíl</h3>
               <p>Nezačínej hned druhým GTA. Zkus kvíz pro kamarády, jednoduchou hru nebo web o svém koníčku.</p>
             </div>
-            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
-              <span class="panel__kicker">Krok 2 doma</span>
-              <h3 class="panel__title">📋 Napiš zadání jako trenér</h3>
+            <div class="tilt-card tilt-card--court">
+              <span class="card-kicker">Krok 2 doma</span>
+              <h3 class="card-title">📋 Napiš zadání jako trenér</h3>
               <p>Popiš co chceš, pro koho to je, jaká to má mít pravidla a ptej se AI, co by šlo vylepšit.</p>
             </div>
-            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
-              <span class="panel__kicker">Krok 3 doma</span>
-              <h3 class="panel__title">🛡️ Kontroluj &amp; ptej se</h3>
-              <p>Nikdy AI slepě nevěř a neposílej jí osobní údaje (hesla, telefon, adresu). Zkoušej a hraj si bezpečně!</p>
+            <div class="tilt-card tilt-card--signal">
+              <span class="card-kicker">Krok 3 doma</span>
+              <h3 class="card-title">🛡️ Kontroluj &amp; bezpečně</h3>
+              <p>Nikdy AI slepě nevěř a neposílej jí osobní údaje (hesla, telefon, adresu). Zkoušej a hraj si chytře!</p>
             </div>
           </div>
-
-          <div class="share-card">
+          <div class="share-card anim" style="--stagger: 3">
             <div>
-              <span class="eyebrow" style="color: var(--on-ink-muted); display: block; margin-bottom: 4px;">
-                Tahle prezentace na doma (otevři si hru i tahák na mobilu):
-              </span>
+              <span class="eyebrow" style="display: block; margin-bottom: 4px;">Prezentace i mini-hra na doma:</span>
               <span class="share-url">petr-soukup.info/zs_prednaska</span>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button class="nav-btn nav-btn--primary" id="btnCopyUrl" type="button">Zkopírovat odkaz</button>
-              <a class="nav-btn" href="mailto:petr@petr-soukup.cz">petr@petr-soukup.cz</a>
-              <a class="nav-btn" href="../">Zpět na web</a>
+              <button class="action-btn action-btn--court" id="btnCelebrate" type="button">🎉 Jdeme tvořit!</button>
+              <button class="action-btn action-btn--signal" id="btnCopyUrl" type="button">Zkopírovat odkaz</button>
+              <a class="action-btn action-btn--ghost" href="mailto:petr@petr-soukup.cz">petr@petr-soukup.cz</a>
             </div>
           </div>
         </div>
-
-        <p class="speaker-note">
-          Poznámka: Konec přednášky! Nech Slide 12 svítit na tabuli během Q&A, ať si děti můžou opsat adresu nebo se zeptat na detaily.
-        </p>
+        <p class="speaker-note">Poznámka: Klikni na „Jdeme tvořit!“ pro finální spršku konfet na závěr přednášky!</p>
       </section>
     </main>
 
@@ -777,10 +1717,473 @@
         </select>
         <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
       </div>
-
-      <span class="deck-hint">Klávesy: ← → přepínání · N poznámky · F celá obrazovka</span>
+      <span class="deck-hint">Klávesy: ← → přepínání · N poznámky · F fullscreen</span>
     </nav>
 
-    <script src="app.js"></script>
+    <script>
+      (function () {
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        const progressFill = document.getElementById('deckProgressFill');
+        const slideSelect = document.getElementById('slideSelect');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const btnModeDeck = document.getElementById('btnModeDeck');
+        const btnModeScroll = document.getElementById('btnModeScroll');
+        const btnNotes = document.getElementById('btnNotes');
+        const btnFullscreen = document.getElementById('btnFullscreen');
+
+        let currentIndex = 0;
+
+        /* --- 1. Ambientní částicová aréna na pozadí --- */
+        const arenaCanvas = document.getElementById('arenaCanvas');
+        const actx = arenaCanvas && arenaCanvas.getContext('2d');
+        const nodes = [];
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function resizeCanvases() {
+          if (arenaCanvas) {
+            arenaCanvas.width = window.innerWidth;
+            arenaCanvas.height = window.innerHeight;
+          }
+          if (confettiCanvas) {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+          }
+        }
+
+        if (actx && !reducedMotion) {
+          for (let i = 0; i < 38; i++) {
+            nodes.push({
+              x: Math.random() * window.innerWidth,
+              y: Math.random() * window.innerHeight,
+              vx: (Math.random() - 0.5) * 0.55,
+              vy: (Math.random() - 0.5) * 0.55,
+              r: 1.5 + Math.random() * 2.2,
+              color: i % 3 === 0 ? '#ff6b1a' : i % 3 === 1 ? '#00f5d4' : '#ffd166'
+            });
+          }
+          function drawArena() {
+            actx.clearRect(0, 0, arenaCanvas.width, arenaCanvas.height);
+            for (let i = 0; i < nodes.length; i++) {
+              const a = nodes[i];
+              a.x += a.vx;
+              a.y += a.vy;
+              if (a.x < 0 || a.x > arenaCanvas.width) a.vx *= -1;
+              if (a.y < 0 || a.y > arenaCanvas.height) a.vy *= -1;
+
+              actx.beginPath();
+              actx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+              actx.fillStyle = a.color;
+              actx.fill();
+
+              for (let j = i + 1; j < nodes.length; j++) {
+                const b = nodes[j];
+                const dx = a.x - b.x;
+                const dy = a.y - b.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 140) {
+                  actx.strokeStyle = `rgba(0, 245, 212, ${0.14 * (1 - dist / 140)})`;
+                  actx.lineWidth = 1;
+                  actx.beginPath();
+                  actx.moveTo(a.x, a.y);
+                  actx.lineTo(b.x, b.y);
+                  actx.stroke();
+                }
+              }
+            }
+            requestAnimationFrame(drawArena);
+          }
+          requestAnimationFrame(drawArena);
+        }
+
+        /* --- 2. Konfety / jiskry při trefě nebo úspěchu --- */
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cctx = confettiCanvas && confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimating = false;
+
+        function launchConfetti(originX, originY, count = 55) {
+          if (!cctx || reducedMotion) return;
+          const colors = ['#00f5d4', '#ff6b1a', '#ffd166', '#ffffff'];
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 3 + Math.random() * 8;
+            confettiParticles.push({
+              x: originX,
+              y: originY,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 4,
+              size: 4 + Math.random() * 6,
+              color: colors[i % colors.length],
+              life: 1
+            });
+          }
+          if (!confettiAnimating) {
+            confettiAnimating = true;
+            requestAnimationFrame(tickConfetti);
+          }
+        }
+
+        function tickConfetti() {
+          if (!cctx) return;
+          cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confettiParticles = confettiParticles.filter((p) => p.life > 0.02);
+          confettiParticles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.24;
+            p.life *= 0.965;
+            cctx.globalAlpha = p.life;
+            cctx.fillStyle = p.color;
+            cctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+          });
+          cctx.globalAlpha = 1;
+          if (confettiParticles.length > 0) {
+            requestAnimationFrame(tickConfetti);
+          } else {
+            confettiAnimating = false;
+            cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        }
+
+        window.addEventListener('resize', resizeCanvases);
+        resizeCanvases();
+
+        /* --- 3. 3D tilt efekt na kartách --- */
+        if (!reducedMotion) {
+          document.querySelectorAll('.tilt-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+              const r = card.getBoundingClientRect();
+              const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+              const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+              card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+              card.style.transform = '';
+            });
+          });
+        }
+
+        /* --- 4. Přepínání slidů a režimů --- */
+        function setMode(mode) {
+          const isDeck = mode === 'deck';
+          document.body.classList.toggle('is-deck', isDeck);
+          document.body.classList.toggle('is-scroll', !isDeck);
+          if (btnModeDeck) btnModeDeck.setAttribute('aria-pressed', String(isDeck));
+          if (btnModeScroll) btnModeScroll.setAttribute('aria-pressed', String(!isDeck));
+          if (!isDeck && slides[currentIndex]) {
+            slides[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        function showSlide(index, updateHash = true) {
+          if (index < 0 || index >= totalSlides) return;
+          currentIndex = index;
+          slides.forEach((s, i) => s.classList.toggle('is-active', i === currentIndex));
+          if (progressFill) progressFill.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+          if (slideSelect) slideSelect.value = String(currentIndex);
+          if (btnPrev) btnPrev.disabled = currentIndex === 0;
+          if (btnNext) btnNext.disabled = currentIndex === totalSlides - 1;
+          if (updateHash) history.replaceState(null, '', `#slide-${currentIndex + 1}`);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        if (btnPrev) btnPrev.addEventListener('click', () => showSlide(currentIndex - 1));
+        if (btnNext) btnNext.addEventListener('click', () => showSlide(currentIndex + 1));
+        if (slideSelect) slideSelect.addEventListener('change', (e) => showSlide(Number(e.target.value)));
+        if (btnModeDeck) btnModeDeck.addEventListener('click', () => setMode('deck'));
+        if (btnModeScroll) btnModeScroll.addEventListener('click', () => setMode('scroll'));
+
+        if (btnNotes) {
+          btnNotes.addEventListener('click', () => {
+            const active = document.body.classList.toggle('show-notes');
+            btnNotes.setAttribute('aria-pressed', String(active));
+          });
+        }
+        if (btnFullscreen) {
+          btnFullscreen.addEventListener('click', () => {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+            else document.exitFullscreen?.();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (!document.body.classList.contains('is-deck')) return;
+          const tag = (e.target && e.target.tagName) || '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+            e.preventDefault(); showSlide(currentIndex + 1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault(); showSlide(currentIndex - 1);
+          } else if (e.key === 'Home') {
+            e.preventDefault(); showSlide(0);
+          } else if (e.key === 'End') {
+            e.preventDefault(); showSlide(totalSlides - 1);
+          } else if (e.key.toLowerCase() === 'n' && btnNotes) {
+            btnNotes.click();
+          } else if (e.key.toLowerCase() === 'f' && btnFullscreen) {
+            btnFullscreen.click();
+          }
+        });
+
+        const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+        if (hashMatch) {
+          showSlide(Math.min(Math.max(Number(hashMatch[1]) - 1, 0), totalSlides - 1), false);
+        } else {
+          showSlide(0, false);
+        }
+        if (window.innerWidth < 720) setMode('scroll');
+
+        /* --- 5. Otázky s odhalením pointy --- */
+        document.querySelectorAll('.reveal-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const answer = btn.nextElementSibling;
+            if (!answer) return;
+            const isHidden = answer.hasAttribute('hidden');
+            if (isHidden) {
+              answer.removeAttribute('hidden');
+              btn.textContent = 'Skrýt pointu';
+            } else {
+              answer.setAttribute('hidden', '');
+              btn.textContent = 'Ukázat pointu';
+            }
+          });
+        });
+
+        /* --- 6. Živá třídní anketa (Slide 1) --- */
+        const pollButtons = Array.from(document.querySelectorAll('.poll-item'));
+        const pollCounts = pollButtons.map(() => 0);
+        function renderPoll() {
+          const total = pollCounts.reduce((a, b) => a + b, 0);
+          pollButtons.forEach((btn, i) => {
+            const c = pollCounts[i];
+            const pct = total > 0 ? Math.round((c / total) * 100) : 0;
+            const bar = btn.querySelector('.poll-item__bar');
+            const lbl = btn.querySelector('.poll-item__count');
+            if (bar) bar.style.width = `${pct}%`;
+            if (lbl) lbl.textContent = `${c} hlasů (${pct} %)`;
+          });
+        }
+        pollButtons.forEach((btn, i) => {
+          btn.addEventListener('click', () => { pollCounts[i] += 1; renderPoll(); });
+        });
+        const pollReset = document.getElementById('pollReset');
+        if (pollReset) pollReset.addEventListener('click', () => { pollCounts.fill(0); renderPoll(); });
+
+        /* --- 7. Taktická tabule (Slide 3) --- */
+        const roleData = {
+          coach: {
+            kicker: 'Lavička · Taktika',
+            title: 'Trenér = Product Owner',
+            desc: 'Nehází všechny trojky sám. Rozumí tomu, proč zápas hrajeme, kreslí strategii na tabuli, domlouvá spolupráci mezi hráči a hlídá, aby tým hrál jako jeden celek.'
+          },
+          pg: {
+            kicker: 'Rozehrávač · Návrh hry',
+            title: 'Rozehrávač = UX / Grafik',
+            desc: 'Vidí celé hřiště a vymýšlí, jak má akce vypadat, aby jí ostatní rozuměli. V IT kreslí obrazovky, tlačítka a cestu hráče/uživatele aplikací.'
+          },
+          wings: {
+            kicker: 'Střelci · Realizace',
+            title: 'Křídla & Střelci = Programátoři',
+            desc: 'Mění trenérův nákres ve skutečné body na tabuli. Píšou kód, propojují funkce a dnes jim na hřišti čím dál víc přihrává i AI.'
+          },
+          defense: {
+            kicker: 'Obrana · Kontrola',
+            title: 'Pivot & Obrana = Tester',
+            desc: 'Hlídají, aby tým nedostal zbytečný koš z chyby. V IT zkouší aplikaci ze všech stran, hledají bugy a kontrolují, že vše drží pohromadě.'
+          }
+        };
+        const courtRoles = Array.from(document.querySelectorAll('.court-role'));
+        const detailKicker = document.getElementById('courtDetailKicker');
+        const detailTitle = document.getElementById('courtDetailTitle');
+        const detailDesc = document.getElementById('courtDetailDesc');
+        courtRoles.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const info = roleData[btn.getAttribute('data-role')];
+            if (!info) return;
+            courtRoles.forEach((b) => b.classList.remove('is-selected'));
+            btn.classList.add('is-selected');
+            if (detailKicker) detailKicker.textContent = info.kicker;
+            if (detailTitle) detailTitle.textContent = info.title;
+            if (detailDesc) detailDesc.textContent = info.desc;
+          });
+        });
+
+        /* --- 8. Kvíz halucinací AI (Slide 6) --- */
+        document.querySelectorAll('.foul-card').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            const isFoul = card.getAttribute('data-foul') === 'true';
+            const verdict = card.querySelector('.foul-card__verdict');
+            const alreadyChecked = card.classList.contains('is-checked');
+            card.classList.add('is-checked', isFoul ? 'is-foul' : 'is-clean');
+            if (verdict) {
+              verdict.textContent = isFoul
+                ? '🚨 FAUL! AI si tohle sebevědomě vymyslela.'
+                : '✅ ČISTÁ HRA! Tohle je ověřitelný fakt.';
+            }
+            if (!alreadyChecked) launchConfetti(e.clientX, e.clientY, 26);
+          });
+        });
+
+        /* --- 9. Karty tvorby (Slide 8) --- */
+        const createExamples = {
+          hra: '<strong>Příklad pro ZŠ:</strong> Postřehovka v prohlížeči, kvíz o vaší třídě, textová únikovka nebo basketbalový simulátor trestných hodů.',
+          apka: '<strong>Příklad pro ZŠ:</strong> Počítadlo skóre na tělocvik, hlídač pitného režimu, plánovač opakování na písemku nebo převodník jednotek.',
+          web: '<strong>Příklad pro ZŠ:</strong> Stránka školního týmu, prezentace vašeho projektu do informatiky, web kapely nebo třídní rozpis turnaje.',
+          grafika: '<strong>Příklad pro ZŠ:</strong> Logo na týmový dres, plakát na školní akci, herní ikony nebo ilustrace do prezentace.'
+        };
+        const createCards = Array.from(document.querySelectorAll('.create-card'));
+        const createPreview = document.getElementById('createPreview');
+        createCards.forEach((card) => {
+          card.addEventListener('click', () => {
+            const key = card.getAttribute('data-create');
+            createCards.forEach((c) => c.classList.remove('is-active'));
+            card.classList.add('is-active');
+            if (createPreview && createExamples[key]) createPreview.innerHTML = createExamples[key];
+          });
+        });
+
+        /* --- 10. Přepínač promptů (Slide 9) --- */
+        const btnPromptBad = document.getElementById('btnPromptBad');
+        const btnPromptGood = document.getElementById('btnPromptGood');
+        const promptInputView = document.getElementById('promptInputView');
+        const promptOutputView = document.getElementById('promptOutputView');
+
+        function setPromptMode(good, evt) {
+          if (btnPromptBad) btnPromptBad.setAttribute('aria-pressed', String(!good));
+          if (btnPromptGood) btnPromptGood.setAttribute('aria-pressed', String(good));
+          if (!promptInputView || !promptOutputView) return;
+          if (!good) {
+            promptInputView.textContent = '„Udělej mi nějakou hru s basketem. Ať je dobrá.“';
+            promptOutputView.textContent =
+              'Výsledek: Prázdný bílý čtvereček, nudný text, žádná pravidla a po kliknutí se nic nestane. Stejně jako když trenér zakřičí jen „Hrajte líp!“';
+          } else {
+            promptInputView.textContent =
+              '1. CO: Jednoduchá webová hra „Tref koš!“ na 1 obrazovku.\n' +
+              '2. PRO KOHO: Pro spolužáky ze 7. třídy na mobil i počítač.\n' +
+              '3. JAK FUNGUJE: Koš jezdí ze strany na stranu, kliknutím hodíš míč, za zásah je +2 body.\n' +
+              '4. KONTROLA: Otestuj, že skóre nejde do mínusu a tlačítko Reset vynuluje hru.';
+            promptOutputView.textContent =
+              'Výsledek: Funkční hratelná mini-hra s pohybujícím se košem, počítadlem bodů, jasným ovládáním a možností okamžitého vylepšení!';
+            if (evt) launchConfetti(evt.clientX, evt.clientY, 35);
+          }
+        }
+        if (btnPromptBad) btnPromptBad.addEventListener('click', (e) => setPromptMode(false, e));
+        if (btnPromptGood) btnPromptGood.addEventListener('click', (e) => setPromptMode(true, e));
+
+        /* --- 11. Simulátor & Mini-hra (Slide 10) --- */
+        const btnRunDemo = document.getElementById('btnRunDemo');
+        const simLog = document.getElementById('simLog');
+        const gameMsg = document.getElementById('gameMsg');
+        const btnShoot = document.getElementById('btnShoot');
+        const btnGameReset = document.getElementById('btnGameReset');
+        const gameScoreEl = document.getElementById('gameScore');
+        const gameStreakEl = document.getElementById('gameStreak');
+        const gameShotsEl = document.getElementById('gameShots');
+        const gameHoop = document.getElementById('gameHoop');
+        const gameBall = document.getElementById('gameBall');
+
+        let hoopX = 50, hoopDir = 1, score = 0, streak = 0, shots = 0, isShooting = false, demoRunning = false;
+        setInterval(() => {
+          const speed = 1.15 + Math.min(streak * 0.18, 1.1);
+          hoopX += hoopDir * speed;
+          if (hoopX >= 84) hoopDir = -1;
+          if (hoopX <= 16) hoopDir = 1;
+          if (gameHoop) gameHoop.style.left = `${hoopX}%`;
+        }, 30);
+
+        if (btnRunDemo && simLog) {
+          const steps = [
+            '> Trenér zadal taktiku: „Postav basketbalovou mini-hru Tref koš!“',
+            '> Krok 1/4: Kreslím hřiště a pohyblivý koš...',
+            '> Krok 2/4: Nastavuji fyziku hodu míče a sérii tref...',
+            '> Krok 3/4: Kontroluji kolizi míče s obroučkou...',
+            '✓ HOTOVO! Hra běží vpravo — zkus trefit koš!'
+          ];
+          btnRunDemo.addEventListener('click', (e) => {
+            if (demoRunning) return;
+            demoRunning = true;
+            simLog.innerHTML = '';
+            steps.forEach((text, i) => {
+              setTimeout(() => {
+                const li = document.createElement('li');
+                li.textContent = text;
+                if (i === steps.length - 1) {
+                  li.classList.add('is-done');
+                  demoRunning = false;
+                  if (gameMsg) gameMsg.textContent = 'AI dílna hotová! Zkus trefit koš!';
+                  launchConfetti(e.clientX, e.clientY, 32);
+                }
+                simLog.appendChild(li);
+              }, i * 480);
+            });
+          });
+        }
+
+        function shootBall() {
+          if (isShooting || !gameBall) return;
+          isShooting = true;
+          shots += 1;
+          if (gameShotsEl) gameShotsEl.textContent = String(shots);
+          gameBall.style.bottom = '138px';
+          setTimeout(() => {
+            const hit = Math.abs(hoopX - 50) <= 14;
+            if (hit) {
+              score += 2;
+              streak += 1;
+              if (gameScoreEl) gameScoreEl.textContent = String(score);
+              if (gameStreakEl) gameStreakEl.textContent = `${streak}🔥`;
+              if (gameMsg) gameMsg.textContent = streak >= 3 ? `🔥 SÉRIE ${streak}×! ČISTÝ KOŠ +2!` : '🏀 ČISTÝ KOŠ! +2 body!';
+              if (gameHoop) {
+                gameHoop.classList.add('is-swish');
+                const rect = gameHoop.getBoundingClientRect();
+                launchConfetti(rect.left + rect.width / 2, rect.top + 10, 48);
+                setTimeout(() => gameHoop.classList.remove('is-swish'), 260);
+              }
+            } else {
+              streak = 0;
+              if (gameStreakEl) gameStreakEl.textContent = '0🔥';
+              if (gameMsg) gameMsg.textContent = 'Těsně vedle — zkus vychytat správný okamžik!';
+            }
+            setTimeout(() => {
+              gameBall.style.bottom = '16px';
+              isShooting = false;
+            }, 230);
+          }, 250);
+        }
+        if (btnShoot) btnShoot.addEventListener('click', shootBall);
+        if (btnGameReset) {
+          btnGameReset.addEventListener('click', () => {
+            score = 0; streak = 0; shots = 0;
+            if (gameScoreEl) gameScoreEl.textContent = '0';
+            if (gameStreakEl) gameStreakEl.textContent = '0🔥';
+            if (gameShotsEl) gameShotsEl.textContent = '0';
+            if (gameMsg) gameMsg.textContent = 'Skóre vynulováno. Můžeš házet!';
+          });
+        }
+
+        /* --- 12. Finální oslava & kopírování odkazu --- */
+        const btnCelebrate = document.getElementById('btnCelebrate');
+        if (btnCelebrate) {
+          btnCelebrate.addEventListener('click', () => {
+            launchConfetti(window.innerWidth * 0.25, window.innerHeight * 0.45, 70);
+            launchConfetti(window.innerWidth * 0.75, window.innerHeight * 0.45, 70);
+          });
+        }
+        const btnCopyUrl = document.getElementById('btnCopyUrl');
+        if (btnCopyUrl) {
+          btnCopyUrl.addEventListener('click', () => {
+            const url = 'https://petr-soukup.info/zs_prednaska';
+            navigator.clipboard?.writeText(url).then(() => {
+              btnCopyUrl.textContent = '✓ Odkaz zkopírován!';
+              setTimeout(() => { btnCopyUrl.textContent = 'Zkopírovat odkaz'; }, 2200);
+            }).catch(() => {
+              btnCopyUrl.textContent = url;
+            });
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

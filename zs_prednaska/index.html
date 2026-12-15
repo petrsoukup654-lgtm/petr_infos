@@ -2026,7 +2026,7 @@
           <p class="speaker-note">Poznámka: Zeptej se 2–3 dětí na nejvtipnější věc, kterou zkusily s AI.</p>
         </section>
 
-        <!-- SLIDE 7: JAK AI FUNGUJE (CHAT / IDE / CLI, ONLINE / OFFLINE, MODELY, AGENT) -->
+        <!-- SLIDE 7: JAK AI FUNGUJE (CHAT / IDE / CLI, ONLINE / OFFLINE, MODELY, AUTOMATIZACE, AGENT) -->
         <section class="slide" data-slide="7">
           <div class="slide-head">
             <span class="slide-meta"><strong>07 / 16</strong> · Jak AI funguje v praxi</span>
@@ -2035,14 +2035,15 @@
 
           <div class="slide-body" style="gap: 12px;">
             <h2 class="display-title stagger" style="--d: 0">
-              Jak AI používáme: <span class="teal">nástroje, modely</span> a <span class="accent">agenti</span>
+              Jak AI používáme: <span class="teal">nástroje, automatizace</span> a <span class="accent">agenti</span>
             </h2>
 
             <div class="ai-tabs stagger" style="--d: 1" role="tablist" aria-label="Témata o AI">
-              <button class="ai-tab is-active" type="button" role="tab" aria-selected="true" data-ai-tab="tools">1. 💬 Chat vs. 💻 IDE vs. ⌨️ CLI</button>
-              <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="hosting">2. ☁️ Online vs. 💻 Offline</button>
+              <button class="ai-tab is-active" type="button" role="tab" aria-selected="true" data-ai-tab="tools">1. 💬 Chat vs. IDE vs. CLI</button>
+              <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="hosting">2. ☁️ Online vs. Offline</button>
               <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="modalities">3. 🎨 Text · Video · Hudba</button>
-              <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="agent">4. 🤖 Co je AI Agent?</button>
+              <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="automation">4. ⚡ AI automatizace</button>
+              <button class="ai-tab" type="button" role="tab" aria-selected="false" data-ai-tab="agent">5. 🤖 AI agent (Dots, Hermes)</button>
             </div>
 
             <!-- Záložka 1: Chat vs IDE vs CLI -->
@@ -2164,53 +2165,104 @@
               </div>
             </div>
 
-            <!-- Záložka 4: Co je AI Agent? -->
-            <div class="ai-panel" data-ai-panel="agent">
+            <!-- Záložka 4: AI automatizace -->
+            <div class="ai-panel" data-ai-panel="automation">
               <div class="agent-header-bar">
                 <div style="flex: 1; min-width: 240px;">
-                  <span class="question-bar__label">Rozdíl: Chatbot jen odpoví vs. Agent sám jedná</span>
+                  <span class="question-bar__label">⚡ Pravidelná ranní AI automatizace (n8n / Make / skript)</span>
                   <p class="question-bar__text" style="font-size: 0.94rem;">
-                    Úkol pro agenta: <em>„Zkontroluj zítřejší počasí na 16:00 a rozhodni, jestli máme trénink venku, nebo v hale.“</em>
+                    Zadání: <em>„Každý den ráno před tréninkem zkontroluj počasí na 16:00 a pošli mi zprávu, jestli budeme venku, nebo v hale.“</em>
                   </p>
                 </div>
-                <button class="cta-btn cta-btn--court" id="btnRunAgentDemo" type="button" style="padding: 8px 15px;">▶ Spustit ukázku agenta</button>
+                <button class="cta-btn cta-btn--court" id="btnRunAutoDemo" type="button" style="padding: 8px 15px;">▶ Spustit ranní automatizaci</button>
               </div>
 
-              <div class="agent-flow" id="agentFlow">
+              <div class="agent-flow" id="autoFlow">
                 <div class="agent-step is-lit" data-step="0">
-                  <span class="kicker">1. Cíl</span>
-                  <h4>🎯 Plánování</h4>
-                  <p>Rozdělí zadání na kroky: zjistit počasí → ověřit halu → napsat zprávu.</p>
+                  <span class="kicker">1. Budík ⏰</span>
+                  <h4>🕖 Každý den 7:00</h4>
+                  <p>Automatizace se probudí sama každé ráno před školou i tréninkem bez kliknutí.</p>
                 </div>
                 <div class="agent-step" data-step="1">
-                  <span class="kicker">2. Nástroj 🌐</span>
+                  <span class="kicker">2. Data 🌐</span>
                   <h4>🌦️ Předpověď</h4>
-                  <p>Sám zavolá nástroj pro počasí: zítra v 16:00 hlásí <strong>silný déšť a 9 °C</strong>.</p>
+                  <p>Stáhne počasí na 16:00: dnes hlásí <strong>silný déšť a 9 °C</strong>.</p>
                 </div>
                 <div class="agent-step" data-step="2">
-                  <span class="kicker">3. Mozek 🧠</span>
-                  <h4>⚡ Rozhodnutí</h4>
-                  <p>„Venku se nedá driblovat na mokru. Trénink musíme přesunout pod střechu!“</p>
+                  <span class="kicker">3. AI vyhodnotí 🧠</span>
+                  <h4>⚡ Pravidlo</h4>
+                  <p>„Venku se nedá driblovat na mokru → dnes přesouvám trénink do tělocvičny!“</p>
                 </div>
                 <div class="agent-step" data-step="3">
-                  <span class="kicker">4. Nástroj 📅</span>
-                  <h4>🏟️ Kalendář</h4>
-                  <p>Zkontroluje volnou tělocvičnu a připraví zprávu pro rodiče i hráče.</p>
+                  <span class="kicker">4. Kalendář 📅</span>
+                  <h4>🏟️ Volná hala</h4>
+                  <p>Ověří volnou tělocvičnu B a připraví krátké ranní hlášení.</p>
                 </div>
                 <div class="agent-step" data-step="4">
-                  <span class="kicker">5. Hotovo ✅</span>
-                  <h4>📲 Schválení</h4>
-                  <p>Navrhne trenérovi: <em>„Mám odeslat přesun do haly B?“</em> Člověk jen potvrdí!</p>
+                  <span class="kicker">5. Výstup 📲</span>
+                  <h4>✉️ Zpráva ráno</h4>
+                  <p>Pošle trenérovi zprávu na mobil ještě před snídaní: <em>„Dnes hala B v 16:00.“</em></p>
                 </div>
               </div>
 
-              <div class="ai-strip" id="agentDemoStatus">
-                <strong>Chatbot:</strong> odpoví textem a čeká. <strong>AI Agent:</strong> má <strong>Cíl + Nástroje + Smyčku rozhodování</strong>, takže dokáže práci samostatně dotáhnout.
+              <div class="ai-strip" id="autoDemoStatus">
+                <strong>AI automatizace:</strong> běží automaticky podle času nebo události po předem dané trase (jako vlak po kolejích) — šetří rutinní práci každý den.
+              </div>
+            </div>
+
+            <!-- Záložka 5: Co je AI agent (Dots, Hermes a podobní) -->
+            <div class="ai-panel" data-ai-panel="agent">
+              <div class="agent-header-bar" style="border-color: rgba(25, 227, 203, 0.45); background: linear-gradient(120deg, rgba(15, 178, 160, 0.14), rgba(17, 18, 17, 0.92));">
+                <div style="flex: 1; min-width: 240px;">
+                  <span class="question-bar__label" style="color: var(--signal-glow);">🤖 AI Agent = Cíl + Paměť + Nástroje + Vlastní rozhodování</span>
+                  <p class="question-bar__text" style="font-size: 0.93rem;">
+                    Na rozdíl od automatizace nejede jen po jedněch kolejích — umí si poradit i s novou situací, pamatuje si tě a sám volí další kroky.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bento-3">
+                <article class="card-3d depth-2" style="padding: 14px 16px; border-color: rgba(25, 227, 203, 0.45);">
+                  <span class="kicker">🔵 ChatGPT Dots (OpenAI)</span>
+                  <h3>Cloudový osobní agent</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">Cloud</span>
+                    <span class="tag-chip">Vlastní prohlížeč</span>
+                    <span class="tag-chip">Tisíce app</span>
+                  </div>
+                  <p style="font-size: 0.85rem;">Každý „Dot“ dostane vlastní virtuální počítač v cloudu a pracuje na pozadí, i když spíš nebo jsi ve škole. Propojí se s kalendářem či e-mailem bez složitého nastavování.</p>
+                </article>
+
+                <article class="card-3d card-3d--court depth-2" style="padding: 14px 16px;">
+                  <span class="kicker">🪶 Hermes Agent (Nous)</span>
+                  <h3>Otevřený agent u tebe</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">Open-source</span>
+                    <span class="tag-chip">Paměť</span>
+                    <span class="tag-chip">Učí se dovednosti</span>
+                  </div>
+                  <p style="font-size: 0.85rem;">Běží na tvém PC nebo vlastním serveru, napojíš ho na jakýkoliv model (online i offline) a komunikuješ s ním přes Telegram či Discord. Pamatuje si tě a učí se nové postupy.</p>
+                </article>
+
+                <article class="card-3d depth-3" style="padding: 14px 16px;">
+                  <span class="kicker">🛠️ A další agenti</span>
+                  <h3>Spoluhráči nové generace</h3>
+                  <div class="tag-row">
+                    <span class="tag-chip">OpenClaw</span>
+                    <span class="tag-chip">Antigravity</span>
+                    <span class="tag-chip">Claude Code</span>
+                  </div>
+                  <p style="font-size: 0.85rem;">Umí ovládat prohlížeč, psát i testovat programy nebo rozdělit velký úkol mezi pomocné pod-agenty. <strong>Trenérem zůstáváš ty</strong> — hlídáš cíl a potvrzuješ důležité kroky.</p>
+                </article>
+              </div>
+
+              <div class="ai-strip">
+                <strong>Rozdíl na 1 větu:</strong> <strong>Automatizace</strong> = pevný scénář každé ráno stejně. <strong>AI Agent (Dots, Hermes…)</strong> = samostatný parťák s pamětí a nástroji, který zvládne řešit i nečekané úkoly.
               </div>
             </div>
           </div>
 
-          <p class="speaker-note">Poznámka: Projdi záložky 1–4 a na záložce 4 spusť živou animaci kroků AI agenta.</p>
+          <p class="speaker-note">Poznámka: Projdi záložky 1–5. Na záložce 4 spusť ranní automatizaci a na 5 vysvětli rozdíl mezi cloudovým Dots a vlastním Hermes agentem.</p>
         </section>
 
         <!-- SLIDE 8: 3D FLIP KARTY — POZNEJ FAUL AI -->
@@ -2715,7 +2767,7 @@
         <option value="3">04 · Práce PO vs. starosti Trenéra</option>
         <option value="4">05 · Hra na tichou poštu</option>
         <option value="5">06 · Nový spoluhráč: AI parťák</option>
-        <option value="6">07 · Jak AI funguje: nástroje, modely, agenti</option>
+        <option value="6">07 · AI nástroje, automatizace a agenti</option>
         <option value="7">08 · Pozor na fauly (3D karty)</option>
         <option value="8">09 · Přemýšlej jako trenér</option>
         <option value="9">10 · Co můžeš vytvořit už dnes</option>
@@ -3332,34 +3384,34 @@
           });
         });
 
-        const btnRunAgentDemo = document.getElementById('btnRunAgentDemo');
-        const agentSteps = Array.from(document.querySelectorAll('#agentFlow .agent-step'));
-        const agentDemoStatus = document.getElementById('agentDemoStatus');
-        const agentStepTexts = [
-          'Krok 1/5: Agent chápe cíl a chystá si postup.',
-          'Krok 2/5: Agent volá nástroj pro počasí — hlásí silný déšť v 16:00!',
-          'Krok 3/5: Agent vyhodnotil déšť → mění plán na trénink v hale.',
-          'Krok 4/5: Agent kontroluje kalendář tělocvičny a sepisuje zprávu.',
-          'Krok 5/5: Hotovo! Zpráva je připravená, trenér ji jedním klikem schválí.'
+        const btnRunAutoDemo = document.getElementById('btnRunAutoDemo');
+        const autoSteps = Array.from(document.querySelectorAll('#autoFlow .agent-step'));
+        const autoDemoStatus = document.getElementById('autoDemoStatus');
+        const autoStepTexts = [
+          'Krok 1/5 (07:00): Ranní budík spustil automatizaci před tréninkem.',
+          'Krok 2/5: Načítá předpověď počasí na 16:00 — hlásí silný déšť!',
+          'Krok 3/5: Podle pravidla AI mění plán z venkovního hřiště do haly.',
+          'Krok 4/5: Ověřuje volnou tělocvičnu B a chystá krátké hlášení.',
+          'Krok 5/5: Hotovo! Zpráva ti ráno před tréninkem automaticky dorazila na mobil.'
         ];
-        let agentTimers = [];
-        if (btnRunAgentDemo && agentSteps.length) {
-          btnRunAgentDemo.addEventListener('click', () => {
-            agentTimers.forEach((id) => clearTimeout(id));
-            agentTimers = [];
-            agentSteps.forEach((s) => s.classList.remove('is-lit'));
-            btnRunAgentDemo.textContent = '⏳ Agent pracuje…';
-            agentSteps.forEach((step, idx) => {
+        let autoTimers = [];
+        if (btnRunAutoDemo && autoSteps.length) {
+          btnRunAutoDemo.addEventListener('click', () => {
+            autoTimers.forEach((id) => clearTimeout(id));
+            autoTimers = [];
+            autoSteps.forEach((s) => s.classList.remove('is-lit'));
+            btnRunAutoDemo.textContent = '⏳ Automatizace běží…';
+            autoSteps.forEach((step, idx) => {
               const t = setTimeout(() => {
                 step.classList.add('is-lit');
-                if (agentDemoStatus && agentStepTexts[idx]) {
-                  agentDemoStatus.innerHTML = `<strong>${agentStepTexts[idx]}</strong>`;
+                if (autoDemoStatus && autoStepTexts[idx]) {
+                  autoDemoStatus.innerHTML = `<strong>${autoStepTexts[idx]}</strong>`;
                 }
-                if (idx === agentSteps.length - 1) {
-                  btnRunAgentDemo.textContent = '↻ Spustit ukázku znovu';
+                if (idx === autoSteps.length - 1) {
+                  btnRunAutoDemo.textContent = '↻ Spustit ranní ukázku znovu';
                 }
               }, idx * 650);
-              agentTimers.push(t);
+              autoTimers.push(t);
             });
           });
         }

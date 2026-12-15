@@ -960,6 +960,48 @@
         flex-direction: column;
         gap: 12px;
         box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+        position: relative;
+      }
+      .game-box.is-locked .game-hoop,
+      .game-box.is-locked .game-ball {
+        opacity: 0;
+        transform: translate(-50%, 16px) scale(0.7);
+      }
+      .game-box.has-hoop .game-hoop {
+        opacity: 1;
+        transform: translateX(-50%);
+        transition: opacity 320ms ease, transform 320ms var(--ease-out);
+      }
+      .game-box.has-ball .game-ball {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        transition: opacity 320ms ease, transform 320ms var(--ease-out), bottom 240ms cubic-bezier(0.2, 0.85, 0.4, 1);
+      }
+      .game-lock-overlay {
+        position: absolute;
+        inset: 0;
+        border-radius: 14px;
+        background: rgba(9, 13, 20, 0.78);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 16px;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        z-index: 3;
+        transition: opacity 280ms ease;
+      }
+      .game-box:not(.is-locked) .game-lock-overlay {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .cta-btn:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
       }
       .game-hud {
         display: flex;
@@ -1733,19 +1775,22 @@
                 </ul>
               </div>
 
-              <div class="game-box depth-3">
+              <div class="game-box is-locked depth-3" id="gameBox">
                 <div class="game-hud">
                   <span>🏀 TREF KOŠ!</span>
                   <span>Skóre: <strong id="gameScore" style="color: var(--signal-glow)">0</strong> · Série: <strong id="gameStreak" style="color: var(--gold)">0🔥</strong> · Pokusy: <strong id="gameShots">0</strong></span>
                 </div>
                 <div class="game-court" aria-label="Mini-hra Tref koš">
+                  <div class="game-lock-overlay" id="gameLockOverlay">
+                    🔒 Hra zatím není vytvořená.<br>Klikni vlevo na „▶ Spustit tvorbu AI“.
+                  </div>
                   <div class="game-hoop" id="gameHoop" style="left: 50%;"></div>
                   <div class="game-ball" id="gameBall"></div>
-                  <div class="game-msg" id="gameMsg">Klikej na „Hodit na koš!“ ve správnou chvíli!</div>
+                  <div class="game-msg" id="gameMsg"></div>
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                  <button class="cta-btn cta-btn--court" id="btnShoot" type="button">Hodit na koš!</button>
-                  <button class="cta-btn cta-btn--ghost" id="btnGameReset" type="button">Reset</button>
+                  <button class="cta-btn cta-btn--court" id="btnShoot" type="button" disabled>Hodit na koš!</button>
+                  <button class="cta-btn cta-btn--ghost" id="btnGameReset" type="button" disabled>Reset</button>
                 </div>
               </div>
             </div>
@@ -2217,6 +2262,8 @@
         /* --- 11. Simulátor & Mini-hra (Slide 10) --- */
         const btnRunDemo = document.getElementById('btnRunDemo');
         const simLog = document.getElementById('simLog');
+        const gameBox = document.getElementById('gameBox');
+        const gameLockOverlay = document.getElementById('gameLockOverlay');
         const gameMsg = document.getElementById('gameMsg');
         const btnShoot = document.getElementById('btnShoot');
         const btnGameReset = document.getElementById('btnGameReset');
@@ -2226,8 +2273,9 @@
         const gameHoop = document.getElementById('gameHoop');
         const gameBall = document.getElementById('gameBall');
 
-        let hoopX = 50, hoopDir = 1, score = 0, streak = 0, shots = 0, isShooting = false, demoRunning = false;
+        let hoopX = 50, hoopDir = 1, score = 0, streak = 0, shots = 0, isShooting = false, demoRunning = false, gameUnlocked = false;
         setInterval(() => {
+          if (!gameUnlocked && (!gameBox || !gameBox.classList.contains('has-hoop'))) return;
           const speed = 1.15 + Math.min(streak * 0.18, 1.1);
           hoopX += hoopDir * speed;
           if (hoopX >= 84) hoopDir = -1;
@@ -2246,25 +2294,42 @@
           btnRunDemo.addEventListener('click', (e) => {
             if (demoRunning) return;
             demoRunning = true;
+            gameUnlocked = false;
+            if (btnShoot) btnShoot.disabled = true;
+            if (btnGameReset) btnGameReset.disabled = true;
+            if (gameBox) gameBox.classList.remove('has-hoop', 'has-ball');
+            if (gameBox) gameBox.classList.add('is-locked');
+            if (gameLockOverlay) gameLockOverlay.innerHTML = '⚙️ AI právě tvoří hru…';
             simLog.innerHTML = '';
+
             steps.forEach((text, i) => {
               setTimeout(() => {
                 const li = document.createElement('li');
                 li.textContent = text;
+                if (i === 1 && gameBox) {
+                  gameBox.classList.add('has-hoop');
+                }
+                if (i === 2 && gameBox) {
+                  gameBox.classList.add('has-ball');
+                }
                 if (i === steps.length - 1) {
                   li.classList.add('is-done');
                   demoRunning = false;
-                  if (gameMsg) gameMsg.textContent = 'AI dílna hotová! Zkus trefit koš!';
-                  launchConfetti(e.clientX, e.clientY, 32);
+                  gameUnlocked = true;
+                  if (gameBox) gameBox.classList.remove('is-locked');
+                  if (btnShoot) btnShoot.disabled = false;
+                  if (btnGameReset) btnGameReset.disabled = false;
+                  if (gameMsg) gameMsg.textContent = 'Hra je hotová! Klikej na „Hodit na koš!“ ve správnou chvíli.';
+                  launchConfetti(e.clientX, e.clientY, 36);
                 }
                 simLog.appendChild(li);
-              }, i * 450);
+              }, i * 500);
             });
           });
         }
 
         function shootBall() {
-          if (isShooting || !gameBall) return;
+          if (!gameUnlocked || isShooting || !gameBall) return;
           isShooting = true;
           shots += 1;
           if (gameShotsEl) gameShotsEl.textContent = String(shots);

@@ -165,7 +165,7 @@
       }
       .deck-progress__fill {
         height: 100%;
-        width: 8.33%;
+        width: 7.69%;
         background: linear-gradient(90deg, var(--court), var(--signal-glow));
         box-shadow: 0 0 14px rgba(25, 227, 203, 0.7);
         transition: width 420ms var(--ease-out);
@@ -1158,7 +1158,49 @@
         border: 1px solid var(--hairline-strong);
       }
 
-      /* --- Slide 12: Share card --- */
+      /* --- Slide 12: Banana 3 grafika showcase --- */
+      .banana-stage {
+        display: grid;
+        grid-template-columns: 0.9fr 1.25fr;
+        gap: 20px;
+        align-items: center;
+      }
+      .banana-frame {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--hairline-strong);
+        background: #080a0d;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+      }
+      .banana-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 360px;
+        object-fit: cover;
+        transition: transform 380ms var(--ease-out);
+      }
+      .banana-frame:hover img {
+        transform: scale(1.035);
+      }
+      .banana-badge {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(9, 11, 15, 0.85);
+        border: 1px solid rgba(232, 104, 44, 0.65);
+        color: #ffab80;
+      }
+      @media (max-width: 980px) {
+        .banana-stage { grid-template-columns: 1fr; }
+      }
+
+      /* --- Slide 13: Share card --- */
       .share-card {
         border-radius: 18px;
         border: 1px solid rgba(25, 227, 203, 0.45);
@@ -1324,7 +1366,7 @@
         <!-- SLIDE 1: VERRITY-STYLE VRSTVENÝ 3D HERO -->
         <section class="slide is-active" data-slide="1">
           <div class="slide-head">
-            <span class="slide-meta"><strong>01 / 12</strong> · Rozehřátí</span>
+            <span class="slide-meta"><strong>01 / 13</strong> · Rozehřátí</span>
             <span class="pill pill--court">🏀 Trenér × Product Owner</span>
           </div>
 
@@ -1405,7 +1447,7 @@
         <!-- SLIDE 2: DVA SVĚTY JEDNOHO ČLOVĚKA -->
         <section class="slide" data-slide="2">
           <div class="slide-head">
-            <span class="slide-meta"><strong>02 / 12</strong> · Dva světy</span>
+            <span class="slide-meta"><strong>02 / 13</strong> · Dva světy</span>
             <span class="pill pill--signal">Stejný princip</span>
           </div>
 
@@ -1445,7 +1487,7 @@
         <!-- SLIDE 3: 3D BASKETBALOVÁ TAKTICKÁ TABULE -->
         <section class="slide" data-slide="3">
           <div class="slide-head">
-            <span class="slide-meta"><strong>03 / 12</strong> · Hlavní myšlenka</span>
+            <span class="slide-meta"><strong>03 / 13</strong> · Hlavní myšlenka</span>
             <span class="pill pill--court">Interaktivní 3D hřiště</span>
           </div>
 
@@ -1511,7 +1553,7 @@
         <!-- SLIDE 4: TICHÁ POŠTA (3D KASKÁDA) -->
         <section class="slide" data-slide="4">
           <div class="slide-head">
-            <span class="slide-meta"><strong>04 / 12</strong> · Jak to drhlo dřív</span>
+            <span class="slide-meta"><strong>04 / 13</strong> · Jak to drhlo dřív</span>
             <span class="pill">Před příchodem AI</span>
           </div>
 
@@ -1564,7 +1606,7 @@
         <!-- SLIDE 5: 3 GENERACE AI -->
         <section class="slide" data-slide="5">
           <div class="slide-head">
-            <span class="slide-meta"><strong>05 / 12</strong> · Nový spoluhráč</span>
+            <span class="slide-meta"><strong>05 / 13</strong> · Nový spoluhráč</span>
             <span class="pill pill--signal">Evoluce AI</span>
           </div>
 
@@ -1608,7 +1650,7 @@
         <!-- SLIDE 6: 3D FLIP KARTY — POZNEJ FAUL AI -->
         <section class="slide" data-slide="6">
           <div class="slide-head">
-            <span class="slide-meta"><strong>06 / 12</strong> · Kritické myšlení</span>
+            <span class="slide-meta"><strong>06 / 13</strong> · Kritické myšlení</span>
             <span class="pill pill--court">3D Otočný kvíz</span>
           </div>
 
@@ -1685,7 +1727,7 @@
         <!-- SLIDE 7: NOVÉ PŘEMÝŠLENÍ -->
         <section class="slide" data-slide="7">
           <div class="slide-head">
-            <span class="slide-meta"><strong>07 / 12</strong> · Změna hry</span>
+            <span class="slide-meta"><strong>07 / 13</strong> · Změna hry</span>
             <span class="pill pill--signal">Mindset</span>
           </div>
 
@@ -1725,7 +1767,7 @@
         <!-- SLIDE 8: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
         <section class="slide" data-slide="8">
           <div class="slide-head">
-            <span class="slide-meta"><strong>08 / 12</strong> · Tvořit může každý</span>
+            <span class="slide-meta"><strong>08 / 13</strong> · Tvořit může každý</span>
             <span class="pill pill--court">Hry · Apky · Weby · Grafika</span>
           </div>
 
@@ -1783,7 +1825,7 @@
         <!-- SLIDE 9: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
         <section class="slide" data-slide="9">
           <div class="slide-head">
-            <span class="slide-meta"><strong>09 / 12</strong> · Taktika trenéra</span>
+            <span class="slide-meta"><strong>09 / 13</strong> · Taktika trenéra</span>
             <span class="pill pill--signal">Klikací zadání</span>
           </div>
 
@@ -1830,7 +1872,7 @@
         <!-- SLIDE 10: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
         <section class="slide" data-slide="10">
           <div class="slide-head">
-            <span class="slide-meta"><strong>10 / 12</strong> · Živá dílna &amp; Hra</span>
+            <span class="slide-meta"><strong>10 / 13</strong> · Živá dílna &amp; Hra</span>
             <span class="pill pill--court">Tvoříme za 3 minuty</span>
           </div>
 
@@ -1888,7 +1930,7 @@
         <!-- SLIDE 11: 3 PRAVIDLA TRENÉRA -->
         <section class="slide" data-slide="11">
           <div class="slide-head">
-            <span class="slide-meta"><strong>11 / 12</strong> · 3 pravidla domů</span>
+            <span class="slide-meta"><strong>11 / 13</strong> · 3 pravidla domů</span>
             <span class="pill pill--signal">Na zapamatování</span>
           </div>
 
@@ -1926,10 +1968,59 @@
           <p class="speaker-note">Poznámka: Nech třídu zvednout ruce, kdo to tenhle týden doma vyzkouší.</p>
         </section>
 
-        <!-- SLIDE 12: FINÁLE & ODKAZ NA DOMA -->
+        <!-- SLIDE 12: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
         <section class="slide" data-slide="12">
           <div class="slide-head">
-            <span class="slide-meta"><strong>12 / 12</strong> · Dotazy &amp; start</span>
+            <span class="slide-meta"><strong>12 / 13</strong> · Grafika s AI</span>
+            <span class="pill pill--court">🍌 Banana 3</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="display-title stagger" style="--d: 0">
+              Grafika jedním zadáním: <em>Banana 3 v akci</em>
+            </h2>
+
+            <div class="banana-stage stagger" style="--d: 1">
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="card-3d card-3d--court depth-2">
+                  <span class="kicker">Zadání pro Banana 3 (Prompt)</span>
+                  <div class="prompt-code" style="min-height: auto; color: var(--ink);">„Vygeneruj basketbalový zápas 5 na 5 v hale. Pohled přímo z lavičky trenéra s taktickou tabulí v ruce — oranžovo-černý tým proti tyrkysovo-bílému.“</div>
+                </div>
+                <div class="card-3d depth-1">
+                  <span class="kicker">Co si trenér ohlídal</span>
+                  <p style="margin: 0; color: var(--ink-soft);">
+                    <strong>1) Úhel pohledu:</strong> z lavičky přes taktickou desku.<br>
+                    <strong>2) Přesný počet:</strong> na hřišti je 5 vs. 5 hráčů.<br>
+                    <strong>3) Dva týmy &amp; barvy:</strong> dresy ladí s prezentací.
+                  </p>
+                </div>
+              </div>
+
+              <div class="banana-frame depth-3">
+                <img
+                  src="/zs_prednaska/basket-zapas.jpg"
+                  alt="Basketbalový zápas 5 na 5 z pohledu trenéra vygenerovaný přes Banana 3"
+                  loading="lazy"
+                />
+                <span class="banana-badge">🍌 Banana 3 · 5 vs. 5 · Pohled trenéra</span>
+              </div>
+            </div>
+
+            <div class="question-bar stagger" style="--d: 2">
+              <div class="question-bar__content">
+                <span class="question-bar__label">Otázka pro třídu</span>
+                <p class="question-bar__text">„Kdybyste si přes Banana 3 nechali vygenerovat grafiku — dres třídy, obal vlastní hry nebo plakát na turnaj — co byste do zadání napsali?“</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="speaker-note">Poznámka: Spočítejte společně se třídou hráče na obrázku (5 oranžových vs. 5 tyrkysových) a ukaž taktickou desku v ruce trenéra — přesně to, co dostalo zadání.</p>
+        </section>
+
+        <!-- SLIDE 13: FINÁLE & ODKAZ NA DOMA -->
+        <section class="slide" data-slide="13">
+          <div class="slide-head">
+            <span class="slide-meta"><strong>13 / 13</strong> · Dotazy &amp; start</span>
             <span class="pill pill--court">Q&amp;A</span>
           </div>
 
@@ -1993,7 +2084,8 @@
         <option value="8">09 · Tajný recept: klikací zadání</option>
         <option value="9">10 · Živá dílna &amp; mini-hra</option>
         <option value="10">11 · 3 pravidla trenéra v době AI</option>
-        <option value="11">12 · Tak co vytvoříš jako první?</option>
+        <option value="11">12 · Grafika přes Banana 3 (5 vs. 5)</option>
+        <option value="12">13 · Tak co vytvoříš jako první?</option>
       </select>
       <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
     </nav>

@@ -165,7 +165,7 @@
       }
       .deck-progress__fill {
         height: 100%;
-        width: 7.14%;
+        width: 6.67%;
         background: linear-gradient(90deg, var(--court), var(--signal-glow));
         box-shadow: 0 0 14px rgba(25, 227, 203, 0.7);
         transition: width 420ms var(--ease-out);
@@ -1261,7 +1261,84 @@
         .video-stage { grid-template-columns: 1fr; }
       }
 
-      /* --- Slide 14: Share card --- */
+      /* --- Slide 5: Srovnání Práce PO vs. starosti Trenéra --- */
+      .compare-3col {
+        display: grid;
+        grid-template-columns: 1.15fr 0.98fr 0.92fr;
+        gap: 14px;
+        align-items: stretch;
+      }
+      .role-card {
+        padding: 15px 17px;
+        gap: 10px;
+      }
+      .role-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .role-item-title {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+      .role-num {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--signal-glow);
+        flex: none;
+      }
+      .card-3d--court .role-num {
+        color: var(--court-glow);
+      }
+      .role-sublist {
+        margin: 4px 0 0 18px;
+        padding: 0;
+        list-style: disc;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        color: var(--ink-soft);
+        font-size: 0.83rem;
+        line-height: 1.32;
+      }
+      .compare-center {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .compare-img-frame {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--hairline-strong);
+        background: #080a0d;
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      }
+      .compare-img-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 255px;
+        object-fit: cover;
+        transition: transform 360ms var(--ease-out);
+      }
+      .compare-img-frame:hover img {
+        transform: scale(1.03);
+      }
+      @media (max-width: 980px) {
+        .compare-3col { grid-template-columns: 1fr; }
+      }
+
+      /* --- Slide 15: Share card --- */
       .share-card {
         border-radius: 18px;
         border: 1px solid rgba(25, 227, 203, 0.45);
@@ -1427,7 +1504,7 @@
         <!-- SLIDE 1: VERRITY-STYLE VRSTVENÝ 3D HERO -->
         <section class="slide is-active" data-slide="1">
           <div class="slide-head">
-            <span class="slide-meta"><strong>01 / 14</strong> · Rozehřátí</span>
+            <span class="slide-meta"><strong>01 / 15</strong> · Rozehřátí</span>
             <span class="pill pill--court">🏀 Trenér × Product Owner</span>
           </div>
 
@@ -1508,7 +1585,7 @@
         <!-- SLIDE 2: DVA SVĚTY JEDNOHO ČLOVĚKA -->
         <section class="slide" data-slide="2">
           <div class="slide-head">
-            <span class="slide-meta"><strong>02 / 14</strong> · Dva světy</span>
+            <span class="slide-meta"><strong>02 / 15</strong> · Dva světy</span>
             <span class="pill pill--signal">Stejný princip</span>
           </div>
 
@@ -1562,7 +1639,7 @@
         <!-- SLIDE 3: 3D BASKETBALOVÁ TAKTICKÁ TABULE -->
         <section class="slide" data-slide="3">
           <div class="slide-head">
-            <span class="slide-meta"><strong>03 / 14</strong> · Hlavní myšlenka</span>
+            <span class="slide-meta"><strong>03 / 15</strong> · Hlavní myšlenka</span>
             <span class="pill pill--court">Interaktivní 3D hřiště</span>
           </div>
 
@@ -1628,7 +1705,7 @@
         <!-- SLIDE 4: TICHÁ POŠTA (3D KASKÁDA) -->
         <section class="slide" data-slide="4">
           <div class="slide-head">
-            <span class="slide-meta"><strong>04 / 14</strong> · Jak to drhlo dřív</span>
+            <span class="slide-meta"><strong>04 / 15</strong> · Jak to drhlo dřív</span>
             <span class="pill">Před příchodem AI</span>
           </div>
 
@@ -1678,10 +1755,108 @@
           <p class="speaker-note">Poznámka: Přejeď myší přes kaskádu karet, každá se narovná a přiblíží.</p>
         </section>
 
-        <!-- SLIDE 5: 3 GENERACE AI -->
+        <!-- SLIDE 5: PRÁCE PO VS. STAROSTI TRENÉRA -->
         <section class="slide" data-slide="5">
           <div class="slide-head">
-            <span class="slide-meta"><strong>05 / 14</strong> · Nový spoluhráč</span>
+            <span class="slide-meta"><strong>05 / 15</strong> · Práce PO vs. Trenér</span>
+            <span class="pill pill--court">💼 PO vs. 🏀 Trenér</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="display-title stagger" style="--d: 0">
+              Práce <span class="teal">Product Ownera</span> vs. starosti <span class="accent">Trenéra</span>
+            </h2>
+
+            <div class="compare-3col stagger" style="--d: 1">
+              <article class="card-3d role-card">
+                <span class="kicker">💼 Product Owner</span>
+                <ol class="role-list">
+                  <li>
+                    <div class="role-item-title"><span class="role-num">1)</span><span>Získávání informací</span></div>
+                    <ul class="role-sublist">
+                      <li>Potřeby trhu, zpětná vazba zákazníka nebo kolegů ve firmě</li>
+                      <li>Analytická data o chování uživatelů</li>
+                      <li>Legislativní změny</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="role-item-title"><span class="role-num">2)</span><span>Zadání pro tým</span></div>
+                    <ul class="role-sublist">
+                      <li>Kdo, co, kdy a proč</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="role-item-title"><span class="role-num">3)</span><span>Priority</span></div>
+                    <ul class="role-sublist">
+                      <li>Dopad na spokojenost zákazníka nebo finance</li>
+                      <li>Cena úprav vs. přínos</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="role-item-title"><span class="role-num">4)</span><span>Prezentace novinek</span></div>
+                    <ul class="role-sublist">
+                      <li>Dokumentace</li>
+                      <li>Školení a prezentace</li>
+                      <li>Zpětná vazba</li>
+                    </ul>
+                  </li>
+                </ol>
+              </article>
+
+              <div class="compare-center">
+                <div class="compare-img-frame">
+                  <img
+                    src="/zs_prednaska/po-vs-trener.jpg"
+                    alt="Rozdělená ilustrace: nalevo Product Owner s analýzou dat a priorit, napravo basketbalový trenér s taktickou deskou a týmem na hřišti"
+                    loading="lazy"
+                  />
+                  <span class="banana-badge">Stejné řízení, jiný dres</span>
+                </div>
+
+                <div class="question-bar" style="padding: 12px 14px;">
+                  <div class="question-bar__content" style="min-width: 180px;">
+                    <span class="question-bar__label">Otázka pro třídu</span>
+                    <p class="question-bar__text" style="font-size: 0.94rem;">„Co mají body PO a trenéra společného?“</p>
+                  </div>
+                  <button class="reveal-btn" type="button">Ukázat pointu</button>
+                  <div class="reveal-answer" hidden>
+                    <strong>Pointa:</strong> Oba čtou situaci, vybírají priority a vedou tým tak, aby vyhrál bez zmatku.
+                  </div>
+                </div>
+              </div>
+
+              <article class="card-3d card-3d--court role-card">
+                <span class="kicker">🏀 Trenér</span>
+                <ol class="role-list">
+                  <li>
+                    <div class="role-item-title"><span class="role-num">1)</span><span>Příprava týmu na zápas</span></div>
+                    <ul class="role-sublist">
+                      <li>Dovednost</li>
+                      <li>Kondice</li>
+                      <li>Signály</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="role-item-title"><span class="role-num">2)</span><span>Taktika během zápasu</span></div>
+                  </li>
+                  <li>
+                    <div class="role-item-title"><span class="role-num">3)</span><span>Sestavení týmu</span></div>
+                  </li>
+                  <li>
+                    <div class="role-item-title"><span class="role-num">4)</span><span>Motivace na zápas</span></div>
+                  </li>
+                </ol>
+              </article>
+            </div>
+          </div>
+
+          <p class="speaker-note">Poznámka: Stejná logika ve firmě i na hřišti — sbíráš data, hlídáš priority a připravuješ tým.</p>
+        </section>
+
+        <!-- SLIDE 6: 3 GENERACE AI -->
+        <section class="slide" data-slide="6">
+          <div class="slide-head">
+            <span class="slide-meta"><strong>06 / 15</strong> · Nový spoluhráč</span>
             <span class="pill pill--signal">Evoluce AI</span>
           </div>
 
@@ -1722,10 +1897,10 @@
           <p class="speaker-note">Poznámka: Zeptej se 2–3 dětí na nejvtipnější věc, kterou zkusily s AI.</p>
         </section>
 
-        <!-- SLIDE 6: 3D FLIP KARTY — POZNEJ FAUL AI -->
-        <section class="slide" data-slide="6">
+        <!-- SLIDE 7: 3D FLIP KARTY — POZNEJ FAUL AI -->
+        <section class="slide" data-slide="7">
           <div class="slide-head">
-            <span class="slide-meta"><strong>06 / 14</strong> · Kritické myšlení</span>
+            <span class="slide-meta"><strong>07 / 15</strong> · Kritické myšlení</span>
             <span class="pill pill--court">3D Otočný kvíz</span>
           </div>
 
@@ -1799,10 +1974,10 @@
           <p class="speaker-note">Poznámka: Nech třídu nejdřív tipnout A/B/C a pak každou kartu efektně otoč v 3D.</p>
         </section>
 
-        <!-- SLIDE 7: NOVÉ PŘEMÝŠLENÍ -->
-        <section class="slide" data-slide="7">
+        <!-- SLIDE 8: NOVÉ PŘEMÝŠLENÍ -->
+        <section class="slide" data-slide="8">
           <div class="slide-head">
-            <span class="slide-meta"><strong>07 / 14</strong> · Změna hry</span>
+            <span class="slide-meta"><strong>08 / 15</strong> · Změna hry</span>
             <span class="pill pill--signal">Mindset</span>
           </div>
 
@@ -1839,10 +2014,10 @@
           <p class="speaker-note">Poznámka: Důležité poselství — AI nenahrazuje přemýšlení, ale odměňuje lidi, kteří mají nápady a umí se ptát.</p>
         </section>
 
-        <!-- SLIDE 8: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
-        <section class="slide" data-slide="8">
+        <!-- SLIDE 9: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
+        <section class="slide" data-slide="9">
           <div class="slide-head">
-            <span class="slide-meta"><strong>08 / 14</strong> · Tvořit může každý</span>
+            <span class="slide-meta"><strong>09 / 15</strong> · Tvořit může každý</span>
             <span class="pill pill--court">Hry · Apky · Weby · Grafika</span>
           </div>
 
@@ -1897,10 +2072,10 @@
           <p class="speaker-note">Poznámka: Vyvolej 3–4 děti a nech je říct jejich nápad nahlas.</p>
         </section>
 
-        <!-- SLIDE 9: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
-        <section class="slide" data-slide="9">
+        <!-- SLIDE 10: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
+        <section class="slide" data-slide="10">
           <div class="slide-head">
-            <span class="slide-meta"><strong>09 / 14</strong> · Taktika trenéra</span>
+            <span class="slide-meta"><strong>10 / 15</strong> · Taktika trenéra</span>
             <span class="pill pill--signal">Klikací zadání</span>
           </div>
 
@@ -1944,10 +2119,10 @@
           <p class="speaker-note">Poznámka: Klikání na zelená slova ve větě mění celý prompt vpravo v reálném čase (inspirace interaktivní kalkulačkou z šablony Verrity).</p>
         </section>
 
-        <!-- SLIDE 10: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
-        <section class="slide" data-slide="10">
+        <!-- SLIDE 11: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
+        <section class="slide" data-slide="11">
           <div class="slide-head">
-            <span class="slide-meta"><strong>10 / 14</strong> · Živá dílna &amp; Hra</span>
+            <span class="slide-meta"><strong>11 / 15</strong> · Živá dílna &amp; Hra</span>
             <span class="pill pill--court">Tvoříme za 3 minuty</span>
           </div>
 
@@ -2002,10 +2177,10 @@
           <p class="speaker-note">Poznámka: Pozvi jednoho žáka dopředu, ať zkusí dát sérii 3 košů — každý koš spustí spršku konfet.</p>
         </section>
 
-        <!-- SLIDE 11: 3 PRAVIDLA TRENÉRA -->
-        <section class="slide" data-slide="11">
+        <!-- SLIDE 12: 3 PRAVIDLA TRENÉRA -->
+        <section class="slide" data-slide="12">
           <div class="slide-head">
-            <span class="slide-meta"><strong>11 / 14</strong> · 3 pravidla domů</span>
+            <span class="slide-meta"><strong>12 / 15</strong> · 3 pravidla domů</span>
             <span class="pill pill--signal">Na zapamatování</span>
           </div>
 
@@ -2043,10 +2218,10 @@
           <p class="speaker-note">Poznámka: Nech třídu zvednout ruce, kdo to tenhle týden doma vyzkouší.</p>
         </section>
 
-        <!-- SLIDE 12: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
-        <section class="slide" data-slide="12">
+        <!-- SLIDE 13: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
+        <section class="slide" data-slide="13">
           <div class="slide-head">
-            <span class="slide-meta"><strong>12 / 14</strong> · Grafika s AI</span>
+            <span class="slide-meta"><strong>13 / 15</strong> · Grafika s AI</span>
             <span class="pill pill--court">🍌 Banana 3</span>
           </div>
 
@@ -2092,10 +2267,10 @@
           <p class="speaker-note">Poznámka: Spočítejte společně se třídou hráče na obrázku (5 oranžových vs. 5 tyrkysových) a ukaž taktickou desku v ruce trenéra — přesně to, co dostalo zadání.</p>
         </section>
 
-        <!-- SLIDE 13: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
-        <section class="slide" data-slide="13">
+        <!-- SLIDE 14: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
+        <section class="slide" data-slide="14">
           <div class="slide-head">
-            <span class="slide-meta"><strong>13 / 14</strong> · Video s AI</span>
+            <span class="slide-meta"><strong>14 / 15</strong> · Video s AI</span>
             <span class="pill pill--signal">🎬 3 snímky → AI video</span>
           </div>
 
@@ -2162,10 +2337,10 @@
           <p class="speaker-note">Poznámka: Klikni na „▶ Přehrát video“ na velké obrazovce a upozorni děti na to, jak AI sama plynule postavila i sundala lešení mezi fotkami.</p>
         </section>
 
-        <!-- SLIDE 14: FINÁLE & ODKAZ NA DOMA -->
-        <section class="slide" data-slide="14">
+        <!-- SLIDE 15: FINÁLE & ODKAZ NA DOMA -->
+        <section class="slide" data-slide="15">
           <div class="slide-head">
-            <span class="slide-meta"><strong>14 / 14</strong> · Dotazy &amp; start</span>
+            <span class="slide-meta"><strong>15 / 15</strong> · Dotazy &amp; start</span>
             <span class="pill pill--court">Q&amp;A</span>
           </div>
 
@@ -2222,16 +2397,17 @@
         <option value="1">02 · Tým. Dva světy, jedno pravidlo.</option>
         <option value="2">03 · Product Owner = Trenér týmu</option>
         <option value="3">04 · Hra na tichou poštu</option>
-        <option value="4">05 · Nový spoluhráč: AI parťák</option>
-        <option value="5">06 · Pozor na fauly (3D karty)</option>
-        <option value="6">07 · Přemýšlej jako trenér</option>
-        <option value="7">08 · Co můžeš vytvořit už dnes</option>
-        <option value="8">09 · Tajný recept: klikací zadání</option>
-        <option value="9">10 · Živá dílna &amp; mini-hra</option>
-        <option value="10">11 · 3 pravidla trenéra v době AI</option>
-        <option value="11">12 · Grafika přes Banana 3 (5 vs. 5)</option>
-        <option value="12">13 · AI video: Rekonstrukce školy</option>
-        <option value="13">14 · Tak co vytvoříš jako první?</option>
+        <option value="4">05 · Práce PO vs. starosti Trenéra</option>
+        <option value="5">06 · Nový spoluhráč: AI parťák</option>
+        <option value="6">07 · Pozor na fauly (3D karty)</option>
+        <option value="7">08 · Přemýšlej jako trenér</option>
+        <option value="8">09 · Co můžeš vytvořit už dnes</option>
+        <option value="9">10 · Tajný recept: klikací zadání</option>
+        <option value="10">11 · Živá dílna &amp; mini-hra</option>
+        <option value="11">12 · 3 pravidla trenéra v době AI</option>
+        <option value="12">13 · Grafika přes Banana 3 (5 vs. 5)</option>
+        <option value="13">14 · AI video: Rekonstrukce školy</option>
+        <option value="14">15 · Tak co vytvoříš jako první?</option>
       </select>
       <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
     </nav>
@@ -2394,7 +2570,8 @@
           if (btnPrev) btnPrev.disabled = currentIndex === 0;
           if (btnNext) btnNext.disabled = currentIndex === totalSlides - 1;
           const schoolVid = document.getElementById('schoolVideo');
-          if (schoolVid && currentIndex !== 12 && !schoolVid.paused) {
+          const schoolSlide = schoolVid ? schoolVid.closest('.slide') : null;
+          if (schoolVid && schoolSlide && !schoolSlide.classList.contains('is-active') && !schoolVid.paused) {
             schoolVid.pause();
           }
           if (updateHash) history.replaceState(null, '', `#slide-${currentIndex + 1}`);

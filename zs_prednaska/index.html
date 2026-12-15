@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5NFFHHFL');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7S4MZM3EDQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-7S4MZM3EDQ');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trenér na palubovce i v IT: Jak díky AI můžeš tvořit cokoliv — Petr Soukup</title>
+    <meta
+      name="description"
+      content="Interaktivní prezentace pro žáky 6.–9. třídy ZŠ o práci Product Ownera, basketbalovém trénování a tom, jak díky AI může každý tvořit hry, programy, weby i grafiku."
+    />
+    <meta name="theme-color" content="#0e1518" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Trenér na palubovce i v IT: Jak díky AI můžeš tvořit cokoliv" />
+    <meta
+      property="og:description"
+      content="Interaktivní přednáška pro 6.–9. třídu ZŠ. Product Owner jako trenér týmu a nový způsob přemýšlení s AI."
+    />
+    <meta property="og:locale" content="cs_CZ" />
+
+    <!-- monogram ze značky: Signál plocha, „ps" v Inku -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230FB2A0'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='52' letter-spacing='-3' fill='%230E1518'%3Eps%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-deck">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NFFHHFL"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <a class="skip-link" href="#prezentace">Přeskočit na prezentaci</a>
+
+    <!-- Progress bar -->
+    <div class="deck-progress" aria-hidden="true">
+      <div class="deck-progress__fill" id="deckProgressFill"></div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="deck-header">
+      <div class="deck-header__brand">
+        <a class="logo" href="../" aria-label="Petr Soukup — domů">
+          <svg
+            class="logo__mark"
+            viewBox="0 0 96 96"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <g fill="none" stroke="#0E1518" stroke-width="9" stroke-linecap="square">
+              <path d="M31 20 L9 48 L31 76" />
+              <path d="M65 20 L87 48 L65 76" />
+            </g>
+            <circle cx="48" cy="48" r="10.5" fill="#0FB2A0" />
+          </svg>
+          <span>
+            <span class="logo__name">Petr Soukup</span>
+            <span class="logo__role">ZŠ přednáška · 6.–9. třída</span>
+          </span>
+        </a>
+        <span class="deck-header__badge">🏀 Basket × AI</span>
+      </div>
+
+      <div class="deck-header__controls">
+        <button class="mode-btn mode-btn--signal" id="btnModeDeck" type="button" aria-pressed="true">
+          Prezentace
+        </button>
+        <button class="mode-btn" id="btnModeScroll" type="button" aria-pressed="false">
+          Čtení / Mobil
+        </button>
+        <button class="mode-btn" id="btnNotes" type="button" aria-pressed="false" title="Klávesa N">
+          Poznámky
+        </button>
+        <button class="mode-btn" id="btnFullscreen" type="button" title="Klávesa F">
+          Celá obrazovka
+        </button>
+      </div>
+    </header>
+
+    <main class="deck-main" id="prezentace">
+      <!-- ================================================================
+           SLIDE 1 — TITULNÍ & ŽIVÁ ANKETA
+           ================================================================ -->
+      <section class="slide slide--ink is-active" data-slide="1">
+        <div class="slide__top">
+          <span class="slide__num">Slide 01 / 12</span>
+          <span class="slide__block-tag">Blok 1 · Rozehřátí</span>
+        </div>
+
+        <div class="slide__body">
+          <h1 class="slide__title">
+            Trenér, nebo šéf počítačů?
+            <span class="accent-court">(Spoiler: obojí.)</span>
+          </h1>
+          <p class="slide__lead">
+            Ahoj! Jmenuji se <strong>Petr Soukup</strong>. Přes den pracuji v IT jako <strong>Product Owner</strong> a po práci trénuji <strong>basketbal</strong>. Zní to jako dvě úplně jiné planety — ale ve skutečnosti je to skoro stejná práce.
+          </p>
+
+          <div>
+            <p class="eyebrow" style="color: var(--signal); margin-bottom: 10px;">
+              Rychlá anketa na rozjezd (zvedněte ruku — kliknutím sečteme hlasy):
+            </p>
+            <div class="poll-list">
+              <button class="poll-item" type="button">
+                <span class="poll-item__bar"></span>
+                <span class="poll-item__text">🙋 Vím přesně, co dělá „Product Owner“</span>
+                <span class="poll-item__count">0 hlasů (0 %)</span>
+              </button>
+              <button class="poll-item" type="button">
+                <span class="poll-item__bar"></span>
+                <span class="poll-item__text">🎮 Zní to jako nová postava z Brawl Stars nebo Fortnite</span>
+                <span class="poll-item__count">0 hlasů (0 %)</span>
+              </button>
+              <button class="poll-item" type="button">
+                <span class="poll-item__bar"></span>
+                <span class="poll-item__text">🤷 Nemám tušení, ale vypadá to důležitě</span>
+                <span class="poll-item__count">0 hlasů (0 %)</span>
+              </button>
+            </div>
+            <button
+              id="pollReset"
+              type="button"
+              style="margin-top: 8px; background: none; border: none; color: var(--on-ink-muted); font-family: var(--font-mono); font-size: 11px; cursor: pointer; text-decoration: underline;"
+            >
+              Vynulovat anketu
+            </button>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka pro tebe: Než začneš vysvětlovat, nech je hlasovat zvednutím ruky a klikej na lišty. Výborně to prolomí ledy hned v první minutě.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 2 — DVA SVĚTY JEDNOHO ČLOVĚKA
+           ================================================================ -->
+      <section class="slide" data-slide="2">
+        <div class="slide__top">
+          <span class="slide__num">Slide 02 / 12</span>
+          <span class="slide__block-tag">Blok 1 · Kdo jsem</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Dva světy, <span class="accent-court">jedno pravidlo</span>
+          </h2>
+
+          <div class="grid-2">
+            <div class="panel panel--court">
+              <span class="panel__kicker">Odpoledne · Tělocvična</span>
+              <h3 class="panel__title">🏀 Trenér basketbalu</h3>
+              <p>
+                Píšťalka, taktická tabule, střídání a hlas v tělocvičně. Hlídám, aby tým věděl, co hraje, držel spolu a v důležité chvíli nepanikařil.
+              </p>
+            </div>
+
+            <div class="panel panel--dark">
+              <span class="panel__kicker">Přes den · Technologie</span>
+              <h3 class="panel__title">💻 Product Owner v IT</h3>
+              <p>
+                Tým programátorů, grafiků a dnes už i umělé inteligence. Hlídám, aby nevznikaly zbytečné věci a aplikace lidem opravdu pomáhala.
+              </p>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Co mají společného basketbalový tým v poslední minutě zápasu a aplikace v mobilu, která vám zrovna zamrzla?“
+            </p>
+            <button class="reveal-btn" type="button">Ukázat pointu</button>
+            <div class="reveal-answer" hidden>
+              <strong>Pointa:</strong> Obojí drží pohromadě jen tehdy, když každý ví, co má dělat, a tým si navzájem rozumí. Jakmile si každý hraje na vlastním písečku, je z toho zmatek.
+            </div>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Nech 2–3 žáky tipnout odpověď, než klikneš na „Ukázat pointu“. Často řeknou něco vtipného o nervózním trenérovi nebo lagující Wi-Fi.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 3 — PRODUCT OWNER = TRENÉR TÝMU
+           ================================================================ -->
+      <section class="slide slide--sand" data-slide="3">
+        <div class="slide__top">
+          <span class="slide__num">Slide 03 / 12</span>
+          <span class="slide__block-tag">Blok 1 · Hlavní myšlenka</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Product Owner je vlastně <span class="accent-court">trenér týmu</span>
+          </h2>
+          <p class="slide__lead">
+            Klikni na jednotlivé hráče na palubovce a podívej se, kdo je kdo při tvorbě aplikace nebo hry:
+          </p>
+
+          <div class="court-layout">
+            <div class="court-board">
+              <button class="court-role is-selected" type="button" data-role="coach">
+                <span class="court-role__pos">Lavička</span>
+                <span class="court-role__name">📋 Trenér</span>
+              </button>
+              <button class="court-role" type="button" data-role="pg">
+                <span class="court-role__pos">Rozehrávač</span>
+                <span class="court-role__name">🎨 Designér</span>
+              </button>
+              <button class="court-role" type="button" data-role="wings">
+                <span class="court-role__pos">Křídla &amp; Střelci</span>
+                <span class="court-role__name">⌨️ Programátoři</span>
+              </button>
+              <button class="court-role" type="button" data-role="defense">
+                <span class="court-role__pos">Pivot &amp; Obrana</span>
+                <span class="court-role__name">🛡️ Tester</span>
+              </button>
+            </div>
+
+            <div class="court-detail">
+              <span class="panel__kicker" id="courtDetailKicker">Lavička · Taktika</span>
+              <h3 class="panel__title" id="courtDetailTitle">Trenér = Product Owner</h3>
+              <p id="courtDetailDesc">
+                Nehází všechny trojky sám. Rozumí tomu, proč zápas hrajeme, kreslí strategii na tabuli, domlouvá spolupráci mezi hráči a hlídá, aby tým hrál jako jeden celek.
+              </p>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Kdyby trenér během zápasu vběhl na hřiště a chtěl hrát za všech pět hráčů sám — vyhrál by?“
+            </p>
+            <button class="reveal-btn" type="button">Ukázat pointu</button>
+            <div class="reveal-answer" hidden>
+              <strong>Pointa:</strong> Ne! Trenér tu není od toho, aby dělal práci za ostatní. Dohlíží na to, aby <strong>tým hrál chytřeji a lépe</strong>. Úplně stejně funguje Product Owner.
+            </div>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Projdi postupně všechny 4 role kliknutím. Zeptej se, jestli někdo ze třídy hraje nějaký týmový sport (fotbal, florbal, volejbal) — funguje to všude stejně.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 4 — TICHÁ POŠTA BEZ AI (ZE ZKUŠENOSTI UPCE)
+           ================================================================ -->
+      <section class="slide" data-slide="4">
+        <div class="slide__top">
+          <span class="slide__num">Slide 04 / 12</span>
+          <span class="slide__block-tag">Blok 2 · Jak to drhlo dřív</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Proč to dřív připomínalo <span class="accent-court">tichou poštu</span>
+          </h2>
+          <p class="slide__lead">
+            Než přišla AI, trvala cesta od nápadu k hotové věci týdny. Každý v řetězu si to přeložil trochu po svém:
+          </p>
+
+          <div class="whisper-chain">
+            <div class="whisper-step">
+              <span class="whisper-step__who">1. Nápad</span>
+              <strong>„Chci super basketbalový koš!“</strong>
+            </div>
+            <div class="whisper-step">
+              <span class="whisper-step__who">2. Zápis úkolu</span>
+              <span>„Kruh s obroučkou ve výšce…“</span>
+            </div>
+            <div class="whisper-step">
+              <span class="whisper-step__who">3. Grafik</span>
+              <span>Nakreslí oranžový kruh s kolečky.</span>
+            </div>
+            <div class="whisper-step">
+              <span class="whisper-step__who">4. Programátor</span>
+              <span>Napíše kód pro pohyb do stran.</span>
+            </div>
+            <div class="whisper-step whisper-step--broken">
+              <span class="whisper-step__who">5. Výsledek po měsíci</span>
+              <strong>🚕 Žlutý taxík bez obroučky!</strong>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Zkoušeli jste někdy po telefonu vysvětlit kamarádovi, jak přesně má postavit základnu v Minecraftu nebo najít věc ve hře? Dopadlo to přesně podle vás?“
+            </p>
+            <button class="reveal-btn" type="button">Ukázat pointu</button>
+            <div class="reveal-answer" hidden>
+              <strong>Pointa:</strong> Mezi lidmi se při předávání informací vždycky něco ztratí („tichá pošta“) a čeká se na odpovědi. Proto bylo potřeba tolik schůzek.
+            </div>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Tady si klidně udělej legraci ze „schůzek dospělých“, které trvají hodinu a pak se všichni domluví na další schůzku.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 5 — NOVÝ SPOLUHRÁČ: AI NA LAVIČCE
+           ================================================================ -->
+      <section class="slide slide--ink" data-slide="5">
+        <div class="slide__top">
+          <span class="slide__num">Slide 05 / 12</span>
+          <span class="slide__block-tag">Blok 2 · Příchod AI</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Nový spoluhráč na lavičce: <span class="accent-court">AI parťák</span>
+          </h2>
+          <p class="slide__lead">
+            Umělá inteligence se za poslední roky změnila z obyčejného chatu na skutečného spoluhráče v týmu:
+          </p>
+
+          <div class="grid-3">
+            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
+              <span class="panel__kicker">1. Generace</span>
+              <h3 class="panel__title">💬 Chytrý slovník</h3>
+              <p>Zeptáš se v okně chatu, odpoví ti textem. Jako když se ptáš kamaráda přes zprávy, ale všechno si musíš zkopírovat a udělat sám.</p>
+            </div>
+            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
+              <span class="panel__kicker">2. Generace</span>
+              <h3 class="panel__title">🤝 Přihrávač</h3>
+              <p>Sedí přímo vedle tebe v programu a rovnou ti doplňuje věty, kód nebo obrázky podle toho, co zrovna tvoříš.</p>
+            </div>
+            <div class="panel panel--dark" style="border-color: var(--signal);">
+              <span class="panel__kicker">3. Generace · Dnes</span>
+              <h3 class="panel__title">🤖 Spoluhráč na hřišti</h3>
+              <p>Dostane od tebe jako od trenéra jasný úkol a pravidla — a sám vytvoří soubory, otestuje výsledek a připraví ho ke kontrole.</p>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Kdo z vás už někdy použil AI (ChatGPT, Gemini…)? Ruku nahoru! A teď upřímně: kdo na referát do školy a kdo na nějakou totální blbost?“
+            </p>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Zeptej se 2–3 dětí, na jakou největší blbost nebo zajímavou věc AI zkusily. Bývají z toho super odpovědi (písnička o učiteli, omluvenka, vtipný obrázek).
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 6 — POZOR NA FAULY (HALUCINACE AI)
+           ================================================================ -->
+      <section class="slide" data-slide="6">
+        <div class="slide__top">
+          <span class="slide__num">Slide 06 / 12</span>
+          <span class="slide__block-tag">Blok 2 · Kritické myšlení</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Pozor na fauly: <span class="accent-court">AI umí suverénně kecat</span>
+          </h2>
+          <p class="slide__lead">
+            Klikni na jednotlivé věty, které vypadají „chytře“, a zjisti, kde AI udělala faul (vymyslela si nesmysl):
+          </p>
+
+          <div class="grid-3">
+            <button class="foul-card" type="button" data-foul="true">
+              <span class="panel__kicker">Tvrzení A</span>
+              <strong>„Basketbal vznikl v roce 1998 na základě počítačové hry FIFA.“</strong>
+              <span class="foul-card__verdict">Klikni a posuď jako rozhodčí →</span>
+            </button>
+
+            <button class="foul-card" type="button" data-foul="false">
+              <span class="panel__kicker">Tvrzení B</span>
+              <strong>„V basketbalu hraje na hřišti za jeden tým 5 hráčů současně.“</strong>
+              <span class="foul-card__verdict">Klikni a posuď jako rozhodčí →</span>
+            </button>
+
+            <button class="foul-card" type="button" data-foul="true">
+              <span class="panel__kicker">Tvrzení C</span>
+              <strong>„V úterý máte v 7.B odpadlou první hodinu matematiky.“</strong>
+              <span class="foul-card__verdict">Klikni a posuď jako rozhodčí →</span>
+            </button>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Když AI napíše do tvého projektu blbost nebo ti rozbije hru — kdo za to může: počítač, nebo trenér, který to po něm nezkontroloval?“
+            </p>
+            <button class="reveal-btn" type="button">Ukázat pointu</button>
+            <div class="reveal-answer" hidden>
+              <strong>Pointa:</strong> Vždycky člověk! AI jen hádá nejpravděpodobnější odpověď — a když něco neví (třeba váš školní rozvrh), umí si to sebevědomě vymyslet. Proto musíš u práce přemýšlet.
+            </div>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Děti často věří AI na 100 %, když odpovídá hezkými větami. Tvrzení C jim krásně ukáže, že AI nevidí do věcí, které jí nikdo neřekl.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 7 — NOVÝ ZPŮSOB PŘEMÝŠLENÍ
+           ================================================================ -->
+      <section class="slide slide--sand" data-slide="7">
+        <div class="slide__top">
+          <span class="slide__num">Slide 07 / 12</span>
+          <span class="slide__block-tag">Blok 3 · Nové přemýšlení</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Dnes vítězí ten, kdo umí <span class="accent-court">přemýšlet jako trenér</span>
+          </h2>
+
+          <div class="grid-2">
+            <div class="panel panel--warn">
+              <span class="panel__kicker">Svět před AI</span>
+              <h3 class="panel__title">⏳ Nejdřív šprtat, pak teprve tvořit</h3>
+              <p>
+                Máš v hlavě super nápad na hru. Než se ale naučíš desítky příkazů v programování, uteče půl roku — a půlka lidí to mezitím vzdá.
+              </p>
+            </div>
+
+            <div class="panel panel--ok">
+              <span class="panel__kicker">Svět s AI</span>
+              <h3 class="panel__title">🚀 Máš nápad → zadáš ho → testuješ</h3>
+              <p>
+                Dnes můžeš tvořit hned. Ale musíš umět <strong>přemýšlet</strong>: rozdělit velký nápad na malé kroky, přesně ho popsat a zkontrolovat výsledek.
+              </p>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Co je dnes podle vás cennější: umět nazpaměť 100 cizích slovíček a příkazů, nebo vymyslet skvělou věc a umět ji jasně vysvětlit?“
+            </p>
+            <button class="reveal-btn" type="button">Ukázat pointu</button>
+            <div class="reveal-answer" hidden>
+              <strong>Pointa:</strong> Neznamená to, že se nemáte nic učit — právě naopak! Když znáte základy (matiku, angličtinu, logiku), poznáte chyby AI a dokážete vést svůj „AI tým“ mnohem líp než ostatní.
+            </div>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Důležité poselství i pro přítomné učitele — AI neznamená „vypnout mozek“, naopak vyžaduje schopnost chápat souvislosti a klást dobré otázky.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 8 — KAŽDÝ Z VÁS MŮŽE TVOŘIT
+           ================================================================ -->
+      <section class="slide" data-slide="8">
+        <div class="slide__top">
+          <span class="slide__num">Slide 08 / 12</span>
+          <span class="slide__block-tag">Blok 3 · Tvořit může každý</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Co všechno můžeš vytvořit <span class="accent-court">už dnes odpoledne</span>
+          </h2>
+          <p class="slide__lead">
+            Díky AI nepotřebuješ vlastní firmu ani roky praxe. Klikni na kategorii a podívej se, co zvládneš vytvořit klidně v šesté třídě:
+          </p>
+
+          <div class="grid-4">
+            <button class="create-card is-active" type="button" data-create="hra">
+              <span class="panel__kicker">01</span>
+              <h3 class="panel__title">🎮 Vlastní hru</h3>
+              <p>Postřehovky, kvízy, logické hádanky nebo mini-hry přímo do prohlížeče.</p>
+            </button>
+            <button class="create-card" type="button" data-create="apka">
+              <span class="panel__kicker">02</span>
+              <h3 class="panel__title">🛠️ Program / apku</h3>
+              <p>Nástroje, které vyřeší konkrétní problém ve třídě, doma nebo na tréninku.</p>
+            </button>
+            <button class="create-card" type="button" data-create="web">
+              <span class="panel__kicker">03</span>
+              <h3 class="panel__title">🌐 Webovku</h3>
+              <p>Vlastní stránky pro třídu, tým, kapelu nebo školní projekt.</p>
+            </button>
+            <button class="create-card" type="button" data-create="grafika">
+              <span class="panel__kicker">04</span>
+              <h3 class="panel__title">🎨 Grafiku &amp; loga</h3>
+              <p>Návrhy znaků na dres, plakáty na turnaj nebo obrázky do referátu.</p>
+            </button>
+          </div>
+
+          <div class="create-preview" id="createPreview">
+            <strong>Příklad pro ZŠ:</strong> Postřehovka v prohlížeči, kvíz o vaší třídě, textová únikovka nebo basketbalový simulátor trestných hodů.
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Kdyby sis dnes odpoledne mohl nechat vyrobit jednu vlastní věc — hru, web nebo apku — co by to bylo?“
+            </p>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Vyvolej 3–4 děti a nech je říct jejich nápad nahlas. Jeden z jejich nápadů (nebo hlasování o úpravě) můžeš hned použít u ukázky na Slidu 10!
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 9 — TAKTIKA TRENÉRA: JAK ZADAT ÚKOL AI
+           ================================================================ -->
+      <section class="slide slide--sand" data-slide="9">
+        <div class="slide__top">
+          <span class="slide__num">Slide 09 / 12</span>
+          <span class="slide__block-tag">Blok 3 · Taktika na tabuli</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Tajný recept trenéra: <span class="accent-court">Jak dát dobré zadání</span>
+          </h2>
+
+          <div class="prompt-switch">
+            <button class="mode-btn" id="btnPromptBad" type="button" aria-pressed="true">
+              ❌ Špatný pokyn trenéra
+            </button>
+            <button class="mode-btn mode-btn--signal" id="btnPromptGood" type="button" aria-pressed="false">
+              ✅ Dobrý pokyn trenéra
+            </button>
+          </div>
+
+          <div class="prompt-board">
+            <div>
+              <span class="eyebrow" style="display: block; margin-bottom: 8px;">Co napíšeš AI (zadání):</span>
+              <div class="prompt-code" id="promptInputView">„Udělej mi nějakou hru s basketem. Ať je dobrá.“</div>
+            </div>
+            <div>
+              <span class="eyebrow" style="display: block; margin-bottom: 8px;">Co ti AI vrátí zpátky:</span>
+              <div class="prompt-code" id="promptOutputView" style="color: var(--signal);">Výsledek: Prázdný bílý čtvereček, nudný text, žádná pravidla a po kliknutí se nic nestane. Stejně jako když trenér zakřičí jen „Hrajte líp!“</div>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Úkol pro třídu</span>
+            <p class="question-box__text">
+              „Zkuste teď společně vylepšit zadání ‚Udělej mi hru‘. Co všechno musíme AI říct, aby to za něco stálo?“
+            </p>
+            <button class="reveal-btn" type="button">Ukázat 4 body trenéra</button>
+            <div class="reveal-answer" hidden>
+              <strong>4 body dobrého zadání:</strong> 1) <strong>Co</strong> tvoříme · 2) <strong>Pro koho</strong> to je · 3) <strong>Jak přesně</strong> to má fungovat (pravidla) · 4) <strong>Co má zkontrolovat</strong>, aby to nemělo chybu.
+            </div>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Nejdřív nech přepínač na „Špatný pokyn“, zeptej se třídy, co by doplnili, a pak přepni na „Dobrý pokyn trenéra“.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 10 — ŽIVÁ UKÁZKA + HRATELNÁ MINI-HRA
+           ================================================================ -->
+      <section class="slide" data-slide="10">
+        <div class="slide__top">
+          <span class="slide__num">Slide 10 / 12</span>
+          <span class="slide__block-tag">Blok 3 · Tvoříme naživo</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Ukázka: <span class="accent-court">Od nápadu ke hře za chvilku</span>
+          </h2>
+
+          <div class="demo-stage">
+            <div class="sim-terminal">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span class="eyebrow" style="color: var(--signal);">AI dílna · Jak vzniká hra</span>
+                <button class="nav-btn nav-btn--primary" id="btnRunDemo" type="button">
+                  ▶ Spustit tvorbu AI
+                </button>
+              </div>
+              <ul class="sim-log" id="simLog">
+                <li>Připraveno na zadání trenéra. Klikni na „Spustit tvorbu AI“.</li>
+              </ul>
+            </div>
+
+            <div class="game-box">
+              <div class="game-hud">
+                <span>🏀 TREF KOŠ!</span>
+                <span>Skóre: <strong id="gameScore">0</strong> · Pokusy: <strong id="gameShots">0</strong></span>
+              </div>
+              <div class="game-court" aria-label="Mini-hra Tref koš">
+                <div class="game-hoop" id="gameHoop" style="left: 50%;"></div>
+                <div class="game-ball" id="gameBall"></div>
+                <div class="game-msg" id="gameMsg">Nejdřív spusť tvorbu AI vlevo (nebo rovnou hoď!).</div>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn--primary" id="btnShoot" type="button" style="padding: 10px 18px;">
+                  Hodit na koš!
+                </button>
+                <button class="btn btn--secondary" id="btnGameReset" type="button" style="padding: 8px 14px;">
+                  Reset skóre
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Hra funguje! Ale jako trenéři ji můžeme vylepšit: co byste do ní teď nechali AI přidat jako další věc?“
+            </p>
+            <button class="reveal-btn" type="button">Ukázat nápady</button>
+            <div class="reveal-answer" hidden>
+              <strong>Příklady vylepšení:</strong> Odpočet 30 sekund, rychlejší koš po každém zásahu, trojky za 3 body, zvuky nebo tabulka rekordů třídy! Přesně takhle iteruje Product Owner.
+            </div>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Funguje 100 % offline i bez Wi-Fi! Pozvi klidně jednoho žáka dopředu, ať si zkusí trefit koš, a zeptej se třídy, co by do hry doplnili.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 11 — 3 PRAVIDLA TRENÉRA V DOBĚ AI
+           ================================================================ -->
+      <section class="slide slide--sand" data-slide="11">
+        <div class="slide__top">
+          <span class="slide__num">Slide 11 / 12</span>
+          <span class="slide__block-tag">Blok 4 · 3 pravidla domů</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            3 pravidla trenéra <span class="accent-court">v době AI</span>
+          </h2>
+
+          <div class="grid-3">
+            <div class="panel">
+              <span class="panel__kicker">Pravidlo 01</span>
+              <h3 class="panel__title">🎬 Nebuď jen divák, buď tvůrce</h3>
+              <p>
+                Mobily a AI nejsou jen na koukání na videa jiných lidí. Můžeš na nich tvořit vlastní hry, weby, grafiku i nástroje.
+              </p>
+            </div>
+            <div class="panel">
+              <span class="panel__kicker">Pravidlo 02</span>
+              <h3 class="panel__title">🏀 Neboj se minout koš</h3>
+              <p>
+                Žádný hráč netrefí každou střelu. Když něco nefunguje napoprvé, prostě řekneš AI, co se pokazilo, a zkusíš jiný úhel.
+              </p>
+            </div>
+            <div class="panel panel--court">
+              <span class="panel__kicker">Pravidlo 03</span>
+              <h3 class="panel__title">🧠 Ty jsi trenér, AI je tým</h3>
+              <p>
+                Nápad, přemýšlení a kontrola výsledku jsou vždycky na tobě. Ten, kdo umí dobře zadávat práci a kontrolovat chyby, vyhrává.
+              </p>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="question-box__label">Otázka pro třídu</span>
+            <p class="question-box__text">
+              „Které z těch tří pravidel vám přijde nejdůležitější — a kdo z vás si tenhle týden zkusí něco vlastního vytvořit?“
+            </p>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Nech třídu zvednout ruce na „Kdo to zkusí ještě tenhle týden?“. Je to skvělý závěrečný závazek.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 12 — ZÁVĚR, TAHÁK NA DOMA & DOTAZY
+           ================================================================ -->
+      <section class="slide slide--ink" data-slide="12">
+        <div class="slide__top">
+          <span class="slide__num">Slide 12 / 12</span>
+          <span class="slide__block-tag">Blok 4 · Dotazy &amp; start</span>
+        </div>
+
+        <div class="slide__body">
+          <h2 class="slide__title">
+            Tak co vytvoříš <span class="accent-court">jako první?</span>
+          </h2>
+          <p class="slide__lead">
+            Díky za pozornost i za všechny nápady! Teď je prostor na vaše otázky — ptejte se na cokoliv kolem IT, AI i basketbalu.
+          </p>
+
+          <div class="grid-3">
+            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
+              <span class="panel__kicker">Krok 1 doma</span>
+              <h3 class="panel__title">💡 Vymysli malý cíl</h3>
+              <p>Nezačínej hned druhým GTA. Zkus kvíz pro kamarády, jednoduchou hru nebo web o svém koníčku.</p>
+            </div>
+            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
+              <span class="panel__kicker">Krok 2 doma</span>
+              <h3 class="panel__title">📋 Napiš zadání jako trenér</h3>
+              <p>Popiš co chceš, pro koho to je, jaká to má mít pravidla a ptej se AI, co by šlo vylepšit.</p>
+            </div>
+            <div class="panel panel--dark" style="border-color: var(--ink-ring-outer);">
+              <span class="panel__kicker">Krok 3 doma</span>
+              <h3 class="panel__title">🛡️ Kontroluj &amp; ptej se</h3>
+              <p>Nikdy AI slepě nevěř a neposílej jí osobní údaje (hesla, telefon, adresu). Zkoušej a hraj si bezpečně!</p>
+            </div>
+          </div>
+
+          <div class="share-card">
+            <div>
+              <span class="eyebrow" style="color: var(--on-ink-muted); display: block; margin-bottom: 4px;">
+                Tahle prezentace na doma (otevři si hru i tahák na mobilu):
+              </span>
+              <span class="share-url">petr-soukup.info/zs_prednaska</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="nav-btn nav-btn--primary" id="btnCopyUrl" type="button">Zkopírovat odkaz</button>
+              <a class="nav-btn" href="mailto:petr@petr-soukup.cz">petr@petr-soukup.cz</a>
+              <a class="nav-btn" href="../">Zpět na web</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="speaker-note">
+          Poznámka: Konec přednášky! Nech Slide 12 svítit na tabuli během Q&A, ať si děti můžou opsat adresu nebo se zeptat na detaily.
+        </p>
+      </section>
+    </main>
+
+    <!-- Bottom presenter control bar -->
+    <nav class="deck-footer-bar" aria-label="Ovládání prezentace">
+      <div class="deck-nav-group">
+        <button class="nav-btn" id="btnPrev" type="button">← Předchozí</button>
+        <select class="slide-select" id="slideSelect" aria-label="Vybrat slide">
+          <option value="0">01 · Trenér, nebo šéf počítačů?</option>
+          <option value="1">02 · Dva světy jednoho člověka</option>
+          <option value="2">03 · Product Owner = Trenér týmu</option>
+          <option value="3">04 · Hra na tichou poštu</option>
+          <option value="4">05 · Nový spoluhráč: AI parťák</option>
+          <option value="5">06 · Pozor na fauly (halucinace AI)</option>
+          <option value="6">07 · Přemýšlej jako trenér</option>
+          <option value="7">08 · Co můžeš vytvořit už dnes</option>
+          <option value="8">09 · Tajný recept: dobré zadání</option>
+          <option value="9">10 · Živá ukázka &amp; mini-hra</option>
+          <option value="10">11 · 3 pravidla trenéra v době AI</option>
+          <option value="11">12 · Tak co vytvoříš jako první?</option>
+        </select>
+        <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
+      </div>
+
+      <span class="deck-hint">Klávesy: ← → přepínání · N poznámky · F celá obrazovka</span>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>

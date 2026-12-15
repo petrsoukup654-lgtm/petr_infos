@@ -160,8 +160,14 @@
 }
 
 .news-card {
+  color: inherit;
   gap: 14px;
   transition: border-color 160ms ease;
+}
+
+.news-card[hidden],
+.news__actions [hidden] {
+  display: none;
 }
 
 .news-card:hover {
@@ -183,6 +189,12 @@
 .news-card__cue {
   align-self: flex-start;
   margin-top: 4px;
+}
+
+.news__actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 6px;
 }
 
 /* --- Patička ------------------------------------------------------------ */

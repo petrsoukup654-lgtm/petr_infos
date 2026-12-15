@@ -638,6 +638,33 @@
       .card-3d--court .kicker { color: var(--court-glow); }
 
       /* --- Živá anketa (Slide 1) --- */
+      .poll-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .poll-live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--signal-glow);
+      }
+      .poll-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--ok);
+        box-shadow: 0 0 8px var(--ok);
+        animation: pulseLive 1.5s ease-in-out infinite;
+      }
+      @keyframes pulseLive {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(1.3); }
+      }
       .poll-list { display: grid; gap: 8px; margin-top: 8px; }
       .poll-item {
         display: grid;
@@ -655,9 +682,16 @@
         overflow: hidden;
         transition: border-color 140ms ease, transform 140ms ease;
       }
-      .poll-item:hover {
+      .poll-item:hover:not(:disabled) {
         border-color: var(--signal-glow);
         transform: translateX(4px);
+      }
+      .poll-item.is-voted {
+        border-color: var(--signal-glow);
+        box-shadow: 0 0 18px rgba(25, 227, 203, 0.16);
+      }
+      .poll-item:disabled {
+        cursor: default;
       }
       .poll-item__bar {
         position: absolute;
@@ -670,6 +704,31 @@
       .poll-item__count {
         font-family: var(--font-mono);
         font-size: 12px;
+        color: var(--signal-glow);
+      }
+      .poll-actions {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted);
+      }
+      .poll-mini-btn {
+        background: none;
+        border: none;
+        padding: 2px 6px;
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      .poll-mini-btn:hover,
+      .poll-mini-btn[aria-pressed="true"] {
         color: var(--signal-glow);
       }
 
@@ -1281,7 +1340,12 @@
                 </p>
 
                 <div class="stagger" style="--d: 2; margin-top: 16px;">
-                  <span class="kicker">Rychlá anketa (zvedněte ruku — kliknutím sečteme):</span>
+                  <div class="poll-header">
+                    <span class="kicker">Rychlá anketa (hlasuj ze svého mobilu):</span>
+                    <span class="poll-live-badge" id="pollLiveStatus">
+                      <span class="poll-live-dot"></span> Načítám živé výsledky…
+                    </span>
+                  </div>
                   <div class="poll-list">
                     <button class="poll-item" type="button">
                       <span class="poll-item__bar"></span>
@@ -1298,6 +1362,17 @@
                       <span class="poll-item__text">🤷 Nemám tušení, ale zní to drsně</span>
                       <span class="poll-item__count">0 (0 %)</span>
                     </button>
+                  </div>
+                  <div class="poll-actions">
+                    <span id="pollVoteHint">Klikni na jednu možnost pro odeslání hlasu.</span>
+                    <div>
+                      <button class="poll-mini-btn" id="pollMultiBtn" type="button" aria-pressed="false" title="Pro hlasování zvednutím ruky na projektoru">
+                        Lektor: +hlasy z ruky
+                      </button>
+                      <button class="poll-mini-btn" id="pollResetBtn" type="button">
+                        Vynulovat anketu
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2145,23 +2220,157 @@
           });
         });
 
-        /* --- 6. Anketa (Slide 1) --- */
+        /* --- 6. Živá sdílená anketa v reálném čase (Slide 1 + /api/poll) --- */
         const pollButtons = Array.from(document.querySelectorAll('.poll-item'));
-        const pollCounts = pollButtons.map(() => 0);
+        const pollLiveStatus = document.getElementById('pollLiveStatus');
+        const pollVoteHint = document.getElementById('pollVoteHint');
+        const pollMultiBtn = document.getElementById('pollMultiBtn');
+        const pollResetBtn = document.getElementById('pollResetBtn');
+
+        let pollState = { counts: [0, 0, 0], round: 1, persistent: false };
+        let presenterMultiMode = false;
+        let localOfflineMode = false;
+
+        function getVotedInfo() {
+          try {
+            return {
+              round: Number(localStorage.getItem('zs_poll_round') || 0),
+              choice: localStorage.getItem('zs_poll_choice')
+            };
+          } catch {
+            return { round: 0, choice: null };
+          }
+        }
+
+        function setVotedInfo(round, choice) {
+          try {
+            if (round === null) {
+              localStorage.removeItem('zs_poll_round');
+              localStorage.removeItem('zs_poll_choice');
+            } else {
+              localStorage.setItem('zs_poll_round', String(round));
+              localStorage.setItem('zs_poll_choice', String(choice));
+            }
+          } catch {}
+        }
+
         function renderPoll() {
-          const total = pollCounts.reduce((a, b) => a + b, 0);
+          const counts = pollState.counts || [0, 0, 0];
+          const total = counts.reduce((a, b) => a + b, 0);
+          const voted = getVotedInfo();
+          const hasVotedThisRound = !presenterMultiMode && voted.round === pollState.round && voted.choice !== null;
+
           pollButtons.forEach((btn, i) => {
-            const c = pollCounts[i];
+            const c = counts[i] || 0;
             const pct = total > 0 ? Math.round((c / total) * 100) : 0;
             const bar = btn.querySelector('.poll-item__bar');
             const lbl = btn.querySelector('.poll-item__count');
+            const isMine = hasVotedThisRound && Number(voted.choice) === i;
             if (bar) bar.style.width = `${pct}%`;
-            if (lbl) lbl.textContent = `${c} (${pct} %)`;
+            if (lbl) lbl.textContent = `${isMine ? '✓ ' : ''}${c} (${pct} %)`;
+            btn.classList.toggle('is-voted', isMine);
+            btn.disabled = hasVotedThisRound;
+          });
+
+          if (pollLiveStatus) {
+            if (localOfflineMode) {
+              pollLiveStatus.innerHTML = `<span class="poll-live-dot" style="background: var(--gold); box-shadow: none;"></span> Lokální režim · ${total} hlasů`;
+            } else {
+              pollLiveStatus.innerHTML = `<span class="poll-live-dot"></span> Živě · ${total} hlasů`;
+            }
+          }
+          if (pollVoteHint) {
+            if (presenterMultiMode) {
+              pollVoteHint.textContent = 'Režim lektora: můžeš naklikat více hlasů z ruky.';
+            } else if (hasVotedThisRound) {
+              pollVoteHint.textContent = '✓ Tvůj hlas je započítán! Výsledky se aktualizují živě.';
+            } else {
+              pollVoteHint.textContent = 'Klikni na jednu možnost pro odeslání hlasu.';
+            }
+          }
+        }
+
+        async function fetchPollState() {
+          try {
+            const res = await fetch('/api/poll', { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (Array.isArray(data.counts)) {
+              localOfflineMode = false;
+              pollState = data;
+              renderPoll();
+            }
+          } catch {
+            localOfflineMode = true;
+            renderPoll();
+          }
+        }
+
+        pollButtons.forEach((btn, i) => {
+          btn.addEventListener('click', async (e) => {
+            const voted = getVotedInfo();
+            if (!presenterMultiMode && voted.round === pollState.round && voted.choice !== null) return;
+
+            if (!presenterMultiMode) {
+              setVotedInfo(pollState.round, i);
+            }
+            pollState.counts[i] = (pollState.counts[i] || 0) + 1;
+            renderPoll();
+            launchConfetti(e.clientX, e.clientY, 22);
+
+            if (!localOfflineMode) {
+              try {
+                const res = await fetch('/api/poll', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ action: 'vote', option: i })
+                });
+                if (res.ok) {
+                  pollState = await res.json();
+                  if (!presenterMultiMode) setVotedInfo(pollState.round, i);
+                  renderPoll();
+                }
+              } catch {}
+            }
+          });
+        });
+
+        if (pollMultiBtn) {
+          pollMultiBtn.addEventListener('click', () => {
+            presenterMultiMode = !presenterMultiMode;
+            pollMultiBtn.setAttribute('aria-pressed', String(presenterMultiMode));
+            renderPoll();
           });
         }
-        pollButtons.forEach((btn, i) => {
-          btn.addEventListener('click', () => { pollCounts[i] += 1; renderPoll(); });
-        });
+
+        if (pollResetBtn) {
+          pollResetBtn.addEventListener('click', async () => {
+            setVotedInfo(null, null);
+            pollState.counts = [0, 0, 0];
+            pollState.round = (pollState.round || 1) + 1;
+            renderPoll();
+            if (!localOfflineMode) {
+              try {
+                const res = await fetch('/api/poll', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ action: 'reset' })
+                });
+                if (res.ok) {
+                  pollState = await res.json();
+                  renderPoll();
+                }
+              } catch {}
+            }
+          });
+        }
+
+        fetchPollState();
+        setInterval(() => {
+          if (document.hidden) return;
+          const onSlide1 = currentIndex === 0 || document.body.classList.contains('is-scroll');
+          if (onSlide1) fetchPollState();
+        }, 1500);
 
         /* --- 7. 3D Taktické hřiště (Slide 3) --- */
         const roleData = {

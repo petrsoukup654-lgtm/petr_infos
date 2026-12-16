@@ -732,6 +732,155 @@
         color: var(--signal-glow);
       }
 
+      /* --- QR Hlasování (Slide 1 + fullscreen modal) --- */
+      .qr-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .qr-card {
+        border-radius: 18px;
+        background: linear-gradient(155deg, rgba(22, 26, 32, 0.96), rgba(13, 16, 21, 0.98));
+        border: 1px solid rgba(25, 227, 203, 0.45);
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58), 0 0 28px rgba(25, 227, 203, 0.12);
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .qr-card__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .qr-zoom-btn {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(25, 227, 203, 0.45);
+        background: rgba(15, 178, 160, 0.14);
+        color: var(--signal-glow);
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+      .qr-zoom-btn:hover {
+        background: var(--signal-glow);
+        color: #090b0f;
+      }
+      .qr-card__body {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .qr-box {
+        width: 176px;
+        height: 176px;
+        flex: none;
+        padding: 8px;
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        cursor: zoom-in;
+      }
+      .qr-box svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .qr-copy {
+        flex: 1;
+        min-width: 160px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .qr-copy h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        line-height: 1.2;
+      }
+      .qr-copy p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+        line-height: 1.4;
+      }
+      .qr-url-chip {
+        display: inline-block;
+        align-self: flex-start;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        padding: 4px 9px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--hairline);
+        color: var(--signal-glow);
+        word-break: break-all;
+      }
+      .qr-roles-mini {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 10px;
+        align-items: center;
+        border-radius: 14px;
+        background: rgba(22, 24, 26, 0.85);
+        border: 1px solid var(--hairline);
+        padding: 12px 14px;
+      }
+      .qr-role-pill strong {
+        display: block;
+        font-size: 0.9rem;
+      }
+      .qr-role-pill span {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+      }
+      .qr-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(7, 9, 12, 0.88);
+        backdrop-filter: blur(14px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .qr-modal[hidden] { display: none; }
+      .qr-modal__card {
+        width: min(92vw, 480px);
+        border-radius: 24px;
+        background: #13161b;
+        border: 1px solid rgba(25, 227, 203, 0.55);
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
+        padding: 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .qr-modal__box {
+        width: min(64vw, 340px);
+        height: min(64vw, 340px);
+        padding: 14px;
+        border-radius: 18px;
+        background: #ffffff;
+      }
+      .qr-modal__box svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      @media (max-width: 980px) {
+        .qr-roles-mini { grid-template-columns: 1fr; }
+        .qr-box { width: 150px; height: 150px; }
+      }
+
       /* --- Slide 3: 3D Perspektivní Podlaha Hřiště pod ostrými kartami rolí --- */
       .court-3d-stage {
         display: flex;
@@ -1650,7 +1799,7 @@
 
                 <div class="stagger" style="--d: 2; margin-top: 16px;">
                   <div class="poll-header">
-                    <span class="kicker">Rychlá anketa (hlasuj ze svého mobilu):</span>
+                    <span class="kicker">Rychlá anketa (naskenuj QR vpravo →):</span>
                     <span class="poll-live-badge" id="pollLiveStatus">
                       <span class="poll-live-dot"></span> Načítám živé výsledky…
                     </span>
@@ -1686,29 +1835,43 @@
                 </div>
               </div>
 
-              <!-- 3D překrývající se karty jako ve Verrity -->
-              <div class="layered-stack stagger" style="--d: 3">
-                <div class="layer-card layer-back">
-                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                    <div>
-                      <span class="kicker" style="color: var(--court-glow);">Odpoledne · Tělocvična</span>
-                      <h3 style="margin: 4px 0 6px;">Plán trenéra</h3>
-                      <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">Taktika na tabuli, rozdělení rolí, podpora hráčů, když jde do tuhého.</p>
+              <!-- QR hlasování pro mobily třídy (oddělená stránka bez slidů) -->
+              <div class="qr-panel stagger" style="--d: 3">
+                <div class="qr-card">
+                  <div class="qr-card__top">
+                    <span class="kicker">📱 Naskenuj mobilem a hlasuj</span>
+                    <button class="qr-zoom-btn" id="btnZoomQr" type="button">🔍 Zvětšit QR</button>
+                  </div>
+                  <div class="qr-card__body">
+                    <div class="qr-box" id="qrBoxTrigger" role="button" tabindex="0" title="Klikni pro zvětšení QR kódu" aria-label="Zvětšit QR kód pro hlasování">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#0d0f12" d="M2 2.5h7m1 0h2m2 0h1m1 0h1m1 0h1m1 0h6m2 0h7M2 3.5h1m5 0h1m1 0h1m2 0h2m1 0h1m2 0h1m5 0h2m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m1 0h2m4 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h2m2 0h3m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m5 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m3 0h2m3 0h4m2 0h2m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1M2 10.5h1m1 0h2m1 0h3m1 0h2m3 0h2m1 0h2m2 0h1m4 0h1m2 0h1m1 0h2M2 11.5h6m2 0h1m4 0h1m2 0h5m2 0h2m1 0h2m1 0h2m1 0h1M3 12.5h3m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m3 0h3m1 0h2M6 13.5h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2M2 14.5h2m1 0h1m1 0h3m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h2M2 15.5h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1M3 16.5h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h5m2 0h1m1 0h2m1 0h1M4 17.5h2m5 0h3m2 0h2m2 0h1m2 0h3m1 0h2m1 0h3M4 18.5h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1M2 19.5h1m3 0h1m7 0h2m7 0h1m1 0h2m1 0h1m1 0h2m1 0h2M8 20.5h1m1 0h1m1 0h2m2 0h3m1 0h1m2 0h1m2 0h5m1 0h2M3 21.5h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1M3 22.5h1m1 0h7m1 0h3m2 0h1m2 0h1m2 0h1m6 0h2M2 23.5h1m3 0h2m1 0h2m2 0h7m2 0h2m1 0h1m2 0h2m2 0h1m1 0h1M4 24.5h2m1 0h2m8 0h1m2 0h3m1 0h3m1 0h2m2 0h3M3 25.5h1m1 0h3m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1M2 26.5h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h5m1 0h1m1 0h5m2 0h2M10 27.5h2m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m3 0h2M2 28.5h7m1 0h4m2 0h1m1 0h6m1 0h2m1 0h1m1 0h1M2 29.5h1m5 0h1m1 0h2m1 0h4m2 0h2m1 0h1m2 0h2m3 0h4M2 30.5h1m1 0h3m1 0h1m2 0h1m1 0h8m3 0h7m1 0h3M2 31.5h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h2m1 0h1m1 0h3m3 0h1m2 0h3M2 32.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h3m2 0h1m2 0h2m1 0h2m1 0h1M2 33.5h1m5 0h1m4 0h2m4 0h2m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1M2 34.5h7m1 0h1m1 0h2m1 0h1m3 0h5m1 0h1m4 0h1m1 0h1"/></svg>
                     </div>
-                    <div class="ball-3d" aria-hidden="true"></div>
+                    <div class="qr-copy">
+                      <h3>Hlasuj přes QR kód</h3>
+                      <p>Otevře se ti jen rychlá anketa na mobilu — prezentace běží dál jen na plátně.</p>
+                      <span class="qr-url-chip">petr-soukup.info/zs_prednaska/hlasovani</span>
+                    </div>
                   </div>
                 </div>
 
-                <div class="layer-card layer-front">
-                  <span class="kicker">Přes den · AI &amp; Aplikace</span>
-                  <h3 style="margin: 4px 0 6px;">Product Owner v praxi</h3>
-                  <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">Jasný cíl, správné zadání pro programátory i AI a kontrola výsledku, aby lidem fungoval.</p>
+                <div class="qr-roles-mini">
+                  <div class="qr-role-pill">
+                    <span class="kicker" style="color: var(--court-glow);">Odpoledne · Hřiště</span>
+                    <strong>🏀 Basketbalový trenér</strong>
+                    <span>Taktika, role a podpora týmu</span>
+                  </div>
+                  <div class="qr-role-pill">
+                    <span class="kicker">Přes den · IT &amp; AI</span>
+                    <strong>💼 Product Owner</strong>
+                    <span>Jasný cíl, zadání a kontrola</span>
+                  </div>
+                  <div class="ball-3d" style="width: 44px; height: 44px;" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <p class="speaker-note">Poznámka: Nech třídu nejdřív hlasovat v anketě (klikni na možnosti), skvěle to rozjede atmosféru. Karta napravo reaguje v 3D na pohyb myši.</p>
+          <p class="speaker-note">Poznámka: Klikni na „🔍 Zvětšit QR“, aby mohli skenovat i žáci ze zadních lavic. Děti otevřou jen hlasování bez dalších slidů.</p>
         </section>
 
         <!-- SLIDE 2: DVA SVĚTY JEDNOHO ČLOVĚKA -->
@@ -2781,6 +2944,18 @@
       <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
     </nav>
 
+    <!-- Zvětšený QR kód pro zadní lavice -->
+    <div class="qr-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-label="Zvětšený QR kód pro hlasování">
+      <div class="qr-modal__card">
+        <span class="kicker">📱 Namiř foťák a hlasuj</span>
+        <div class="qr-modal__box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#0d0f12" d="M2 2.5h7m1 0h2m2 0h1m1 0h1m1 0h1m1 0h6m2 0h7M2 3.5h1m5 0h1m1 0h1m2 0h2m1 0h1m2 0h1m5 0h2m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m1 0h2m4 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h2m2 0h3m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m5 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m3 0h2m3 0h4m2 0h2m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1M2 10.5h1m1 0h2m1 0h3m1 0h2m3 0h2m1 0h2m2 0h1m4 0h1m2 0h1m1 0h2M2 11.5h6m2 0h1m4 0h1m2 0h5m2 0h2m1 0h2m1 0h2m1 0h1M3 12.5h3m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m3 0h3m1 0h2M6 13.5h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2M2 14.5h2m1 0h1m1 0h3m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h2M2 15.5h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1M3 16.5h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h5m2 0h1m1 0h2m1 0h1M4 17.5h2m5 0h3m2 0h2m2 0h1m2 0h3m1 0h2m1 0h3M4 18.5h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1M2 19.5h1m3 0h1m7 0h2m7 0h1m1 0h2m1 0h1m1 0h2m1 0h2M8 20.5h1m1 0h1m1 0h2m2 0h3m1 0h1m2 0h1m2 0h5m1 0h2M3 21.5h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1M3 22.5h1m1 0h7m1 0h3m2 0h1m2 0h1m2 0h1m6 0h2M2 23.5h1m3 0h2m1 0h2m2 0h7m2 0h2m1 0h1m2 0h2m2 0h1m1 0h1M4 24.5h2m1 0h2m8 0h1m2 0h3m1 0h3m1 0h2m2 0h3M3 25.5h1m1 0h3m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1M2 26.5h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h5m1 0h1m1 0h5m2 0h2M10 27.5h2m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m3 0h2M2 28.5h7m1 0h4m2 0h1m1 0h6m1 0h2m1 0h1m1 0h1M2 29.5h1m5 0h1m1 0h2m1 0h4m2 0h2m1 0h1m2 0h2m3 0h4M2 30.5h1m1 0h3m1 0h1m2 0h1m1 0h8m3 0h7m1 0h3M2 31.5h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h2m1 0h1m1 0h3m3 0h1m2 0h3M2 32.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h3m2 0h1m2 0h2m1 0h2m1 0h1M2 33.5h1m5 0h1m4 0h2m4 0h2m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1M2 34.5h7m1 0h1m1 0h2m1 0h1m3 0h5m1 0h1m4 0h1m1 0h1"/></svg>
+        </div>
+        <span class="qr-url-chip" style="align-self: center; font-size: 0.85rem;">petr-soukup.info/zs_prednaska/hlasovani</span>
+        <button class="cta-btn cta-btn--signal" id="btnCloseQrModal" type="button">✕ Zavřít a sledovat výsledky</button>
+      </div>
+    </div>
+
     <script>
       (function () {
         const slides = Array.from(document.querySelectorAll('.slide'));
@@ -2965,7 +3140,36 @@
           });
         }
 
+        const qrModal = document.getElementById('qrModal');
+        const btnZoomQr = document.getElementById('btnZoomQr');
+        const qrBoxTrigger = document.getElementById('qrBoxTrigger');
+        const btnCloseQrModal = document.getElementById('btnCloseQrModal');
+        function openQrModal() {
+          if (qrModal) qrModal.removeAttribute('hidden');
+        }
+        function closeQrModal() {
+          if (qrModal) qrModal.setAttribute('hidden', '');
+        }
+        if (btnZoomQr) btnZoomQr.addEventListener('click', openQrModal);
+        if (qrBoxTrigger) {
+          qrBoxTrigger.addEventListener('click', openQrModal);
+          qrBoxTrigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQrModal(); }
+          });
+        }
+        if (btnCloseQrModal) btnCloseQrModal.addEventListener('click', closeQrModal);
+        if (qrModal) {
+          qrModal.addEventListener('click', (e) => {
+            if (e.target === qrModal) closeQrModal();
+          });
+        }
+
         document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && qrModal && !qrModal.hasAttribute('hidden')) {
+            e.preventDefault();
+            closeQrModal();
+            return;
+          }
           if (!document.body.classList.contains('is-deck')) return;
           const tag = (e.target && e.target.tagName) || '';
           if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hlasování třídy | Petr Soukup</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Rychlá živá anketa pro žáky na přednášce Petra Soukupa." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0d0f12;
+        --surface: #13161b;
+        --ink: #f7f7f2;
+        --ink-soft: #b8c2ce;
+        --ink-muted: #7f8a96;
+        --hairline: rgba(255, 255, 255, 0.12);
+        --hairline-strong: rgba(255, 255, 255, 0.24);
+        --court: #e8682c;
+        --court-glow: #ff8145;
+        --signal-glow: #19e3cb;
+        --ok: #22c55e;
+        --gold: #f5b942;
+        --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+        --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: var(--font-sans);
+        color: var(--ink);
+        background:
+          radial-gradient(640px 440px at 88% 12%, rgba(232, 104, 44, 0.2), transparent 65%),
+          radial-gradient(560px 420px at 12% 88%, rgba(25, 227, 203, 0.16), transparent 65%),
+          linear-gradient(180deg, #0b0e14 0%, #121721 60%, #090b0f 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 16px;
+      }
+
+      #confettiCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 50;
+      }
+
+      .vote-shell {
+        width: 100%;
+        max-width: 480px;
+        border-radius: 22px;
+        background: rgba(15, 17, 20, 0.94);
+        border: 1px solid var(--hairline-strong);
+        box-shadow:
+          0 28px 70px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        padding: 22px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .vote-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--hairline);
+      }
+
+      .poll-live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--signal-glow);
+      }
+
+      .poll-live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--ok);
+        box-shadow: 0 0 8px var(--ok);
+        animation: pulseLive 1.5s ease-in-out infinite;
+      }
+
+      @keyframes pulseLive {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(1.3); }
+      }
+
+      .kicker {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--court-glow);
+      }
+
+      h1 {
+        margin: 6px 0 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.42rem, 5.5vw, 1.85rem);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+
+      h1 em {
+        font-style: normal;
+        background: linear-gradient(120deg, #ff8145, #ffd166);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        margin: 8px 0 0;
+        font-size: 0.95rem;
+        line-height: 1.45;
+        color: var(--ink-soft);
+      }
+
+      .poll-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .poll-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+        min-height: 58px;
+        border-radius: 14px;
+        border: 1px solid var(--hairline-strong);
+        background: rgba(255, 255, 255, 0.04);
+        padding: 13px 15px;
+        color: var(--ink);
+        text-align: left;
+        font-family: inherit;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .poll-item:active:not(:disabled) {
+        transform: scale(0.985);
+      }
+
+      .poll-item:hover:not(:disabled) {
+        border-color: var(--signal-glow);
+      }
+
+      .poll-item.is-voted {
+        border-color: var(--signal-glow);
+        box-shadow: 0 0 22px rgba(25, 227, 203, 0.2);
+      }
+
+      .poll-item:disabled {
+        cursor: default;
+      }
+
+      .poll-item__bar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 0%;
+        background: linear-gradient(90deg, rgba(232, 104, 44, 0.36), rgba(25, 227, 203, 0.3));
+        transition: width 360ms var(--ease-out);
+      }
+
+      .poll-item__text,
+      .poll-item__count {
+        position: relative;
+        z-index: 1;
+      }
+
+      .poll-item__text {
+        font-size: 0.98rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .poll-item__count {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--signal-glow);
+        white-space: nowrap;
+      }
+
+      .status-card {
+        border-radius: 14px;
+        padding: 12px 14px;
+        border: 1px solid rgba(25, 227, 203, 0.3);
+        background: rgba(15, 178, 160, 0.08);
+        font-size: 0.9rem;
+        line-height: 1.4;
+        color: var(--ink-soft);
+      }
+
+      .status-card strong {
+        color: var(--ink);
+      }
+
+      .status-card.is-done {
+        border-color: rgba(34, 197, 94, 0.45);
+        background: rgba(34, 197, 94, 0.12);
+        color: #dcfce7;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <main class="vote-shell">
+      <div class="vote-top">
+        <span class="brand-badge">🏀 Petr Soukup · Hlasování třídy</span>
+        <span class="poll-live-badge" id="pollLiveStatus">
+          <span class="poll-live-dot"></span> Připojuji se…
+        </span>
+      </div>
+
+      <div>
+        <span class="kicker">Rychlá anketa · ZŠ 6.–9. třída</span>
+        <h1>Co má společného <em>Product Owner a basketbalový trenér?</em></h1>
+        <p class="lead">Klepni na jednu odpověď. Hned po hlasování se výsledky promítnou na plátno před třídou.</p>
+      </div>
+
+      <div class="poll-list" role="group" aria-label="Možnosti hlasování">
+        <button class="poll-item" type="button">
+          <span class="poll-item__bar"></span>
+          <span class="poll-item__text">🙋 Vím přesně, co dělá „Product Owner“</span>
+          <span class="poll-item__count">0 (0 %)</span>
+        </button>
+        <button class="poll-item" type="button">
+          <span class="poll-item__bar"></span>
+          <span class="poll-item__text">🎮 Zní to jako nová postava z Brawl Stars</span>
+          <span class="poll-item__count">0 (0 %)</span>
+        </button>
+        <button class="poll-item" type="button">
+          <span class="poll-item__bar"></span>
+          <span class="poll-item__text">🤷 Nemám tušení, ale zní to drsně</span>
+          <span class="poll-item__count">0 (0 %)</span>
+        </button>
+      </div>
+
+      <div class="status-card" id="voteStatusCard">
+        Vyber jednu z možností výše. Každý telefon má <strong>1 hlas</strong> pro toto kolo.
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const pollButtons = Array.from(document.querySelectorAll('.poll-item'));
+        const pollLiveStatus = document.getElementById('pollLiveStatus');
+        const voteStatusCard = document.getElementById('voteStatusCard');
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cctx = confettiCanvas && confettiCanvas.getContext('2d');
+
+        let confetti = [];
+        let confettiRunning = false;
+        function resizeCanvas() {
+          if (!confettiCanvas) return;
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti(x, y, count = 28) {
+          if (!cctx) return;
+          const colors = ['#e8682c', '#19e3cb', '#f5b942', '#22c55e', '#f7f7f2'];
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 2 + Math.random() * 6;
+            confetti.push({
+              x, y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 3.5,
+              size: 4 + Math.random() * 5,
+              color: colors[i % colors.length],
+              life: 1
+            });
+          }
+          if (!confettiRunning) {
+            confettiRunning = true;
+            requestAnimationFrame(tickConfetti);
+          }
+        }
+
+        function tickConfetti() {
+          cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confetti = confetti.filter((p) => p.life > 0.02);
+          confetti.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.24;
+            p.life *= 0.965;
+            cctx.globalAlpha = p.life;
+            cctx.fillStyle = p.color;
+            cctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+          });
+          cctx.globalAlpha = 1;
+          if (confetti.length > 0) requestAnimationFrame(tickConfetti);
+          else {
+            confettiRunning = false;
+            cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        }
+
+        let pollState = { counts: [0, 0, 0], round: 1 };
+        let offline = false;
+
+        function getVotedInfo() {
+          try {
+            return {
+              round: Number(localStorage.getItem('zs_poll_round') || 0),
+              choice: localStorage.getItem('zs_poll_choice')
+            };
+          } catch {
+            return { round: 0, choice: null };
+          }
+        }
+
+        function setVotedInfo(round, choice) {
+          try {
+            if (round === null) {
+              localStorage.removeItem('zs_poll_round');
+              localStorage.removeItem('zs_poll_choice');
+            } else {
+              localStorage.setItem('zs_poll_round', String(round));
+              localStorage.setItem('zs_poll_choice', String(choice));
+            }
+          } catch {}
+        }
+
+        function renderPoll() {
+          const counts = pollState.counts || [0, 0, 0];
+          const total = counts.reduce((a, b) => a + b, 0);
+          const voted = getVotedInfo();
+          const hasVoted = voted.round === pollState.round && voted.choice !== null;
+
+          pollButtons.forEach((btn, i) => {
+            const c = counts[i] || 0;
+            const pct = total > 0 ? Math.round((c / total) * 100) : 0;
+            const bar = btn.querySelector('.poll-item__bar');
+            const lbl = btn.querySelector('.poll-item__count');
+            const isMine = hasVoted && Number(voted.choice) === i;
+            if (bar) bar.style.width = `${pct}%`;
+            if (lbl) lbl.textContent = `${isMine ? '✓ ' : ''}${c} (${pct} %)`;
+            btn.classList.toggle('is-voted', isMine);
+            btn.disabled = hasVoted;
+          });
+
+          if (pollLiveStatus) {
+            pollLiveStatus.innerHTML = offline
+              ? `<span class="poll-live-dot" style="background: var(--gold); box-shadow: none;"></span> Lokálně · ${total} hlasů`
+              : `<span class="poll-live-dot"></span> Živě · ${total} hlasů`;
+          }
+
+          if (voteStatusCard) {
+            if (hasVoted) {
+              voteStatusCard.classList.add('is-done');
+              voteStatusCard.innerHTML = '<strong>✓ Tvůj hlas je na plátně!</strong> Teď už můžeš sledovat prezentaci před třídou.';
+            } else {
+              voteStatusCard.classList.remove('is-done');
+              voteStatusCard.innerHTML = 'Vyber jednu z možností výše. Každý telefon má <strong>1 hlas</strong> pro toto kolo.';
+            }
+          }
+        }
+
+        async function fetchPollState() {
+          try {
+            const res = await fetch('/api/poll', { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (Array.isArray(data.counts)) {
+              offline = false;
+              pollState = data;
+              renderPoll();
+            }
+          } catch {
+            offline = true;
+            renderPoll();
+          }
+        }
+
+        pollButtons.forEach((btn, i) => {
+          btn.addEventListener('click', async (e) => {
+            const voted = getVotedInfo();
+            if (voted.round === pollState.round && voted.choice !== null) return;
+
+            setVotedInfo(pollState.round, i);
+            pollState.counts[i] = (pollState.counts[i] || 0) + 1;
+            renderPoll();
+            launchConfetti(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 32);
+
+            try {
+              const res = await fetch('/api/poll', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'vote', option: i })
+              });
+              if (res.ok) {
+                pollState = await res.json();
+                setVotedInfo(pollState.round, i);
+                renderPoll();
+              }
+            } catch {}
+          });
+        });
+
+        fetchPollState();
+        setInterval(() => {
+          if (!document.hidden) fetchPollState();
+        }, 2500);
+      })();
+    </script>
+  </body>
+</html>

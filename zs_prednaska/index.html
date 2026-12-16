@@ -1624,6 +1624,55 @@
       @media (max-width: 600px) {
         .agent-flow { grid-template-columns: 1fr; }
       }
+      .hermes-voice-box {
+        margin-top: auto;
+        padding: 9px 11px;
+        border-radius: 12px;
+        background: rgba(232, 104, 44, 0.12);
+        border: 1px solid rgba(232, 104, 44, 0.48);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .hermes-voice-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .hermes-play-btn {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: none;
+        background: var(--court);
+        color: #090b0f;
+        cursor: pointer;
+        transition: transform 140ms ease, background 140ms ease;
+      }
+      .hermes-play-btn:hover { transform: scale(1.03); background: var(--court-glow); }
+      .hermes-play-btn.is-playing {
+        background: var(--signal-glow);
+      }
+      .hermes-voice-time {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--ink-soft);
+      }
+      .hermes-voice-track {
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+      .hermes-voice-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--court), var(--signal-glow));
+        transition: width 120ms linear;
+      }
 
       /* --- Slide 5: AVAplace App Store pro firmy --- */
       .ava-app-grid {
@@ -2637,6 +2686,16 @@
                     <span class="tag-chip">Učí se dovednosti</span>
                   </div>
                   <p style="font-size: 0.85rem;">Běží na tvém PC nebo vlastním serveru, napojíš ho na jakýkoliv model (online i offline) a komunikuješ s ním přes Telegram či Discord. Pamatuje si tě a učí se nové postupy.</p>
+                  <div class="hermes-voice-box">
+                    <div class="hermes-voice-top">
+                      <button class="hermes-play-btn" id="btnPlayHermes" type="button">▶ Pozdrav od našeho Hermese</button>
+                      <span class="hermes-voice-time" id="hermesVoiceTime">0:00 / 0:10</span>
+                    </div>
+                    <div class="hermes-voice-track" aria-hidden="true">
+                      <div class="hermes-voice-fill" id="hermesVoiceFill"></div>
+                    </div>
+                    <audio id="hermesAudio" src="/zs_prednaska/hermes-pozdrav.wav" preload="metadata"></audio>
+                  </div>
                 </article>
 
                 <article class="card-3d depth-3" style="padding: 14px 16px;">
@@ -3352,6 +3411,11 @@
           if (schoolVid && schoolSlide && !schoolSlide.classList.contains('is-active') && !schoolVid.paused) {
             schoolVid.pause();
           }
+          const hermesAud = document.getElementById('hermesAudio');
+          const hermesSlide = hermesAud ? hermesAud.closest('.slide') : null;
+          if (hermesAud && hermesSlide && !hermesSlide.classList.contains('is-active') && !hermesAud.paused) {
+            hermesAud.pause();
+          }
           if (updateHash) history.replaceState(null, '', `#slide-${currentIndex + 1}`);
         }
 
@@ -3819,8 +3883,51 @@
             aiPanels.forEach((p) => {
               p.classList.toggle('is-active', p.getAttribute('data-ai-panel') === key);
             });
+            const hermesAud = document.getElementById('hermesAudio');
+            if (key !== 'agent' && hermesAud && !hermesAud.paused) hermesAud.pause();
           });
         });
+
+        /* --- 12a-2. Hlasový pozdrav našeho Hermese (Slide 9) --- */
+        const hermesAudio = document.getElementById('hermesAudio');
+        const btnPlayHermes = document.getElementById('btnPlayHermes');
+        const hermesVoiceTime = document.getElementById('hermesVoiceTime');
+        const hermesVoiceFill = document.getElementById('hermesVoiceFill');
+        function fmtSec(sec) {
+          const s = Math.max(0, Math.round(sec || 0));
+          return `0:${String(s).padStart(2, '0')}`;
+        }
+        if (hermesAudio && btnPlayHermes) {
+          const syncHermesUi = () => {
+            const dur = Number.isFinite(hermesAudio.duration) && hermesAudio.duration > 0 ? hermesAudio.duration : 10;
+            const cur = hermesAudio.currentTime || 0;
+            const pct = Math.min(100, (cur / dur) * 100);
+            if (hermesVoiceFill) hermesVoiceFill.style.width = `${pct}%`;
+            if (hermesVoiceTime) hermesVoiceTime.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
+          };
+          btnPlayHermes.addEventListener('click', () => {
+            if (hermesAudio.paused) {
+              if (hermesAudio.ended) hermesAudio.currentTime = 0;
+              hermesAudio.play?.();
+            } else {
+              hermesAudio.pause();
+            }
+          });
+          hermesAudio.addEventListener('play', () => {
+            btnPlayHermes.classList.add('is-playing');
+            btnPlayHermes.textContent = '❚❚ Zastavit Hermese';
+          });
+          hermesAudio.addEventListener('pause', () => {
+            btnPlayHermes.classList.remove('is-playing');
+            btnPlayHermes.textContent = '▶ Pozdrav od našeho Hermese';
+          });
+          hermesAudio.addEventListener('ended', () => {
+            btnPlayHermes.classList.remove('is-playing');
+            btnPlayHermes.textContent = '↻ Přehrát Hermese znovu';
+          });
+          hermesAudio.addEventListener('timeupdate', syncHermesUi);
+          hermesAudio.addEventListener('loadedmetadata', syncHermesUi);
+        }
 
         const btnRunAutoDemo = document.getElementById('btnRunAutoDemo');
         const autoSteps = Array.from(document.querySelectorAll('#autoFlow .agent-step'));

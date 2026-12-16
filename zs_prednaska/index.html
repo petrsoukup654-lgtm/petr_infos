@@ -165,7 +165,7 @@
       }
       .deck-progress__fill {
         height: 100%;
-        width: 6.25%;
+        width: 5.88%;
         background: linear-gradient(90deg, var(--court), var(--signal-glow));
         box-shadow: 0 0 14px rgba(25, 227, 203, 0.7);
         transition: width 420ms var(--ease-out);
@@ -1616,7 +1616,36 @@
         .agent-flow { grid-template-columns: 1fr; }
       }
 
-      /* --- Slide 16: Share card --- */
+      /* --- Slide 5: AVAplace App Store pro firmy --- */
+      .ava-app-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .ava-app-tile {
+        border-radius: 10px;
+        padding: 9px 11px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .ava-app-tile strong {
+        font-size: 0.88rem;
+        color: var(--ink);
+      }
+      .ava-app-tile span {
+        font-size: 0.77rem;
+        line-height: 1.28;
+        color: var(--ink-soft);
+      }
+      @media (max-width: 600px) {
+        .ava-app-grid { grid-template-columns: 1fr; }
+      }
+
+      /* --- Slide 17: Share card --- */
       .share-card {
         border-radius: 18px;
         border: 1px solid rgba(25, 227, 203, 0.45);
@@ -1782,7 +1811,7 @@
         <!-- SLIDE 1: VERRITY-STYLE VRSTVENÝ 3D HERO -->
         <section class="slide is-active" data-slide="1">
           <div class="slide-head">
-            <span class="slide-meta"><strong>01 / 16</strong> · Rozehřátí</span>
+            <span class="slide-meta"><strong>01 / 17</strong> · Rozehřátí</span>
             <span class="pill pill--court">🏀 Trenér × Product Owner</span>
           </div>
 
@@ -1877,7 +1906,7 @@
         <!-- SLIDE 2: DVA SVĚTY JEDNOHO ČLOVĚKA -->
         <section class="slide" data-slide="2">
           <div class="slide-head">
-            <span class="slide-meta"><strong>02 / 16</strong> · Dva světy</span>
+            <span class="slide-meta"><strong>02 / 17</strong> · Dva světy</span>
             <span class="pill pill--signal">Stejný princip</span>
           </div>
 
@@ -1931,7 +1960,7 @@
         <!-- SLIDE 3: 3D BASKETBALOVÁ TAKTICKÁ TABULE -->
         <section class="slide" data-slide="3">
           <div class="slide-head">
-            <span class="slide-meta"><strong>03 / 16</strong> · Hlavní myšlenka</span>
+            <span class="slide-meta"><strong>03 / 17</strong> · Hlavní myšlenka</span>
             <span class="pill pill--court">Interaktivní 3D hřiště</span>
           </div>
 
@@ -1997,7 +2026,7 @@
         <!-- SLIDE 4: PRÁCE PO VS. STAROSTI TRENÉRA -->
         <section class="slide" data-slide="4">
           <div class="slide-head">
-            <span class="slide-meta"><strong>04 / 16</strong> · Práce PO vs. Trenér</span>
+            <span class="slide-meta"><strong>04 / 17</strong> · Práce PO vs. Trenér</span>
             <span class="pill pill--court">💼 PO vs. 🏀 Trenér</span>
           </div>
 
@@ -2092,10 +2121,80 @@
           <p class="speaker-note">Poznámka: Stejná logika ve firmě i na hřišti — sbíráš data, hlídáš priority a připravuješ tým.</p>
         </section>
 
-        <!-- SLIDE 5: TICHÁ POŠTA (3D KASKÁDA) -->
+        <!-- SLIDE 5: AVAPLACE — APP STORE PRO FIRMY -->
         <section class="slide" data-slide="5">
           <div class="slide-head">
-            <span class="slide-meta"><strong>05 / 16</strong> · Jak to drhlo dřív</span>
+            <span class="slide-meta"><strong>05 / 17</strong> · Reálný projekt</span>
+            <span class="pill pill--court">🏪 App Store pro firmy</span>
+          </div>
+
+          <div class="slide-body">
+            <h2 class="display-title stagger" style="--d: 0">
+              <em>AVAplace:</em> takový <span class="teal">App Store pro firmy</span>
+            </h2>
+            <p class="lead stagger" style="--d: 1">
+              Na mobilu si hru nebo apku stáhneš na 2 kliknutí v App Storu. <strong>AVAplace</strong> (<span style="font-family: var(--font-mono); color: var(--signal-glow);">avaplace.com/cs</span>) dělá totéž pro firmy — přehledný katalog ověřených aplikací a AI nástrojů na jednom místě.
+            </p>
+
+            <div class="bento-2 stagger" style="--d: 2">
+              <article class="card-3d depth-1" style="padding: 16px 18px;">
+                <span class="kicker">📱 App Store v tvém mobilu</span>
+                <h3>Stáhneš apku a hned ji používáš</h3>
+                <div class="tag-row">
+                  <span class="tag-chip">🎮 Brawl Stars</span>
+                  <span class="tag-chip">🎵 Spotify</span>
+                  <span class="tag-chip">🎬 YouTube</span>
+                  <span class="tag-chip">📸 Instagram</span>
+                </div>
+                <p style="font-size: 0.9rem;">Nemusíš programovat hudební přehrávač nebo hru od nuly. Vybereš si v obchodě, klikneš <em>Získat</em> a všechno dostává aktualizace automaticky.</p>
+                <div class="ai-strip" style="margin-top: auto; padding: 8px 11px; font-size: 0.84rem;">
+                  <strong>Proč to funguje:</strong> Ověřené aplikace, bezpečnost a jednoduché ovládání z jednoho místa.
+                </div>
+              </article>
+
+              <article class="card-3d card-3d--court depth-2" style="padding: 16px 18px;">
+                <span class="kicker">🏪 AVAplace pro firmy (napojený na ERP)</span>
+                <h3>Vybereš chytré apky a šetříš lidem práci</h3>
+                <div class="ava-app-grid">
+                  <div class="ava-app-tile">
+                    <strong>🤖 Aiviro</strong>
+                    <span>Vizuální AI robot přepisuje faktury a kliká v programech za lidi</span>
+                  </div>
+                  <div class="ava-app-tile">
+                    <strong>💳 Fidoo</strong>
+                    <span>Účtenky vyfotíš mobilem — konec papírování a složitých tabulek</span>
+                  </div>
+                  <div class="ava-app-tile">
+                    <strong>🏦 Bank App</strong>
+                    <span>Automaticky stahuje výpisy a propojí firmu přímo s bankou</span>
+                  </div>
+                  <div class="ava-app-tile">
+                    <strong>💬 Plusco</strong>
+                    <span>Firemní komunikační kanál pro celý tým na mobilu i PC</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="question-bar stagger" style="--d: 3">
+              <div class="question-bar__content">
+                <span class="question-bar__label">Otázka pro třídu</span>
+                <p class="question-bar__text">„Kdybyste rozjeli vlastní firmu — třeba značku tenisek nebo herní studio — jakou apku byste si z takového ‚App Storu‘ nainstalovali jako první?“</p>
+              </div>
+              <button class="reveal-btn" type="button">Ukázat pointu</button>
+              <div class="reveal-answer" hidden>
+                <strong>Pointa:</strong> Nemusíte vymýšlet kolo znovu! Product Owner skládá chytré aplikace a AI do jednoho funkčního týmu, aby lidé nedělali nudnou rutinu.
+              </div>
+            </div>
+          </div>
+
+          <p class="speaker-note">Poznámka: Přirovnej AVAplace k App Store / Google Play — děti princip obchodu s aplikacemi okamžitě chápou. Zmínit můžeš odkaz avaplace.com/cs.</p>
+        </section>
+
+        <!-- SLIDE 6: TICHÁ POŠTA (3D KASKÁDA) -->
+        <section class="slide" data-slide="6">
+          <div class="slide-head">
+            <span class="slide-meta"><strong>06 / 17</strong> · Jak to drhlo dřív</span>
             <span class="pill">Před příchodem AI</span>
           </div>
 
@@ -2145,10 +2244,10 @@
           <p class="speaker-note">Poznámka: Přejeď myší přes kaskádu karet, každá se narovná a přiblíží.</p>
         </section>
 
-        <!-- SLIDE 6: 3 GENERACE AI -->
-        <section class="slide" data-slide="6">
+        <!-- SLIDE 7: 3 GENERACE AI -->
+        <section class="slide" data-slide="7">
           <div class="slide-head">
-            <span class="slide-meta"><strong>06 / 16</strong> · Nový spoluhráč</span>
+            <span class="slide-meta"><strong>07 / 17</strong> · Nový spoluhráč</span>
             <span class="pill pill--signal">Evoluce AI</span>
           </div>
 
@@ -2189,10 +2288,10 @@
           <p class="speaker-note">Poznámka: Zeptej se 2–3 dětí na nejvtipnější věc, kterou zkusily s AI.</p>
         </section>
 
-        <!-- SLIDE 7: JAK AI FUNGUJE (CHAT / IDE / CLI, ONLINE / OFFLINE, MODELY, AUTOMATIZACE, AGENT) -->
-        <section class="slide" data-slide="7">
+        <!-- SLIDE 8: JAK AI FUNGUJE (CHAT / IDE / CLI, ONLINE / OFFLINE, MODELY, AUTOMATIZACE, AGENT) -->
+        <section class="slide" data-slide="8">
           <div class="slide-head">
-            <span class="slide-meta"><strong>07 / 16</strong> · Jak AI funguje v praxi</span>
+            <span class="slide-meta"><strong>08 / 17</strong> · Jak AI funguje v praxi</span>
             <span class="pill pill--signal">🎛️ Interaktivní atlas AI</span>
           </div>
 
@@ -2428,10 +2527,10 @@
           <p class="speaker-note">Poznámka: Projdi záložky 1–5. Na záložce 4 spusť ranní automatizaci a na 5 vysvětli rozdíl mezi cloudovým Dots a vlastním Hermes agentem.</p>
         </section>
 
-        <!-- SLIDE 8: 3D FLIP KARTY — POZNEJ FAUL AI -->
-        <section class="slide" data-slide="8">
+        <!-- SLIDE 9: 3D FLIP KARTY — POZNEJ FAUL AI -->
+        <section class="slide" data-slide="9">
           <div class="slide-head">
-            <span class="slide-meta"><strong>08 / 16</strong> · Kritické myšlení</span>
+            <span class="slide-meta"><strong>09 / 17</strong> · Kritické myšlení</span>
             <span class="pill pill--court">3D Otočný kvíz</span>
           </div>
 
@@ -2505,10 +2604,10 @@
           <p class="speaker-note">Poznámka: Nech třídu nejdřív tipnout A/B/C a pak každou kartu efektně otoč v 3D.</p>
         </section>
 
-        <!-- SLIDE 9: NOVÉ PŘEMÝŠLENÍ -->
-        <section class="slide" data-slide="9">
+        <!-- SLIDE 10: NOVÉ PŘEMÝŠLENÍ -->
+        <section class="slide" data-slide="10">
           <div class="slide-head">
-            <span class="slide-meta"><strong>09 / 16</strong> · Změna hry</span>
+            <span class="slide-meta"><strong>10 / 17</strong> · Změna hry</span>
             <span class="pill pill--signal">Mindset</span>
           </div>
 
@@ -2545,10 +2644,10 @@
           <p class="speaker-note">Poznámka: Důležité poselství — AI nenahrazuje přemýšlení, ale odměňuje lidi, kteří mají nápady a umí se ptát.</p>
         </section>
 
-        <!-- SLIDE 10: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
-        <section class="slide" data-slide="10">
+        <!-- SLIDE 11: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
+        <section class="slide" data-slide="11">
           <div class="slide-head">
-            <span class="slide-meta"><strong>10 / 16</strong> · Tvořit může každý</span>
+            <span class="slide-meta"><strong>11 / 17</strong> · Tvořit může každý</span>
             <span class="pill pill--court">Hry · Apky · Weby · Grafika</span>
           </div>
 
@@ -2603,10 +2702,10 @@
           <p class="speaker-note">Poznámka: Vyvolej 3–4 děti a nech je říct jejich nápad nahlas.</p>
         </section>
 
-        <!-- SLIDE 11: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
-        <section class="slide" data-slide="11">
+        <!-- SLIDE 12: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
+        <section class="slide" data-slide="12">
           <div class="slide-head">
-            <span class="slide-meta"><strong>11 / 16</strong> · Taktika trenéra</span>
+            <span class="slide-meta"><strong>12 / 17</strong> · Taktika trenéra</span>
             <span class="pill pill--signal">Klikací zadání</span>
           </div>
 
@@ -2650,10 +2749,10 @@
           <p class="speaker-note">Poznámka: Klikání na zelená slova ve větě mění celý prompt vpravo v reálném čase (inspirace interaktivní kalkulačkou z šablony Verrity).</p>
         </section>
 
-        <!-- SLIDE 12: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
-        <section class="slide" data-slide="12">
+        <!-- SLIDE 13: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
+        <section class="slide" data-slide="13">
           <div class="slide-head">
-            <span class="slide-meta"><strong>12 / 16</strong> · Živá dílna &amp; Hra</span>
+            <span class="slide-meta"><strong>13 / 17</strong> · Živá dílna &amp; Hra</span>
             <span class="pill pill--court">Tvoříme za 3 minuty</span>
           </div>
 
@@ -2708,10 +2807,10 @@
           <p class="speaker-note">Poznámka: Pozvi jednoho žáka dopředu, ať zkusí dát sérii 3 košů — každý koš spustí spršku konfet.</p>
         </section>
 
-        <!-- SLIDE 13: 3 PRAVIDLA TRENÉRA -->
-        <section class="slide" data-slide="13">
+        <!-- SLIDE 14: 3 PRAVIDLA TRENÉRA -->
+        <section class="slide" data-slide="14">
           <div class="slide-head">
-            <span class="slide-meta"><strong>13 / 16</strong> · 3 pravidla domů</span>
+            <span class="slide-meta"><strong>14 / 17</strong> · 3 pravidla domů</span>
             <span class="pill pill--signal">Na zapamatování</span>
           </div>
 
@@ -2749,10 +2848,10 @@
           <p class="speaker-note">Poznámka: Nech třídu zvednout ruce, kdo to tenhle týden doma vyzkouší.</p>
         </section>
 
-        <!-- SLIDE 14: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
-        <section class="slide" data-slide="14">
+        <!-- SLIDE 15: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
+        <section class="slide" data-slide="15">
           <div class="slide-head">
-            <span class="slide-meta"><strong>14 / 16</strong> · Grafika s AI</span>
+            <span class="slide-meta"><strong>15 / 17</strong> · Grafika s AI</span>
             <span class="pill pill--court">🍌 Banana 3</span>
           </div>
 
@@ -2798,10 +2897,10 @@
           <p class="speaker-note">Poznámka: Spočítejte společně se třídou hráče na obrázku (5 oranžových vs. 5 tyrkysových) a ukaž taktickou desku v ruce trenéra — přesně to, co dostalo zadání.</p>
         </section>
 
-        <!-- SLIDE 15: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
-        <section class="slide" data-slide="15">
+        <!-- SLIDE 16: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
+        <section class="slide" data-slide="16">
           <div class="slide-head">
-            <span class="slide-meta"><strong>15 / 16</strong> · Video s AI</span>
+            <span class="slide-meta"><strong>16 / 17</strong> · Video s AI</span>
             <span class="pill pill--signal">🎬 3 snímky → AI video</span>
           </div>
 
@@ -2868,10 +2967,10 @@
           <p class="speaker-note">Poznámka: Klikni na „▶ Přehrát video“ na velké obrazovce a upozorni děti na to, jak AI sama plynule postavila i sundala lešení mezi fotkami.</p>
         </section>
 
-        <!-- SLIDE 16: FINÁLE & ODKAZ NA DOMA -->
-        <section class="slide" data-slide="16">
+        <!-- SLIDE 17: FINÁLE & ODKAZ NA DOMA -->
+        <section class="slide" data-slide="17">
           <div class="slide-head">
-            <span class="slide-meta"><strong>16 / 16</strong> · Dotazy &amp; start</span>
+            <span class="slide-meta"><strong>17 / 17</strong> · Dotazy &amp; start</span>
             <span class="pill pill--court">Q&amp;A</span>
           </div>
 
@@ -2928,18 +3027,19 @@
         <option value="1">02 · Tým. Dva světy, jedno pravidlo.</option>
         <option value="2">03 · Product Owner = Trenér týmu</option>
         <option value="3">04 · Práce PO vs. starosti Trenéra</option>
-        <option value="4">05 · Hra na tichou poštu</option>
-        <option value="5">06 · Nový spoluhráč: AI parťák</option>
-        <option value="6">07 · AI nástroje, automatizace a agenti</option>
-        <option value="7">08 · Pozor na fauly (3D karty)</option>
-        <option value="8">09 · Přemýšlej jako trenér</option>
-        <option value="9">10 · Co můžeš vytvořit už dnes</option>
-        <option value="10">11 · Tajný recept: klikací zadání</option>
-        <option value="11">12 · Živá dílna &amp; mini-hra</option>
-        <option value="12">13 · 3 pravidla trenéra v době AI</option>
-        <option value="13">14 · Grafika přes Banana 3 (5 vs. 5)</option>
-        <option value="14">15 · AI video: Rekonstrukce školy</option>
-        <option value="15">16 · Tak co vytvoříš jako první?</option>
+        <option value="4">05 · AVAplace: App Store pro firmy</option>
+        <option value="5">06 · Hra na tichou poštu</option>
+        <option value="6">07 · Nový spoluhráč: AI parťák</option>
+        <option value="7">08 · AI nástroje, automatizace a agenti</option>
+        <option value="8">09 · Pozor na fauly (3D karty)</option>
+        <option value="9">10 · Přemýšlej jako trenér</option>
+        <option value="10">11 · Co můžeš vytvořit už dnes</option>
+        <option value="11">12 · Tajný recept: klikací zadání</option>
+        <option value="12">13 · Živá dílna &amp; mini-hra</option>
+        <option value="13">14 · 3 pravidla trenéra v době AI</option>
+        <option value="14">15 · Grafika přes Banana 3 (5 vs. 5)</option>
+        <option value="15">16 · AI video: Rekonstrukce školy</option>
+        <option value="16">17 · Tak co vytvoříš jako první?</option>
       </select>
       <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
     </nav>

@@ -961,37 +961,46 @@
         gap: 10px;
       }
 
-      /* --- Slide 4: Stupňovitá kaskáda Tichá pošta (ostré písmo) --- */
+      /* --- Slide 6: Stupňovitá kaskáda práce před AI (ostré písmo) --- */
       .whisper-3d {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
       }
       .whisper-card {
-        border-radius: 16px;
+        border-radius: 15px;
         border: 1px solid var(--hairline);
         background: var(--surface);
-        padding: 16px;
+        padding: 14px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 6px;
         box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-        transform: translateY(calc(var(--step, 0) * 6px));
+        transform: translateY(calc(var(--step, 0) * 5px));
         transition: transform 220ms var(--ease-out), border-color 200ms ease;
       }
       .whisper-card:hover {
-        transform: translateY(calc(var(--step, 0) * 6px - 6px));
+        transform: translateY(calc(var(--step, 0) * 5px - 6px));
         border-color: var(--signal-glow);
       }
-      .whisper-card--broken {
-        border-color: rgba(244, 63, 94, 0.65);
-        background: rgba(48, 15, 24, 0.92);
-        animation: glitchShake 2.6s ease-in-out infinite;
+      .whisper-card strong {
+        font-size: 0.94rem;
+        line-height: 1.25;
       }
-      @keyframes glitchShake {
-        0%, 92%, 100% { transform: translateY(24px); }
-        94% { transform: translate(-3px, 22px); }
-        96% { transform: translate(3px, 26px); }
+      .whisper-card__desc {
+        font-size: 0.8rem;
+        line-height: 1.32;
+        color: var(--ink-soft);
+      }
+      .whisper-time {
+        margin-top: auto;
+        padding-top: 6px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--court-glow);
+      }
+      @media (max-width: 1120px) {
+        .whisper-3d { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       }
 
       /* --- Slide 6: Pravé 3D Flip Karty (Poznej faul AI) --- */
@@ -2191,57 +2200,73 @@
           <p class="speaker-note">Poznámka: Přirovnej AVAplace k App Store / Google Play — děti princip obchodu s aplikacemi okamžitě chápou. Zmínit můžeš odkaz avaplace.com/cs.</p>
         </section>
 
-        <!-- SLIDE 6: TICHÁ POŠTA (3D KASKÁDA) -->
+        <!-- SLIDE 6: JAK PRACNÝ BYL VÝVOJ BEZ AI -->
         <section class="slide" data-slide="6">
           <div class="slide-head">
-            <span class="slide-meta"><strong>06 / 17</strong> · Jak to drhlo dřív</span>
-            <span class="pill">Před příchodem AI</span>
+            <span class="slide-meta"><strong>06 / 17</strong> · Práce před příchodem AI</span>
+            <span class="pill">⏳ Od nápadu k výsledku</span>
           </div>
 
           <div class="slide-body">
             <h2 class="display-title stagger" style="--d: 0">
-              Proč to dřív připomínalo <em>tichou poštu</em>
+              Bez AI to bylo <em>násobně pracnější</em>
             </h2>
             <p class="lead stagger" style="--d: 1">
-              Bez AI musel nápad projít dlouhou řadou předávání. Pokaždé se po cestě kousek smyslu ztratil:
+              Lidé byli vždycky chytří — ale jen jedna nová funkce znamenala týdny poctivé ruční práce v každém z těchto kroků:
             </p>
 
             <div class="whisper-3d stagger" style="--d: 2">
               <div class="whisper-card" style="--step: 0">
-                <span class="kicker">1. Nápad</span>
-                <strong>„Chci super basketbalový koš!“</strong>
+                <span class="kicker">1. 🔍 Analýza</span>
+                <strong>Výzkum a data</strong>
+                <span class="whisper-card__desc">Hodiny schůzek, rozhovorů a pročítání tabulek o chování uživatelů.</span>
+                <span class="whisper-time">⏱ Dny práce</span>
               </div>
               <div class="whisper-card" style="--step: 1">
-                <span class="kicker">2. Zápis</span>
-                <span style="color: var(--ink-soft);">„Kruh s obroučkou ve výšce…“</span>
+                <span class="kicker">2. 📋 Zadání</span>
+                <strong>Detailní popis</strong>
+                <span class="whisper-card__desc">Desítky stran specifikace: kdo, co, kdy, proč a všechny okrajové stavy.</span>
+                <span class="whisper-time">⏱ Týden psaní</span>
               </div>
               <div class="whisper-card" style="--step: 2">
-                <span class="kicker">3. Grafik</span>
-                <span style="color: var(--ink-soft);">Nakreslí oranžový kruh s kolečky.</span>
+                <span class="kicker">3. 🎨 UX &amp; Grafika</span>
+                <strong>Návrh obrazovek</strong>
+                <span class="whisper-card__desc">Ruční kreslení drátěných modelů, tlačítek a stavů obrazovku po obrazovce.</span>
+                <span class="whisper-time">⏱ Dny ladění</span>
               </div>
               <div class="whisper-card" style="--step: 3">
-                <span class="kicker">4. Kód</span>
-                <span style="color: var(--ink-soft);">Přidá pohyb do stran na kolečkách.</span>
+                <span class="kicker">4. ⌨️ Kódování</span>
+                <strong>Programování</strong>
+                <span class="whisper-card__desc">Tisíce řádků kódu psaných ručně, napojování databází a řešení chyb.</span>
+                <span class="whisper-time">⏱ Týdny vývoje</span>
               </div>
-              <div class="whisper-card whisper-card--broken" style="--step: 4">
-                <span class="kicker" style="color: var(--danger);">5. Výsledek</span>
-                <strong>🚕 Žlutý taxík bez koše!</strong>
+              <div class="whisper-card" style="--step: 4">
+                <span class="kicker">5. 🧪 Testování</span>
+                <strong>Kontrola chyb</strong>
+                <span class="whisper-card__desc">Ruční proklikávání každého scénáře na mobilu i počítači pořád dokola.</span>
+                <span class="whisper-time">⏱ Dny testů</span>
+              </div>
+              <div class="whisper-card" style="--step: 5">
+                <span class="kicker">6. 📚 Dokumentace</span>
+                <strong>Návody a školení</strong>
+                <span class="whisper-card__desc">Sepisování manuálů pro zákazníky a přepisování návodů po každé změně.</span>
+                <span class="whisper-time">⏱ Hodiny psaní</span>
               </div>
             </div>
 
             <div class="question-bar stagger" style="--d: 3">
               <div class="question-bar__content">
                 <span class="question-bar__label">Otázka pro třídu</span>
-                <p class="question-bar__text">„Zkoušeli jste někdy po telefonu vysvětlit kamarádovi, jak přesně má postavit základnu v Minecraftu? Dopadlo to podle vás?“</p>
+                <p class="question-bar__text">„Co myslíte: když musel tým dělat všechny tyhle kroky úplně ručně, jak dlouho trvalo dostat nový nápad k lidem — hodiny, nebo měsíce?“</p>
               </div>
               <button class="reveal-btn" type="button">Ukázat pointu</button>
               <div class="reveal-answer" hidden>
-                <strong>Pointa:</strong> Při předávání mezi mnoha lidmi vzniká šum a čekání. Proto dřív i jednoduchá věc trvala týdny.
+                <strong>Pointa:</strong> Často týdny až měsíce! Ne kvůli hlouposti, ale kvůli obrovskému množství ruční práce — a právě tu nám dnes AI pomáhá zrychlit.
               </div>
             </div>
           </div>
 
-          <p class="speaker-note">Poznámka: Přejeď myší přes kaskádu karet, každá se narovná a přiblíží.</p>
+          <p class="speaker-note">Poznámka: Zdůrazni, že odbornost lidí (analýza, UX, kód, testování) pořád potřebujeme — AI jen odstraňuje úmornou ruční dřinu.</p>
         </section>
 
         <!-- SLIDE 7: 3 GENERACE AI -->
@@ -3028,7 +3053,7 @@
         <option value="2">03 · Product Owner = Trenér týmu</option>
         <option value="3">04 · Práce PO vs. starosti Trenéra</option>
         <option value="4">05 · AVAplace: App Store pro firmy</option>
-        <option value="5">06 · Hra na tichou poštu</option>
+        <option value="5">06 · Jak pracný byl vývoj bez AI</option>
         <option value="6">07 · Nový spoluhráč: AI parťák</option>
         <option value="7">08 · AI nástroje, automatizace a agenti</option>
         <option value="8">09 · Pozor na fauly (3D karty)</option>

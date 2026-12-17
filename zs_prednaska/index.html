@@ -3842,7 +3842,8 @@
               <div class="drive-viewport-card">
                 <div class="drive-screen">
                   <div class="drive-hud-bar">
-                    <span class="drive-stat-pill">🛣️ Ujeto: <strong id="driveKm">0.0 km</strong></span>
+                    <span class="drive-stat-pill">🛣️ Pruh: <strong id="driveLane">3 / 5</strong></span>
+                    <span class="drive-stat-pill">📏 Ujeto: <strong id="driveKm">0.0 km</strong></span>
                     <span class="drive-stat-pill drive-stat-pill--score">🏆 Skóre: <strong id="driveScore">0 b</strong></span>
                     <span class="drive-stat-pill">⚡ <strong id="driveSpeed">85 km/h</strong></span>
                     <span class="drive-stat-pill">🥇 Rekord: <strong id="driveBest">0 b</strong></span>
@@ -3850,7 +3851,7 @@
                   <canvas id="driveCanvas" width="720" height="405" aria-label="Hra z pohledu řidiče — vyhýbej se překážkám"></canvas>
                   <div class="drive-overlay" id="driveOverlay">
                     <h3 id="driveOverlayTitle">🏎️ Usedni za volant!</h3>
-                    <p id="driveOverlayDesc">Vyhýbej se kuželům, dírám i autům na silnici. Každý ujetý <strong>1 km = +10 bodů</strong> a provoz zrychluje!</p>
+                    <p id="driveOverlayDesc">5proudá dálnice: přejížděj z pruhu do pruhu a vyhýbej se překážkám. Každý ujetý <strong>1 km = +10 bodů</strong>!</p>
                     <button class="cta-btn cta-btn--signal" id="btnDriveStart" type="button">▶ Vyrazit na silnici</button>
                   </div>
                 </div>
@@ -3867,9 +3868,9 @@
                   <span class="kicker">📈 Obtížnost s najetými km</span>
                   <h3>Čím dál dojedeš, tím je to těžší</h3>
                   <p style="font-size: 0.84rem; line-height: 1.38;">
-                    <strong>0–2 km:</strong> 85–115 km/h, první kužely.<br>
-                    <strong>2–5 km:</strong> 115–155 km/h, dvojité překážky (vždy 1 volný pruh!).<br>
-                    <strong>5+ km:</strong> 160–230 km/h, hustý provoz a přejíždějící auta!
+                    <strong>0–2 km:</strong> 85–115 km/h, 1–2 překážky na 5 pruzích.<br>
+                    <strong>2–5 km:</strong> 115–160 km/h, až 3 obsazené pruhy najednou.<br>
+                    <strong>5+ km:</strong> 160–240 km/h, až 4 překážky (vždy 1 volný pruh!) + přejíždějící auta.
                   </p>
                 </article>
 
@@ -5414,6 +5415,7 @@
           const HORIZON_Y = Math.round(H * 0.41);
           const DASH_TOP_Y = Math.round(H * 0.80);
 
+          const laneEl = document.getElementById('driveLane');
           const kmEl = document.getElementById('driveKm');
           const scoreEl = document.getElementById('driveScore');
           const speedEl = document.getElementById('driveSpeed');
@@ -5427,6 +5429,9 @@
           const btnPause = document.getElementById('btnDrivePause');
           const lastMsgEl = document.getElementById('driveLastMsg');
 
+          const LANE_W_TOP = 11;
+          const LANE_W_BOT = 148;
+
           let bestScore = 0;
           try { bestScore = Number(localStorage.getItem('zs_drive_best') || 0) || 0; } catch {}
           if (bestEl) bestEl.textContent = `${bestScore} b`;
@@ -5434,8 +5439,8 @@
           let running = false;
           let paused = false;
           let gameOver = false;
-          let targetLane = 0; // -1, 0, 1
-          let playerX = 0; // smooth interpolated -1..1
+          let targetLane = 0; // 5 pruhů: -2, -1, 0, 1, 2
+          let playerX = 0; // plynulá pozice -2..2
           let wheelAngle = 0;
           let distanceKm = 0;
           let lastWholeKm = 0;
@@ -5449,8 +5454,7 @@
           let lastTs = 0;
 
           function currentSpeedKmh() {
-            // S každou ujetou vzdáleností roste rychlost a obtížnost
-            return Math.min(235, 85 + distanceKm * 12.5);
+            return Math.min(240, 85 + distanceKm * 12.5);
           }
 
           function resetState() {
@@ -5471,6 +5475,7 @@
           }
 
           function syncHud() {
+            if (laneEl) laneEl.textContent = `${targetLane + 3} / 5`;
             if (kmEl) kmEl.textContent = `${distanceKm.toFixed(1)} km`;
             if (scoreEl) scoreEl.textContent = `${score} b`;
             if (speedEl) speedEl.textContent = `${Math.round(speedKmh)} km/h`;
@@ -5479,16 +5484,18 @@
 
           function steer(dir) {
             if (!running || paused || gameOver) return;
-            targetLane = Math.max(-1, Math.min(1, targetLane + dir));
+            targetLane = Math.max(-2, Math.min(2, targetLane + dir));
+            syncHud();
           }
 
           function spawnObstacleWave() {
-            const lanes = [-1, 0, 1];
-            const diff = Math.min(1, distanceKm / 9);
-            const twoObsChance = distanceKm >= 1.8 ? (0.28 + diff * 0.42) : 0;
-            const count = Math.random() < twoObsChance ? 2 : 1;
+            const lanes = [-2, -1, 0, 1, 2];
+            let maxCount = 2;
+            if (distanceKm >= 2.0) maxCount = 3;
+            if (distanceKm >= 5.0) maxCount = 4; // na 5 pruzích vždy zbude min. 1 volný pruh!
+            const minCount = distanceKm >= 3.0 ? 2 : 1;
+            const count = minCount + Math.floor(Math.random() * (maxCount - minCount + 1));
 
-            // Zvolíme náhodné pruhy (maximálně 2 ze 3, aby vždy zbyla volná úniková cesta)
             for (let i = lanes.length - 1; i > 0; i--) {
               const j = Math.floor(Math.random() * (i + 1));
               [lanes[i], lanes[j]] = [lanes[j], lanes[i]];
@@ -5498,17 +5505,23 @@
 
             chosen.forEach((ln) => {
               const kind = kinds[Math.floor(Math.random() * kinds.length)];
-              const canSwivel = kind === 'car' && distanceKm >= 4.5 && count === 1 && Math.random() < 0.45;
+              const canSwivel = kind === 'car' && distanceKm >= 4.5 && count <= 2 && Math.random() < 0.45;
+              const shiftDir = ln === -2 ? 1 : (ln === 2 ? -1 : (Math.random() < 0.5 ? -1 : 1));
               obstacles.push({
                 lane: ln,
                 x: ln,
-                targetX: canSwivel ? (ln === 0 ? (Math.random() < 0.5 ? -1 : 1) : 0) : ln,
+                targetX: canSwivel ? (ln + shiftDir) : ln,
                 swiveled: !canSwivel,
                 z: 0.03,
                 kind,
-                relSpeed: kind === 'car' ? (0.56 + Math.random() * 0.16) : 1.0
+                relSpeed: kind === 'car' ? (0.58 + Math.random() * 0.16) : 1.0
               });
             });
+          }
+
+          function worldToScreenX(laneCoord, persp) {
+            const laneW = LANE_W_TOP + persp * (LANE_W_BOT - LANE_W_TOP);
+            return W * 0.5 + (laneCoord - playerX) * laneW;
           }
 
           function drawScene() {
@@ -5528,11 +5541,11 @@
             ctx.fillStyle = sunGrad;
             ctx.fillRect(W * 0.5 - 80, HORIZON_Y - 90, 160, 95);
 
-            // Silueta budov
+            // Silueta budov (mírný parallax při změně pruhu)
             ctx.fillStyle = '#0d131d';
-            const bld = [40, 28, 52, 22, 64, 34, 46, 26, 58, 30, 44, 36, 50, 25];
+            const bld = [40, 28, 52, 22, 64, 34, 46, 26, 58, 30, 44, 36, 50, 25, 38, 48];
             bld.forEach((bh, idx) => {
-              ctx.fillRect(idx * 54, HORIZON_Y - bh * 0.65, 42, bh * 0.65);
+              ctx.fillRect(idx * 52 - playerX * 14 - 40, HORIZON_Y - bh * 0.65, 40, bh * 0.65);
             });
 
             // 2. Krajina vedle silnice
@@ -5542,33 +5555,41 @@
             ctx.fillStyle = ground;
             ctx.fillRect(0, HORIZON_Y, W, H - HORIZON_Y);
 
-            // 3. Perspektivní 3-proudá dálnice
-            const roadShift = -playerX * 36;
-            const topW = 46;
-            const botW = 650;
-            const cxTop = W * 0.5;
-            const cxBot = W * 0.5 + roadShift;
+            // 3. Perspektivní 5proudá dálnice (pruhy -2, -1, 0, +1, +2; okraje -2.5 a +2.5)
+            const topL = worldToScreenX(-2.5, 0);
+            const topR = worldToScreenX(2.5, 0);
+            const botL = worldToScreenX(-2.5, 1);
+            const botR = worldToScreenX(2.5, 1);
 
             ctx.fillStyle = '#1b2029';
             ctx.beginPath();
-            ctx.moveTo(cxTop - topW * 0.5, HORIZON_Y);
-            ctx.lineTo(cxTop + topW * 0.5, HORIZON_Y);
-            ctx.lineTo(cxBot + botW * 0.5, H);
-            ctx.lineTo(cxBot - botW * 0.5, H);
+            ctx.moveTo(topL, HORIZON_Y);
+            ctx.lineTo(topR, HORIZON_Y);
+            ctx.lineTo(botR, H);
+            ctx.lineTo(botL, H);
             ctx.closePath();
             ctx.fill();
 
-            // Krajnice (oranžové/tyrkysové pruhy podle rychlosti)
-            ctx.strokeStyle = speedKmh >= 150 ? '#19e3cb' : '#e8682c';
-            ctx.lineWidth = 4;
+            // Zvýraznění aktuálního pruhu pod autem řidiče
+            ctx.fillStyle = 'rgba(25, 227, 203, 0.07)';
             ctx.beginPath();
-            ctx.moveTo(cxTop - topW * 0.5, HORIZON_Y);
-            ctx.lineTo(cxBot - botW * 0.5, H);
-            ctx.moveTo(cxTop + topW * 0.5, HORIZON_Y);
-            ctx.lineTo(cxBot + botW * 0.5, H);
+            ctx.moveTo(worldToScreenX(targetLane - 0.5, 0), HORIZON_Y);
+            ctx.lineTo(worldToScreenX(targetLane + 0.5, 0), HORIZON_Y);
+            ctx.lineTo(worldToScreenX(targetLane + 0.5, 1), H);
+            ctx.lineTo(worldToScreenX(targetLane - 0.5, 1), H);
+            ctx.closePath();
+            ctx.fill();
+
+            // Krajnice (oranžové/tyrkysové podle rychlosti)
+            ctx.strokeStyle = speedKmh >= 155 ? '#19e3cb' : '#e8682c';
+            ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            ctx.moveTo(topL, HORIZON_Y); ctx.lineTo(botL, H);
+            ctx.moveTo(topR, HORIZON_Y); ctx.lineTo(botR, H);
             ctx.stroke();
 
-            // Pohyblivé přerušované pruhy mezi 3 jízdními pruhy
+            // 4 přerušované čáry oddělující 5 pruhů (na souřadnicích -1.5, -0.5, +0.5, +1.5)
+            const dividers = [-1.5, -0.5, 0.5, 1.5];
             for (let i = 0; i < 14; i++) {
               const t0 = ((i / 14) + roadScroll) % 1;
               const t1 = Math.min(1, t0 + 0.036);
@@ -5577,27 +5598,25 @@
               const z1 = t1 * t1;
               const y0 = HORIZON_Y + z0 * (H - HORIZON_Y);
               const y1 = HORIZON_Y + z1 * (H - HORIZON_Y);
-              const w0 = (topW + z0 * (botW - topW)) / 6;
-              const w1 = (topW + z1 * (botW - topW)) / 6;
-              const m0 = cxTop + z0 * roadShift;
-              const m1 = cxTop + z1 * roadShift;
 
               ctx.strokeStyle = `rgba(247, 247, 242, ${0.22 + z0 * 0.72})`;
-              ctx.lineWidth = 1.5 + z0 * 3.5;
+              ctx.lineWidth = 1.4 + z0 * 3.2;
               ctx.beginPath();
-              ctx.moveTo(m0 - w0, y0); ctx.lineTo(m1 - w1, y1);
-              ctx.moveTo(m0 + w0, y0); ctx.lineTo(m1 + w1, y1);
+              dividers.forEach((d) => {
+                ctx.moveTo(worldToScreenX(d, z0), y0);
+                ctx.lineTo(worldToScreenX(d, z1), y1);
+              });
               ctx.stroke();
             }
 
-            // 4. Překážky seřazené od obzoru k řidiči
+            // 4. Překážky ve světových souřadnicích pruhů -2..+2
             const sorted = obstacles.slice().sort((a, b) => a.z - b.z);
             sorted.forEach((ob) => {
-              const z = ob.z;
-              const persp = z * z;
-              const y = HORIZON_Y + persp * (DASH_TOP_Y - HORIZON_Y + 30);
-              const x = W * 0.5 + persp * roadShift + (ob.x - playerX * 0.25) * (15 + persp * 195);
-              const scale = 0.14 + persp * 1.18;
+              const p = ob.z * ob.z;
+              const y = HORIZON_Y + p * (DASH_TOP_Y - HORIZON_Y + 30);
+              const roadPersp = (y - HORIZON_Y) / (H - HORIZON_Y);
+              const x = worldToScreenX(ob.x, roadPersp);
+              const scale = 0.11 + roadPersp * 1.02;
 
               ctx.save();
               ctx.translate(x, y);
@@ -5663,14 +5682,14 @@
               ctx.restore();
             });
 
-            // 6. Kokpit řidiče — A-sloupky, palubní deska, kapota a otáčející se volant
-            // Kapota v dolním rohu perspektivy
+            // 6. Kokpit řidiče — A-sloupky, palubní deska, kapota s náklonem a volant
+            const hoodShift = (targetLane - playerX) * 16;
             ctx.fillStyle = '#18202c';
             ctx.beginPath();
-            ctx.moveTo(W * 0.14 - playerX * 14, H);
-            ctx.lineTo(W * 0.30 - playerX * 10, DASH_TOP_Y - 14);
-            ctx.lineTo(W * 0.70 - playerX * 10, DASH_TOP_Y - 14);
-            ctx.lineTo(W * 0.86 - playerX * 14, H);
+            ctx.moveTo(W * 0.14 + hoodShift, H);
+            ctx.lineTo(W * 0.31 + hoodShift * 0.65, DASH_TOP_Y - 14);
+            ctx.lineTo(W * 0.69 + hoodShift * 0.65, DASH_TOP_Y - 14);
+            ctx.lineTo(W * 0.86 + hoodShift, H);
             ctx.closePath();
             ctx.fill();
             ctx.strokeStyle = 'rgba(25, 227, 203, 0.35)';
@@ -5757,10 +5776,9 @@
             lastTs = ts;
 
             speedKmh = currentSpeedKmh();
-            // Plynulý přesun mezi pruhy + náklon volantu
             const diffX = targetLane - playerX;
-            playerX += diffX * Math.min(1, dt * 13);
-            const targetWheel = diffX * 0.95;
+            playerX += diffX * Math.min(1, dt * 11);
+            const targetWheel = diffX * 0.75;
             wheelAngle += (targetWheel - wheelAngle) * Math.min(1, dt * 14);
 
             // Rychlost přibývání km (přibližně 1 km každé ~4 s na startu, zrychluje s km/h)
@@ -5790,7 +5808,7 @@
                 ob.x += (ob.targetX - ob.x) * Math.min(1, dt * 3.5);
               }
               // Kolize těsně před kapotou (z kolem 0.87–0.98)
-              if (ob.z >= 0.86 && ob.z <= 0.97 && Math.abs(ob.x - playerX) < 0.48) {
+              if (ob.z >= 0.86 && ob.z <= 0.97 && Math.abs(ob.x - playerX) < 0.44) {
                 drawScene();
                 endGame();
                 return;

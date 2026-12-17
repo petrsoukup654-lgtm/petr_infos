@@ -5440,6 +5440,7 @@
           let paused = false;
           let gameOver = false;
           let targetLane = 0; // 5 pruhů: -2, -1, 0, 1, 2
+          let safeLane = 0; // vždy zaručený průjezdný koridor (-2..2)
           let playerX = 0; // plynulá pozice -2..2
           let wheelAngle = 0;
           let distanceKm = 0;
@@ -5459,6 +5460,7 @@
 
           function resetState() {
             targetLane = 0;
+            safeLane = 0;
             playerX = 0;
             wheelAngle = 0;
             distanceKm = 0;
@@ -5489,32 +5491,42 @@
           }
 
           function spawnObstacleWave() {
-            const lanes = [-2, -1, 0, 1, 2];
+            // Posuň garantovaný volný pruh nejvýše o 1 sousední pruh, aby se vždy dalo včas uhnout
+            const stepChoices = [0];
+            if (safeLane > -2) stepChoices.push(-1);
+            if (safeLane < 2) stepChoices.push(1);
+            safeLane += stepChoices[Math.floor(Math.random() * stepChoices.length)];
+
+            const candidateLanes = [-2, -1, 0, 1, 2].filter((ln) => ln !== safeLane);
             let maxCount = 2;
             if (distanceKm >= 2.0) maxCount = 3;
-            if (distanceKm >= 5.0) maxCount = 4; // na 5 pruzích vždy zbude min. 1 volný pruh!
+            if (distanceKm >= 5.0) maxCount = 4; // max 4 z 5, safeLane zůstává vždy volný!
             const minCount = distanceKm >= 3.0 ? 2 : 1;
             const count = minCount + Math.floor(Math.random() * (maxCount - minCount + 1));
 
-            for (let i = lanes.length - 1; i > 0; i--) {
+            for (let i = candidateLanes.length - 1; i > 0; i--) {
               const j = Math.floor(Math.random() * (i + 1));
-              [lanes[i], lanes[j]] = [lanes[j], lanes[i]];
+              [candidateLanes[i], candidateLanes[j]] = [candidateLanes[j], candidateLanes[i]];
             }
-            const chosen = lanes.slice(0, count);
+            const chosen = candidateLanes.slice(0, count);
             const kinds = ['cone', 'car', 'rock'];
 
             chosen.forEach((ln) => {
               const kind = kinds[Math.floor(Math.random() * kinds.length)];
-              const canSwivel = kind === 'car' && distanceKm >= 4.5 && count <= 2 && Math.random() < 0.45;
-              const shiftDir = ln === -2 ? 1 : (ln === 2 ? -1 : (Math.random() < 0.5 ? -1 : 1));
+              // Případné přejíždějící auto smí přejet jen do pruhu, který NENÍ safeLane
+              const swivelTargets = [-1, 1]
+                .map((d) => ln + d)
+                .filter((tx) => tx >= -2 && tx <= 2 && tx !== safeLane);
+              const canSwivel = kind === 'car' && distanceKm >= 4.5 && swivelTargets.length > 0 && Math.random() < 0.38;
+              const targetX = canSwivel ? swivelTargets[Math.floor(Math.random() * swivelTargets.length)] : ln;
               obstacles.push({
                 lane: ln,
                 x: ln,
-                targetX: canSwivel ? (ln + shiftDir) : ln,
+                targetX,
                 swiveled: !canSwivel,
                 z: 0.03,
                 kind,
-                relSpeed: kind === 'car' ? (0.58 + Math.random() * 0.16) : 1.0
+                relSpeed: 1.0 // jednotná rychlost vln zabrání dojíždění a zablokování všech 5 pruhů
               });
             });
           }
@@ -5777,9 +5789,9 @@
 
             speedKmh = currentSpeedKmh();
             const diffX = targetLane - playerX;
-            playerX += diffX * Math.min(1, dt * 11);
+            playerX += diffX * Math.min(1, dt * 14);
             const targetWheel = diffX * 0.75;
-            wheelAngle += (targetWheel - wheelAngle) * Math.min(1, dt * 14);
+            wheelAngle += (targetWheel - wheelAngle) * Math.min(1, dt * 15);
 
             // Rychlost přibývání km (přibližně 1 km každé ~4 s na startu, zrychluje s km/h)
             distanceKm += (speedKmh / 360) * dt;
@@ -5796,16 +5808,19 @@
             spawnTimer -= dt;
             if (spawnTimer <= 0) {
               spawnObstacleWave();
-              const minGap = Math.max(0.38, 1.08 - distanceKm * 0.068);
-              spawnTimer = minGap + Math.random() * 0.25;
+              const minGap = Math.max(0.48, 1.12 - distanceKm * 0.065);
+              spawnTimer = minGap + Math.random() * 0.22;
             }
 
             const zRate = 0.42 + (speedKmh - 85) * 0.0042;
             for (let i = obstacles.length - 1; i >= 0; i--) {
               const ob = obstacles[i];
               ob.z += dt * zRate * ob.relSpeed;
-              if (!ob.swiveled && ob.z > 0.35 && ob.z < 0.72) {
-                ob.x += (ob.targetX - ob.x) * Math.min(1, dt * 3.5);
+              if (!ob.swiveled && ob.z > 0.30 && ob.z < 0.68) {
+                ob.x += (ob.targetX - ob.x) * Math.min(1, dt * 6);
+              } else if (!ob.swiveled && ob.z >= 0.68) {
+                ob.x = ob.targetX;
+                ob.swiveled = true;
               }
               // Kolize těsně před kapotou (z kolem 0.87–0.98)
               if (ob.z >= 0.86 && ob.z <= 0.97 && Math.abs(ob.x - playerX) < 0.44) {

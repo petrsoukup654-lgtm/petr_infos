@@ -165,7 +165,7 @@
       }
       .deck-progress__fill {
         height: 100%;
-        width: 5%;
+        width: 4.76%;
         background: linear-gradient(90deg, var(--court), var(--signal-glow));
         box-shadow: 0 0 14px rgba(25, 227, 203, 0.7);
         transition: width 420ms var(--ease-out);
@@ -1950,7 +1950,111 @@
         .chess-board { margin: 0 auto; }
       }
 
-      /* --- Slide 20: Share card --- */
+      /* --- Slide 21: Řidičova výzva (1. osoba — vyhýbání překážkám) --- */
+      .drive-stage {
+        display: grid;
+        grid-template-columns: 1.4fr 0.72fr;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .drive-viewport-card {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .drive-screen {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(25, 227, 203, 0.45);
+        background: #080b10;
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
+        aspect-ratio: 16 / 9;
+        max-height: 365px;
+        width: 100%;
+      }
+      #driveCanvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .drive-hud-bar {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .drive-stat-pill {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(9, 12, 16, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: var(--ink);
+      }
+      .drive-stat-pill strong { color: var(--signal-glow); }
+      .drive-stat-pill--score strong { color: var(--gold); }
+      .drive-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        background: rgba(8, 11, 16, 0.78);
+        backdrop-filter: blur(5px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        gap: 10px;
+      }
+      .drive-overlay[hidden] { display: none; }
+      .drive-overlay h3 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      }
+      .drive-overlay p {
+        margin: 0;
+        max-width: 44ch;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+      }
+      .drive-touch-bar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 10px;
+        align-items: center;
+      }
+      .drive-steer-btn {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 9px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--hairline-strong);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--ink);
+        cursor: pointer;
+        transition: transform 100ms ease, border-color 120ms ease, background 120ms ease;
+      }
+      .drive-steer-btn:hover { border-color: var(--signal-glow); }
+      .drive-steer-btn:active {
+        transform: scale(0.97);
+        background: rgba(25, 227, 203, 0.22);
+      }
+      @media (max-width: 980px) {
+        .drive-stage { grid-template-columns: 1fr; }
+      }
+
+      /* --- Slide 21: Share card --- */
       .share-card {
         border-radius: 18px;
         border: 1px solid rgba(25, 227, 203, 0.45);
@@ -2116,7 +2220,7 @@
         <!-- SLIDE 1: VERRITY-STYLE VRSTVENÝ 3D HERO -->
         <section class="slide is-active" data-slide="1">
           <div class="slide-head">
-            <span class="slide-meta"><strong>01 / 20</strong> · Rozehřátí</span>
+            <span class="slide-meta"><strong>01 / 21</strong> · Rozehřátí</span>
             <span class="pill pill--court">🏀 Trenér × Product Owner</span>
           </div>
 
@@ -2211,7 +2315,7 @@
         <!-- SLIDE 2: DVA SVĚTY JEDNOHO ČLOVĚKA -->
         <section class="slide" data-slide="2">
           <div class="slide-head">
-            <span class="slide-meta"><strong>02 / 20</strong> · Dva světy</span>
+            <span class="slide-meta"><strong>02 / 21</strong> · Dva světy</span>
             <span class="pill pill--signal">Stejný princip</span>
           </div>
 
@@ -2265,7 +2369,7 @@
         <!-- SLIDE 3: 3D BASKETBALOVÁ TAKTICKÁ TABULE -->
         <section class="slide" data-slide="3">
           <div class="slide-head">
-            <span class="slide-meta"><strong>03 / 20</strong> · Hlavní myšlenka</span>
+            <span class="slide-meta"><strong>03 / 21</strong> · Hlavní myšlenka</span>
             <span class="pill pill--court">Interaktivní 3D hřiště</span>
           </div>
 
@@ -2331,7 +2435,7 @@
         <!-- SLIDE 4: PRÁCE PO VS. STAROSTI TRENÉRA -->
         <section class="slide" data-slide="4">
           <div class="slide-head">
-            <span class="slide-meta"><strong>04 / 20</strong> · Práce PO vs. Trenér</span>
+            <span class="slide-meta"><strong>04 / 21</strong> · Práce PO vs. Trenér</span>
             <span class="pill pill--court">💼 PO vs. 🏀 Trenér</span>
           </div>
 
@@ -2429,7 +2533,7 @@
         <!-- SLIDE 5: AVAPLACE — APP STORE PRO FIRMY -->
         <section class="slide" data-slide="5">
           <div class="slide-head">
-            <span class="slide-meta"><strong>05 / 20</strong> · Reálný projekt</span>
+            <span class="slide-meta"><strong>05 / 21</strong> · Reálný projekt</span>
             <span class="pill pill--court">🏪 App Store pro firmy</span>
           </div>
 
@@ -2499,7 +2603,7 @@
         <!-- SLIDE 6: JAK PRACNÝ BYL VÝVOJ BEZ AI -->
         <section class="slide" data-slide="6">
           <div class="slide-head">
-            <span class="slide-meta"><strong>06 / 20</strong> · Práce před příchodem AI</span>
+            <span class="slide-meta"><strong>06 / 21</strong> · Práce před příchodem AI</span>
             <span class="pill">⏳ Od nápadu k výsledku</span>
           </div>
 
@@ -2568,7 +2672,7 @@
         <!-- SLIDE 7: POROVNÁNÍ — TÝM BEZ AI VS. TÝM S AI -->
         <section class="slide" data-slide="7">
           <div class="slide-head">
-            <span class="slide-meta"><strong>07 / 20</strong> · Srovnání práce týmu</span>
+            <span class="slide-meta"><strong>07 / 21</strong> · Srovnání práce týmu</span>
             <span class="pill pill--court">⏳ Dřív vs. ⚡ S AI</span>
           </div>
 
@@ -2648,7 +2752,7 @@
         <!-- SLIDE 8: 3 GENERACE AI -->
         <section class="slide" data-slide="8">
           <div class="slide-head">
-            <span class="slide-meta"><strong>08 / 20</strong> · Nový spoluhráč</span>
+            <span class="slide-meta"><strong>08 / 21</strong> · Nový spoluhráč</span>
             <span class="pill pill--signal">Evoluce AI</span>
           </div>
 
@@ -2692,7 +2796,7 @@
         <!-- SLIDE 9: JAK AI FUNGUJE (CHAT / IDE / CLI, ONLINE / OFFLINE, MODELY, AUTOMATIZACE, AGENT) -->
         <section class="slide" data-slide="9">
           <div class="slide-head">
-            <span class="slide-meta"><strong>09 / 20</strong> · Jak AI funguje v praxi</span>
+            <span class="slide-meta"><strong>09 / 21</strong> · Jak AI funguje v praxi</span>
             <span class="pill pill--signal">🎛️ Interaktivní atlas AI</span>
           </div>
 
@@ -2941,7 +3045,7 @@
         <!-- SLIDE 10: 3D FLIP KARTY — POZNEJ FAUL AI -->
         <section class="slide" data-slide="10">
           <div class="slide-head">
-            <span class="slide-meta"><strong>10 / 20</strong> · Kritické myšlení</span>
+            <span class="slide-meta"><strong>10 / 21</strong> · Kritické myšlení</span>
             <span class="pill pill--court">3D Otočný kvíz</span>
           </div>
 
@@ -3018,7 +3122,7 @@
         <!-- SLIDE 11: NOVÉ PŘEMÝŠLENÍ -->
         <section class="slide" data-slide="11">
           <div class="slide-head">
-            <span class="slide-meta"><strong>11 / 20</strong> · Změna hry</span>
+            <span class="slide-meta"><strong>11 / 21</strong> · Změna hry</span>
             <span class="pill pill--signal">Mindset</span>
           </div>
 
@@ -3058,7 +3162,7 @@
         <!-- SLIDE 12: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
         <section class="slide" data-slide="12">
           <div class="slide-head">
-            <span class="slide-meta"><strong>12 / 20</strong> · Tvořit může každý</span>
+            <span class="slide-meta"><strong>12 / 21</strong> · Tvořit může každý</span>
             <span class="pill pill--court">Hry · Apky · Weby · Grafika</span>
           </div>
 
@@ -3116,7 +3220,7 @@
         <!-- SLIDE 13: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
         <section class="slide" data-slide="13">
           <div class="slide-head">
-            <span class="slide-meta"><strong>13 / 20</strong> · Taktika trenéra</span>
+            <span class="slide-meta"><strong>13 / 21</strong> · Taktika trenéra</span>
             <span class="pill pill--signal">Klikací zadání</span>
           </div>
 
@@ -3163,7 +3267,7 @@
         <!-- SLIDE 14: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
         <section class="slide" data-slide="14">
           <div class="slide-head">
-            <span class="slide-meta"><strong>14 / 20</strong> · Živá dílna &amp; Hra</span>
+            <span class="slide-meta"><strong>14 / 21</strong> · Živá dílna &amp; Hra</span>
             <span class="pill pill--court">Tvoříme za 3 minuty</span>
           </div>
 
@@ -3221,7 +3325,7 @@
         <!-- SLIDE 15: 3 PRAVIDLA TRENÉRA -->
         <section class="slide" data-slide="15">
           <div class="slide-head">
-            <span class="slide-meta"><strong>15 / 20</strong> · 3 pravidla domů</span>
+            <span class="slide-meta"><strong>15 / 21</strong> · 3 pravidla domů</span>
             <span class="pill pill--signal">Na zapamatování</span>
           </div>
 
@@ -3262,7 +3366,7 @@
         <!-- SLIDE 16: CO POTŘEBUJETE NA START (VŠE ZDARMA) -->
         <section class="slide" data-slide="16">
           <div class="slide-head">
-            <span class="slide-meta"><strong>16 / 20</strong> · Co potřebujete na start</span>
+            <span class="slide-meta"><strong>16 / 21</strong> · Co potřebujete na start</span>
             <span class="pill pill--signal">💸 Vše za 0 Kč</span>
           </div>
 
@@ -3337,7 +3441,7 @@
         <!-- SLIDE 17: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
         <section class="slide" data-slide="17">
           <div class="slide-head">
-            <span class="slide-meta"><strong>17 / 20</strong> · Grafika s AI</span>
+            <span class="slide-meta"><strong>17 / 21</strong> · Grafika s AI</span>
             <span class="pill pill--court">🍌 Banana 3</span>
           </div>
 
@@ -3386,7 +3490,7 @@
         <!-- SLIDE 18: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
         <section class="slide" data-slide="18">
           <div class="slide-head">
-            <span class="slide-meta"><strong>18 / 20</strong> · Video s AI</span>
+            <span class="slide-meta"><strong>18 / 21</strong> · Video s AI</span>
             <span class="pill pill--signal">🎬 3 snímky → AI video</span>
           </div>
 
@@ -3456,7 +3560,7 @@
         <!-- SLIDE 19: FINÁLE & ODKAZ NA DOMA -->
         <section class="slide" data-slide="19">
           <div class="slide-head">
-            <span class="slide-meta"><strong>19 / 20</strong> · Dotazy &amp; start</span>
+            <span class="slide-meta"><strong>19 / 21</strong> · Dotazy &amp; start</span>
             <span class="pill pill--court">Q&amp;A</span>
           </div>
 
@@ -3505,7 +3609,7 @@
         <!-- SLIDE 20: BONUS HRA — ŠACHY AI VS. AI + ŽIVÉ SÁZENÍ -->
         <section class="slide" data-slide="20">
           <div class="slide-head">
-            <span class="slide-meta"><strong>20 / 20</strong> · Bonusová AI Aréna</span>
+            <span class="slide-meta"><strong>20 / 21</strong> · Bonusová AI Aréna</span>
             <span class="pill pill--court">♟️ AI vs. AI Šachy &amp; Sázení</span>
           </div>
 
@@ -3606,6 +3710,71 @@
           <p class="speaker-note">Poznámka: Spusť AI vs. AI zápas, měň rychlost i motiv šachovnice a nech třídu v průběhu zápasu vsázet virtuální žetony podle měnících se kurzů!</p>
         </section>
 
+        <!-- SLIDE 21: BONUS HRA — ŘIDIČOVA VÝZVA Z POHLEDU ŘIDIČE -->
+        <section class="slide" data-slide="21">
+          <div class="slide-head">
+            <span class="slide-meta"><strong>21 / 21</strong> · Bonusová mini-hra</span>
+            <span class="pill pill--signal">🏎️ Pohled řidiče · 1 km = 10 b</span>
+          </div>
+
+          <div class="slide-body" style="gap: 10px;">
+            <h2 class="display-title stagger" style="--d: 0; font-size: clamp(1.65rem, 3.1vw, 2.55rem);">
+              Řidičova výzva: <span class="teal">vyhni se překážkám</span> z kokpitu
+            </h2>
+
+            <div class="drive-stage stagger" style="--d: 1">
+              <div class="drive-viewport-card">
+                <div class="drive-screen">
+                  <div class="drive-hud-bar">
+                    <span class="drive-stat-pill">🛣️ Ujeto: <strong id="driveKm">0.0 km</strong></span>
+                    <span class="drive-stat-pill drive-stat-pill--score">🏆 Skóre: <strong id="driveScore">0 b</strong></span>
+                    <span class="drive-stat-pill">⚡ <strong id="driveSpeed">85 km/h</strong></span>
+                    <span class="drive-stat-pill">🥇 Rekord: <strong id="driveBest">0 b</strong></span>
+                  </div>
+                  <canvas id="driveCanvas" width="720" height="405" aria-label="Hra z pohledu řidiče — vyhýbej se překážkám"></canvas>
+                  <div class="drive-overlay" id="driveOverlay">
+                    <h3 id="driveOverlayTitle">🏎️ Usedni za volant!</h3>
+                    <p id="driveOverlayDesc">Vyhýbej se kuželům, dírám i autům na silnici. Každý ujetý <strong>1 km = +10 bodů</strong> a provoz zrychluje!</p>
+                    <button class="cta-btn cta-btn--signal" id="btnDriveStart" type="button">▶ Vyrazit na silnici</button>
+                  </div>
+                </div>
+
+                <div class="drive-touch-bar">
+                  <button class="drive-steer-btn" id="btnDriveLeft" type="button">⬅ Doleva (A / ←)</button>
+                  <button class="drive-steer-btn" id="btnDrivePause" type="button" style="padding: 9px 16px;">⏸ Pauza</button>
+                  <button class="drive-steer-btn" id="btnDriveRight" type="button">Doprava (D / →) ➡</button>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 11px;">
+                <article class="card-3d depth-1" style="padding: 13px 15px; gap: 6px;">
+                  <span class="kicker">📈 Obtížnost s najetými km</span>
+                  <h3>Čím dál dojedeš, tím je to těžší</h3>
+                  <p style="font-size: 0.84rem; line-height: 1.38;">
+                    <strong>0–2 km:</strong> 85–115 km/h, první kužely.<br>
+                    <strong>2–5 km:</strong> 115–155 km/h, dvojité překážky (vždy 1 volný pruh!).<br>
+                    <strong>5+ km:</strong> 160–230 km/h, hustý provoz a přejíždějící auta!
+                  </p>
+                </article>
+
+                <article class="card-3d card-3d--court depth-2" style="padding: 13px 15px; gap: 6px;">
+                  <span class="kicker">🎯 Pravidla &amp; Ovládání</span>
+                  <h3>1 km = 10 bodů</h3>
+                  <p style="font-size: 0.84rem; line-height: 1.38;">
+                    Řiď šipkami <strong>← / →</strong>, klávesami <strong>A / D</strong> nebo kliknutím na levou/pravou stranu okna.
+                  </p>
+                </article>
+
+                <div class="ai-strip" id="driveLastMsg" style="margin-top: auto; padding: 10px 12px; font-size: 0.84rem;">
+                  <strong>Tip trenéra:</strong> Stejně jako u AI projektů — dívej se dopředu na obzor a reaguj včas!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="speaker-note">Poznámka: Pozvi žáky k počítači — během jízdy šipky ← / → řídí auto místo přepínání slidů! (Další slide tlačítkem Další nebo PageDown.)</p>
+        </section>
+
       </div>
     </main>
 
@@ -3633,6 +3802,7 @@
         <option value="17">18 · AI video: Rekonstrukce školy</option>
         <option value="18">19 · Tak co vytvoříš jako první?</option>
         <option value="19">20 · AI Šachy: Zápas &amp; živé sázení</option>
+        <option value="20">21 · Řidičova výzva: vyhýbání překážkám</option>
       </select>
       <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
     </nav>
@@ -3819,6 +3989,9 @@
           if (typeof window.__pauseAiChess === 'function' && currentIndex !== 19) {
             window.__pauseAiChess();
           }
+          if (typeof window.__pauseDriveGame === 'function' && currentIndex !== 20) {
+            window.__pauseDriveGame();
+          }
           if (updateHash) history.replaceState(null, '', `#slide-${currentIndex + 1}`);
         }
 
@@ -3875,8 +4048,10 @@
           const tag = (e.target && e.target.tagName) || '';
           if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
           if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+            if (e.key === 'ArrowRight' && typeof window.__isDriveGameActive === 'function' && window.__isDriveGameActive()) return;
             e.preventDefault(); showSlide(currentIndex + 1);
           } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            if (e.key === 'ArrowLeft' && typeof window.__isDriveGameActive === 'function' && window.__isDriveGameActive()) return;
             e.preventDefault(); showSlide(currentIndex - 1);
           } else if (e.key === 'Home') {
             e.preventDefault(); showSlide(0);
@@ -5021,6 +5196,474 @@
 
           renderTickets();
           renderChessBoard();
+        })();
+
+        /* --- 15. Slide 21: Řidičova výzva (1. osoba — pseudo-3D vyhýbání překážkám) --- */
+        (function initDriveGame() {
+          const canvas = document.getElementById('driveCanvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const W = canvas.width;
+          const H = canvas.height;
+          const HORIZON_Y = Math.round(H * 0.41);
+          const DASH_TOP_Y = Math.round(H * 0.80);
+
+          const kmEl = document.getElementById('driveKm');
+          const scoreEl = document.getElementById('driveScore');
+          const speedEl = document.getElementById('driveSpeed');
+          const bestEl = document.getElementById('driveBest');
+          const overlayEl = document.getElementById('driveOverlay');
+          const overlayTitleEl = document.getElementById('driveOverlayTitle');
+          const overlayDescEl = document.getElementById('driveOverlayDesc');
+          const btnStart = document.getElementById('btnDriveStart');
+          const btnLeft = document.getElementById('btnDriveLeft');
+          const btnRight = document.getElementById('btnDriveRight');
+          const btnPause = document.getElementById('btnDrivePause');
+          const lastMsgEl = document.getElementById('driveLastMsg');
+
+          let bestScore = 0;
+          try { bestScore = Number(localStorage.getItem('zs_drive_best') || 0) || 0; } catch {}
+          if (bestEl) bestEl.textContent = `${bestScore} b`;
+
+          let running = false;
+          let paused = false;
+          let gameOver = false;
+          let targetLane = 0; // -1, 0, 1
+          let playerX = 0; // smooth interpolated -1..1
+          let wheelAngle = 0;
+          let distanceKm = 0;
+          let lastWholeKm = 0;
+          let score = 0;
+          let speedKmh = 85;
+          let roadScroll = 0;
+          let spawnTimer = 0;
+          let obstacles = [];
+          let toasts = [];
+          let rafId = null;
+          let lastTs = 0;
+
+          function currentSpeedKmh() {
+            // S každou ujetou vzdáleností roste rychlost a obtížnost
+            return Math.min(235, 85 + distanceKm * 12.5);
+          }
+
+          function resetState() {
+            targetLane = 0;
+            playerX = 0;
+            wheelAngle = 0;
+            distanceKm = 0;
+            lastWholeKm = 0;
+            score = 0;
+            speedKmh = 85;
+            roadScroll = 0;
+            spawnTimer = 0.7;
+            obstacles = [];
+            toasts = [];
+            gameOver = false;
+            paused = false;
+            syncHud();
+          }
+
+          function syncHud() {
+            if (kmEl) kmEl.textContent = `${distanceKm.toFixed(1)} km`;
+            if (scoreEl) scoreEl.textContent = `${score} b`;
+            if (speedEl) speedEl.textContent = `${Math.round(speedKmh)} km/h`;
+            if (bestEl) bestEl.textContent = `${bestScore} b`;
+          }
+
+          function steer(dir) {
+            if (!running || paused || gameOver) return;
+            targetLane = Math.max(-1, Math.min(1, targetLane + dir));
+          }
+
+          function spawnObstacleWave() {
+            const lanes = [-1, 0, 1];
+            const diff = Math.min(1, distanceKm / 9);
+            const twoObsChance = distanceKm >= 1.8 ? (0.28 + diff * 0.42) : 0;
+            const count = Math.random() < twoObsChance ? 2 : 1;
+
+            // Zvolíme náhodné pruhy (maximálně 2 ze 3, aby vždy zbyla volná úniková cesta)
+            for (let i = lanes.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [lanes[i], lanes[j]] = [lanes[j], lanes[i]];
+            }
+            const chosen = lanes.slice(0, count);
+            const kinds = ['cone', 'car', 'rock'];
+
+            chosen.forEach((ln) => {
+              const kind = kinds[Math.floor(Math.random() * kinds.length)];
+              const canSwivel = kind === 'car' && distanceKm >= 4.5 && count === 1 && Math.random() < 0.45;
+              obstacles.push({
+                lane: ln,
+                x: ln,
+                targetX: canSwivel ? (ln === 0 ? (Math.random() < 0.5 ? -1 : 1) : 0) : ln,
+                swiveled: !canSwivel,
+                z: 0.03,
+                kind,
+                relSpeed: kind === 'car' ? (0.56 + Math.random() * 0.16) : 1.0
+              });
+            });
+          }
+
+          function drawScene() {
+            // 1. Obloha a panorama města v dálce
+            const sky = ctx.createLinearGradient(0, 0, 0, HORIZON_Y);
+            sky.addColorStop(0, '#090d16');
+            sky.addColorStop(0.65, '#132032');
+            sky.addColorStop(1, '#261a24');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, HORIZON_Y);
+
+            // Zapadající neonové slunce na obzoru
+            const sunGrad = ctx.createRadialGradient(W * 0.5, HORIZON_Y - 12, 6, W * 0.5, HORIZON_Y - 12, 74);
+            sunGrad.addColorStop(0, 'rgba(255, 178, 92, 0.85)');
+            sunGrad.addColorStop(0.55, 'rgba(232, 104, 44, 0.36)');
+            sunGrad.addColorStop(1, 'rgba(232, 104, 44, 0)');
+            ctx.fillStyle = sunGrad;
+            ctx.fillRect(W * 0.5 - 80, HORIZON_Y - 90, 160, 95);
+
+            // Silueta budov
+            ctx.fillStyle = '#0d131d';
+            const bld = [40, 28, 52, 22, 64, 34, 46, 26, 58, 30, 44, 36, 50, 25];
+            bld.forEach((bh, idx) => {
+              ctx.fillRect(idx * 54, HORIZON_Y - bh * 0.65, 42, bh * 0.65);
+            });
+
+            // 2. Krajina vedle silnice
+            const ground = ctx.createLinearGradient(0, HORIZON_Y, 0, H);
+            ground.addColorStop(0, '#101820');
+            ground.addColorStop(1, '#080b0f');
+            ctx.fillStyle = ground;
+            ctx.fillRect(0, HORIZON_Y, W, H - HORIZON_Y);
+
+            // 3. Perspektivní 3-proudá dálnice
+            const roadShift = -playerX * 36;
+            const topW = 46;
+            const botW = 650;
+            const cxTop = W * 0.5;
+            const cxBot = W * 0.5 + roadShift;
+
+            ctx.fillStyle = '#1b2029';
+            ctx.beginPath();
+            ctx.moveTo(cxTop - topW * 0.5, HORIZON_Y);
+            ctx.lineTo(cxTop + topW * 0.5, HORIZON_Y);
+            ctx.lineTo(cxBot + botW * 0.5, H);
+            ctx.lineTo(cxBot - botW * 0.5, H);
+            ctx.closePath();
+            ctx.fill();
+
+            // Krajnice (oranžové/tyrkysové pruhy podle rychlosti)
+            ctx.strokeStyle = speedKmh >= 150 ? '#19e3cb' : '#e8682c';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(cxTop - topW * 0.5, HORIZON_Y);
+            ctx.lineTo(cxBot - botW * 0.5, H);
+            ctx.moveTo(cxTop + topW * 0.5, HORIZON_Y);
+            ctx.lineTo(cxBot + botW * 0.5, H);
+            ctx.stroke();
+
+            // Pohyblivé přerušované pruhy mezi 3 jízdními pruhy
+            for (let i = 0; i < 14; i++) {
+              const t0 = ((i / 14) + roadScroll) % 1;
+              const t1 = Math.min(1, t0 + 0.036);
+              if (t1 <= t0) continue;
+              const z0 = t0 * t0;
+              const z1 = t1 * t1;
+              const y0 = HORIZON_Y + z0 * (H - HORIZON_Y);
+              const y1 = HORIZON_Y + z1 * (H - HORIZON_Y);
+              const w0 = (topW + z0 * (botW - topW)) / 6;
+              const w1 = (topW + z1 * (botW - topW)) / 6;
+              const m0 = cxTop + z0 * roadShift;
+              const m1 = cxTop + z1 * roadShift;
+
+              ctx.strokeStyle = `rgba(247, 247, 242, ${0.22 + z0 * 0.72})`;
+              ctx.lineWidth = 1.5 + z0 * 3.5;
+              ctx.beginPath();
+              ctx.moveTo(m0 - w0, y0); ctx.lineTo(m1 - w1, y1);
+              ctx.moveTo(m0 + w0, y0); ctx.lineTo(m1 + w1, y1);
+              ctx.stroke();
+            }
+
+            // 4. Překážky seřazené od obzoru k řidiči
+            const sorted = obstacles.slice().sort((a, b) => a.z - b.z);
+            sorted.forEach((ob) => {
+              const z = ob.z;
+              const persp = z * z;
+              const y = HORIZON_Y + persp * (DASH_TOP_Y - HORIZON_Y + 30);
+              const x = W * 0.5 + persp * roadShift + (ob.x - playerX * 0.25) * (15 + persp * 195);
+              const scale = 0.14 + persp * 1.18;
+
+              ctx.save();
+              ctx.translate(x, y);
+              ctx.scale(scale, scale);
+
+              if (ob.kind === 'cone') {
+                // Dopravní kužel / zátaras
+                ctx.fillStyle = 'rgba(0,0,0,0.45)';
+                ctx.fillRect(-34, 8, 68, 12);
+                ctx.fillStyle = '#e8682c';
+                ctx.beginPath();
+                ctx.moveTo(-26, 10); ctx.lineTo(-10, -44); ctx.lineTo(10, -44); ctx.lineTo(26, 10); ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#f7f7f2';
+                ctx.fillRect(-17, -20, 34, 10);
+              } else if (ob.kind === 'rock') {
+                // Výtluk / betonový blok na silnici
+                ctx.fillStyle = '#2b303a';
+                ctx.beginPath();
+                ctx.ellipse(0, 2, 42, 16, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#f5b942';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.fillStyle = '#64748b';
+                ctx.beginPath();
+                ctx.moveTo(-24, 4); ctx.lineTo(-14, -22); ctx.lineTo(12, -26); ctx.lineTo(26, 4); ctx.closePath();
+                ctx.fill();
+              } else {
+                // Pomalé auto před námi (zadní pohled se světly)
+                ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                ctx.fillRect(-52, 6, 104, 14);
+                ctx.fillStyle = '#334155';
+                ctx.beginPath();
+                ctx.roundRect(-48, -42, 96, 52, 10);
+                ctx.fill();
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.roundRect(-36, -66, 72, 28, 8);
+                ctx.fill();
+                // Zadní sklo
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-28, -60, 56, 16);
+                // Červená brzdová světla
+                ctx.fillStyle = '#f43f5e';
+                ctx.shadowColor = '#f43f5e';
+                ctx.shadowBlur = 12;
+                ctx.fillRect(-42, -28, 18, 10);
+                ctx.fillRect(24, -28, 18, 10);
+                ctx.shadowBlur = 0;
+              }
+              ctx.restore();
+            });
+
+            // 5. Plovoucí bonusové hlášky (+10 b za každý 1 km)
+            toasts.forEach((t) => {
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, t.life);
+              ctx.font = '700 20px "JetBrains Mono", monospace';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#19e3cb';
+              ctx.fillText(t.text, W * 0.5, t.y);
+              ctx.restore();
+            });
+
+            // 6. Kokpit řidiče — A-sloupky, palubní deska, kapota a otáčející se volant
+            // Kapota v dolním rohu perspektivy
+            ctx.fillStyle = '#18202c';
+            ctx.beginPath();
+            ctx.moveTo(W * 0.14 - playerX * 14, H);
+            ctx.lineTo(W * 0.30 - playerX * 10, DASH_TOP_Y - 14);
+            ctx.lineTo(W * 0.70 - playerX * 10, DASH_TOP_Y - 14);
+            ctx.lineTo(W * 0.86 - playerX * 14, H);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(25, 227, 203, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // A-sloupky čelního skla
+            ctx.fillStyle = '#090c11';
+            ctx.beginPath();
+            ctx.moveTo(0, 0); ctx.lineTo(28, 0); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(W, 0); ctx.lineTo(W - 28, 0); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+
+            // Palubní deska dole
+            const dashGrad = ctx.createLinearGradient(0, DASH_TOP_Y, 0, H);
+            dashGrad.addColorStop(0, '#131720');
+            dashGrad.addColorStop(1, '#07090d');
+            ctx.fillStyle = dashGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, DASH_TOP_Y + 12);
+            ctx.quadraticCurveTo(W * 0.5, DASH_TOP_Y - 12, W, DASH_TOP_Y + 12);
+            ctx.lineTo(W, H);
+            ctx.lineTo(0, H);
+            ctx.closePath();
+            ctx.fill();
+
+            // Volant řidiče (otáčí se podle řízení!)
+            const wheelX = W * 0.5;
+            const wheelY = H - 8;
+            ctx.save();
+            ctx.translate(wheelX, wheelY);
+            ctx.rotate(wheelAngle);
+            ctx.strokeStyle = '#0b0d12';
+            ctx.lineWidth = 18;
+            ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = '#2d3748';
+            ctx.lineWidth = 12;
+            ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
+            // Oranžový sportovní proužek nahoře na volantu
+            ctx.strokeStyle = '#e8682c';
+            ctx.lineWidth = 12;
+            ctx.beginPath(); ctx.arc(0, 0, 74, -Math.PI * 0.57, -Math.PI * 0.43); ctx.stroke();
+            // Ramena a střed volantu
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 12;
+            ctx.beginPath();
+            ctx.moveTo(-66, 0); ctx.lineTo(66, 0);
+            ctx.moveTo(0, 0); ctx.lineTo(0, 68);
+            ctx.stroke();
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          function endGame() {
+            running = false;
+            gameOver = true;
+            cancelAnimationFrame(rafId);
+            const isRecord = score > bestScore;
+            if (isRecord) {
+              bestScore = score;
+              try { localStorage.setItem('zs_drive_best', String(bestScore)); } catch {}
+              launchConfetti(window.innerWidth * 0.45, window.innerHeight * 0.45, 55);
+            }
+            syncHud();
+            if (overlayTitleEl) {
+              overlayTitleEl.textContent = isRecord ? `🏆 Nový rekord! ${score} b` : `💥 Náraz na ${distanceKm.toFixed(1)} km!`;
+            }
+            if (overlayDescEl) {
+              overlayDescEl.innerHTML = `Ujel jsi <strong>${distanceKm.toFixed(2)} km</strong> při max rychlosti <strong>${Math.round(speedKmh)} km/h</strong> a získal <strong>${score} bodů</strong> (10 b za každý celý km).`;
+            }
+            if (btnStart) btnStart.textContent = '↻ Jet znovu';
+            if (overlayEl) overlayEl.removeAttribute('hidden');
+            if (lastMsgEl) {
+              lastMsgEl.innerHTML = isRecord
+                ? `<strong>🏆 Skvělá jízda!</strong> Nový rekord <strong>${bestScore} b</strong> (${distanceKm.toFixed(1)} km).`
+                : `<strong>Výsledek jízdy:</strong> ${score} b (${distanceKm.toFixed(1)} km). Zkus příště překonat rekord ${bestScore} b!`;
+            }
+          }
+
+          function step(ts) {
+            if (!running || paused) return;
+            const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+            lastTs = ts;
+
+            speedKmh = currentSpeedKmh();
+            // Plynulý přesun mezi pruhy + náklon volantu
+            const diffX = targetLane - playerX;
+            playerX += diffX * Math.min(1, dt * 13);
+            const targetWheel = diffX * 0.95;
+            wheelAngle += (targetWheel - wheelAngle) * Math.min(1, dt * 14);
+
+            // Rychlost přibývání km (přibližně 1 km každé ~4 s na startu, zrychluje s km/h)
+            distanceKm += (speedKmh / 360) * dt;
+            const wholeKm = Math.floor(distanceKm);
+            if (wholeKm > lastWholeKm) {
+              const gained = (wholeKm - lastWholeKm) * 10;
+              lastWholeKm = wholeKm;
+              score = wholeKm * 10;
+              toasts.push({ text: `+${gained} b · ${wholeKm} km!`, y: HORIZON_Y + 46, life: 1.0 });
+            }
+
+            roadScroll = (roadScroll + dt * (0.45 + speedKmh / 145)) % 1;
+
+            spawnTimer -= dt;
+            if (spawnTimer <= 0) {
+              spawnObstacleWave();
+              const minGap = Math.max(0.38, 1.08 - distanceKm * 0.068);
+              spawnTimer = minGap + Math.random() * 0.25;
+            }
+
+            const zRate = 0.42 + (speedKmh - 85) * 0.0042;
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+              const ob = obstacles[i];
+              ob.z += dt * zRate * ob.relSpeed;
+              if (!ob.swiveled && ob.z > 0.35 && ob.z < 0.72) {
+                ob.x += (ob.targetX - ob.x) * Math.min(1, dt * 3.5);
+              }
+              // Kolize těsně před kapotou (z kolem 0.87–0.98)
+              if (ob.z >= 0.86 && ob.z <= 0.97 && Math.abs(ob.x - playerX) < 0.48) {
+                drawScene();
+                endGame();
+                return;
+              }
+              if (ob.z > 1.06) obstacles.splice(i, 1);
+            }
+
+            for (let i = toasts.length - 1; i >= 0; i--) {
+              toasts[i].y -= dt * 32;
+              toasts[i].life -= dt * 0.85;
+              if (toasts[i].life <= 0) toasts.splice(i, 1);
+            }
+
+            syncHud();
+            drawScene();
+            rafId = requestAnimationFrame(step);
+          }
+
+          function startRun() {
+            resetState();
+            running = true;
+            if (overlayEl) overlayEl.setAttribute('hidden', '');
+            if (btnPause) btnPause.textContent = '⏸ Pauza';
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(step);
+          }
+
+          function togglePause() {
+            if (!running && !paused) return;
+            paused = !paused;
+            if (btnPause) btnPause.textContent = paused ? '▶ Pokračovat' : '⏸ Pauza';
+            if (paused) {
+              cancelAnimationFrame(rafId);
+              if (overlayTitleEl) overlayTitleEl.textContent = '⏸ Hra pozastavena';
+              if (overlayDescEl) overlayDescEl.textContent = 'Klikni níže pro návrat za volant.';
+              if (btnStart) btnStart.textContent = '▶ Pokračovat';
+              if (overlayEl) overlayEl.removeAttribute('hidden');
+            } else {
+              if (overlayEl) overlayEl.setAttribute('hidden', '');
+              lastTs = performance.now();
+              rafId = requestAnimationFrame(step);
+            }
+          }
+
+          window.__pauseDriveGame = () => {
+            if (running && !paused) togglePause();
+          };
+          window.__isDriveGameActive = () => {
+            const slideEl = canvas.closest('.slide');
+            return Boolean(running && !paused && !gameOver && slideEl && slideEl.classList.contains('is-active'));
+          };
+
+          if (btnStart) {
+            btnStart.addEventListener('click', () => {
+              if (paused && running) togglePause();
+              else startRun();
+            });
+          }
+          if (btnPause) btnPause.addEventListener('click', togglePause);
+          if (btnLeft) btnLeft.addEventListener('click', () => steer(-1));
+          if (btnRight) btnRight.addEventListener('click', () => steer(1));
+
+          canvas.addEventListener('click', (e) => {
+            if (!running || paused || gameOver) return;
+            const rect = canvas.getBoundingClientRect();
+            const relX = e.clientX - rect.left;
+            steer(relX < rect.width * 0.5 ? -1 : 1);
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (!window.__isDriveGameActive()) return;
+            if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
+              e.preventDefault(); steer(-1);
+            } else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
+              e.preventDefault(); steer(1);
+            }
+          });
+
+          drawScene();
         })();
       })();
     </script>

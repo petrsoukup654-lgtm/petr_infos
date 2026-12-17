@@ -165,7 +165,7 @@
       }
       .deck-progress__fill {
         height: 100%;
-        width: 4.76%;
+        width: 4.55%;
         background: linear-gradient(90deg, var(--court), var(--signal-glow));
         box-shadow: 0 0 14px rgba(25, 227, 203, 0.7);
         transition: width 420ms var(--ease-out);
@@ -2054,7 +2054,123 @@
         .drive-stage { grid-template-columns: 1fr; }
       }
 
-      /* --- Slide 21: Share card --- */
+      /* --- Slide 22: Referát na 2 strany A4 (odemknutí heslem Antigravity) --- */
+      .report-lock-card {
+        border-radius: 18px;
+        border: 1px solid rgba(25, 227, 203, 0.45);
+        background: linear-gradient(145deg, rgba(19, 24, 31, 0.96), rgba(11, 14, 19, 0.98));
+        padding: 24px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-width: 760px;
+      }
+      .report-form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .report-input {
+        flex: 1;
+        min-width: 220px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--hairline-strong);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 140ms ease, box-shadow 140ms ease;
+      }
+      .report-input:focus {
+        border-color: var(--signal-glow);
+        box-shadow: 0 0 0 3px rgba(25, 227, 203, 0.16);
+      }
+      .report-error {
+        margin: 0;
+        font-size: 0.86rem;
+        color: var(--danger);
+        font-family: var(--font-mono);
+      }
+      .report-unlocked[hidden] { display: none; }
+      .report-unlocked {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .report-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .report-scroll-area {
+        max-height: 365px;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding-right: 4px;
+      }
+      .report-a4-sheet {
+        border-radius: 14px;
+        background: #fafaf7;
+        color: #15181e;
+        padding: 18px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        font-size: 0.83rem;
+        line-height: 1.48;
+      }
+      .report-a4-sheet h3 {
+        margin: 4px 0 8px;
+        font-size: 1rem;
+        color: #0d1117;
+      }
+      .report-a4-sheet h4 {
+        margin: 10px 0 4px;
+        font-size: 0.88rem;
+        color: #c2410c;
+      }
+      .report-a4-sheet p {
+        margin: 0 0 7px;
+      }
+      .report-a4-badge {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0f766e;
+        font-weight: 700;
+      }
+      @media (max-width: 980px) {
+        .report-scroll-area { grid-template-columns: 1fr; max-height: 520px; }
+      }
+      @media print {
+        body * { visibility: hidden !important; }
+        #reportScrollArea, #reportScrollArea * { visibility: visible !important; }
+        #reportScrollArea {
+          position: fixed;
+          inset: 0;
+          max-height: none !important;
+          overflow: visible !important;
+          display: block !important;
+          background: #ffffff !important;
+        }
+        .report-a4-sheet {
+          box-shadow: none !important;
+          border: none !important;
+          page-break-after: always;
+          font-size: 11.5pt !important;
+          line-height: 1.55 !important;
+          padding: 18mm !important;
+        }
+      }
+
+      /* --- Slide 22: Share card --- */
       .share-card {
         border-radius: 18px;
         border: 1px solid rgba(25, 227, 203, 0.45);
@@ -2220,7 +2336,7 @@
         <!-- SLIDE 1: VERRITY-STYLE VRSTVENÝ 3D HERO -->
         <section class="slide is-active" data-slide="1">
           <div class="slide-head">
-            <span class="slide-meta"><strong>01 / 21</strong> · Rozehřátí</span>
+            <span class="slide-meta"><strong>01 / 22</strong> · Rozehřátí</span>
             <span class="pill pill--court">🏀 Trenér × Product Owner</span>
           </div>
 
@@ -2315,7 +2431,7 @@
         <!-- SLIDE 2: DVA SVĚTY JEDNOHO ČLOVĚKA -->
         <section class="slide" data-slide="2">
           <div class="slide-head">
-            <span class="slide-meta"><strong>02 / 21</strong> · Dva světy</span>
+            <span class="slide-meta"><strong>02 / 22</strong> · Dva světy</span>
             <span class="pill pill--signal">Stejný princip</span>
           </div>
 
@@ -2369,7 +2485,7 @@
         <!-- SLIDE 3: 3D BASKETBALOVÁ TAKTICKÁ TABULE -->
         <section class="slide" data-slide="3">
           <div class="slide-head">
-            <span class="slide-meta"><strong>03 / 21</strong> · Hlavní myšlenka</span>
+            <span class="slide-meta"><strong>03 / 22</strong> · Hlavní myšlenka</span>
             <span class="pill pill--court">Interaktivní 3D hřiště</span>
           </div>
 
@@ -2435,7 +2551,7 @@
         <!-- SLIDE 4: PRÁCE PO VS. STAROSTI TRENÉRA -->
         <section class="slide" data-slide="4">
           <div class="slide-head">
-            <span class="slide-meta"><strong>04 / 21</strong> · Práce PO vs. Trenér</span>
+            <span class="slide-meta"><strong>04 / 22</strong> · Práce PO vs. Trenér</span>
             <span class="pill pill--court">💼 PO vs. 🏀 Trenér</span>
           </div>
 
@@ -2533,7 +2649,7 @@
         <!-- SLIDE 5: AVAPLACE — APP STORE PRO FIRMY -->
         <section class="slide" data-slide="5">
           <div class="slide-head">
-            <span class="slide-meta"><strong>05 / 21</strong> · Reálný projekt</span>
+            <span class="slide-meta"><strong>05 / 22</strong> · Reálný projekt</span>
             <span class="pill pill--court">🏪 App Store pro firmy</span>
           </div>
 
@@ -2603,7 +2719,7 @@
         <!-- SLIDE 6: JAK PRACNÝ BYL VÝVOJ BEZ AI -->
         <section class="slide" data-slide="6">
           <div class="slide-head">
-            <span class="slide-meta"><strong>06 / 21</strong> · Práce před příchodem AI</span>
+            <span class="slide-meta"><strong>06 / 22</strong> · Práce před příchodem AI</span>
             <span class="pill">⏳ Od nápadu k výsledku</span>
           </div>
 
@@ -2672,7 +2788,7 @@
         <!-- SLIDE 7: POROVNÁNÍ — TÝM BEZ AI VS. TÝM S AI -->
         <section class="slide" data-slide="7">
           <div class="slide-head">
-            <span class="slide-meta"><strong>07 / 21</strong> · Srovnání práce týmu</span>
+            <span class="slide-meta"><strong>07 / 22</strong> · Srovnání práce týmu</span>
             <span class="pill pill--court">⏳ Dřív vs. ⚡ S AI</span>
           </div>
 
@@ -2752,7 +2868,7 @@
         <!-- SLIDE 8: 3 GENERACE AI -->
         <section class="slide" data-slide="8">
           <div class="slide-head">
-            <span class="slide-meta"><strong>08 / 21</strong> · Nový spoluhráč</span>
+            <span class="slide-meta"><strong>08 / 22</strong> · Nový spoluhráč</span>
             <span class="pill pill--signal">Evoluce AI</span>
           </div>
 
@@ -2796,7 +2912,7 @@
         <!-- SLIDE 9: JAK AI FUNGUJE (CHAT / IDE / CLI, ONLINE / OFFLINE, MODELY, AUTOMATIZACE, AGENT) -->
         <section class="slide" data-slide="9">
           <div class="slide-head">
-            <span class="slide-meta"><strong>09 / 21</strong> · Jak AI funguje v praxi</span>
+            <span class="slide-meta"><strong>09 / 22</strong> · Jak AI funguje v praxi</span>
             <span class="pill pill--signal">🎛️ Interaktivní atlas AI</span>
           </div>
 
@@ -3045,7 +3161,7 @@
         <!-- SLIDE 10: 3D FLIP KARTY — POZNEJ FAUL AI -->
         <section class="slide" data-slide="10">
           <div class="slide-head">
-            <span class="slide-meta"><strong>10 / 21</strong> · Kritické myšlení</span>
+            <span class="slide-meta"><strong>10 / 22</strong> · Kritické myšlení</span>
             <span class="pill pill--court">3D Otočný kvíz</span>
           </div>
 
@@ -3122,7 +3238,7 @@
         <!-- SLIDE 11: NOVÉ PŘEMÝŠLENÍ -->
         <section class="slide" data-slide="11">
           <div class="slide-head">
-            <span class="slide-meta"><strong>11 / 21</strong> · Změna hry</span>
+            <span class="slide-meta"><strong>11 / 22</strong> · Změna hry</span>
             <span class="pill pill--signal">Mindset</span>
           </div>
 
@@ -3162,7 +3278,7 @@
         <!-- SLIDE 12: KAŽDÝ MŮŽE TVOŘIT (VERRITY-STYLE INTEGRATIONS GRID) -->
         <section class="slide" data-slide="12">
           <div class="slide-head">
-            <span class="slide-meta"><strong>12 / 21</strong> · Tvořit může každý</span>
+            <span class="slide-meta"><strong>12 / 22</strong> · Tvořit může každý</span>
             <span class="pill pill--court">Hry · Apky · Weby · Grafika</span>
           </div>
 
@@ -3220,7 +3336,7 @@
         <!-- SLIDE 13: VERRITY INTERAKTIVNÍ KLIKACÍ VĚTA + PROMPT -->
         <section class="slide" data-slide="13">
           <div class="slide-head">
-            <span class="slide-meta"><strong>13 / 21</strong> · Taktika trenéra</span>
+            <span class="slide-meta"><strong>13 / 22</strong> · Taktika trenéra</span>
             <span class="pill pill--signal">Klikací zadání</span>
           </div>
 
@@ -3267,7 +3383,7 @@
         <!-- SLIDE 14: ŽIVÁ DÍLNA + HRATELNÁ MINI-HRA -->
         <section class="slide" data-slide="14">
           <div class="slide-head">
-            <span class="slide-meta"><strong>14 / 21</strong> · Živá dílna &amp; Hra</span>
+            <span class="slide-meta"><strong>14 / 22</strong> · Živá dílna &amp; Hra</span>
             <span class="pill pill--court">Tvoříme za 3 minuty</span>
           </div>
 
@@ -3325,7 +3441,7 @@
         <!-- SLIDE 15: 3 PRAVIDLA TRENÉRA -->
         <section class="slide" data-slide="15">
           <div class="slide-head">
-            <span class="slide-meta"><strong>15 / 21</strong> · 3 pravidla domů</span>
+            <span class="slide-meta"><strong>15 / 22</strong> · 3 pravidla domů</span>
             <span class="pill pill--signal">Na zapamatování</span>
           </div>
 
@@ -3366,7 +3482,7 @@
         <!-- SLIDE 16: CO POTŘEBUJETE NA START (VŠE ZDARMA) -->
         <section class="slide" data-slide="16">
           <div class="slide-head">
-            <span class="slide-meta"><strong>16 / 21</strong> · Co potřebujete na start</span>
+            <span class="slide-meta"><strong>16 / 22</strong> · Co potřebujete na start</span>
             <span class="pill pill--signal">💸 Vše za 0 Kč</span>
           </div>
 
@@ -3441,7 +3557,7 @@
         <!-- SLIDE 17: GENEROVÁNÍ GRAFIKY PŘES BANANA 3 -->
         <section class="slide" data-slide="17">
           <div class="slide-head">
-            <span class="slide-meta"><strong>17 / 21</strong> · Grafika s AI</span>
+            <span class="slide-meta"><strong>17 / 22</strong> · Grafika s AI</span>
             <span class="pill pill--court">🍌 Banana 3</span>
           </div>
 
@@ -3490,7 +3606,7 @@
         <!-- SLIDE 18: UKÁZKA AI VIDEA (REKONSTRUKCE ŠKOLY) -->
         <section class="slide" data-slide="18">
           <div class="slide-head">
-            <span class="slide-meta"><strong>18 / 21</strong> · Video s AI</span>
+            <span class="slide-meta"><strong>18 / 22</strong> · Video s AI</span>
             <span class="pill pill--signal">🎬 3 snímky → AI video</span>
           </div>
 
@@ -3560,7 +3676,7 @@
         <!-- SLIDE 19: FINÁLE & ODKAZ NA DOMA -->
         <section class="slide" data-slide="19">
           <div class="slide-head">
-            <span class="slide-meta"><strong>19 / 21</strong> · Dotazy &amp; start</span>
+            <span class="slide-meta"><strong>19 / 22</strong> · Dotazy &amp; start</span>
             <span class="pill pill--court">Q&amp;A</span>
           </div>
 
@@ -3609,7 +3725,7 @@
         <!-- SLIDE 20: BONUS HRA — ŠACHY AI VS. AI + ŽIVÉ SÁZENÍ -->
         <section class="slide" data-slide="20">
           <div class="slide-head">
-            <span class="slide-meta"><strong>20 / 21</strong> · Bonusová AI Aréna</span>
+            <span class="slide-meta"><strong>20 / 22</strong> · Bonusová AI Aréna</span>
             <span class="pill pill--court">♟️ AI vs. AI Šachy &amp; Sázení</span>
           </div>
 
@@ -3713,7 +3829,7 @@
         <!-- SLIDE 21: BONUS HRA — ŘIDIČOVA VÝZVA Z POHLEDU ŘIDIČE -->
         <section class="slide" data-slide="21">
           <div class="slide-head">
-            <span class="slide-meta"><strong>21 / 21</strong> · Bonusová mini-hra</span>
+            <span class="slide-meta"><strong>21 / 22</strong> · Bonusová mini-hra</span>
             <span class="pill pill--signal">🏎️ Pohled řidiče · 1 km = 10 b</span>
           </div>
 
@@ -3775,6 +3891,95 @@
           <p class="speaker-note">Poznámka: Pozvi žáky k počítači — během jízdy šipky ← / → řídí auto místo přepínání slidů! (Další slide tlačítkem Další nebo PageDown.)</p>
         </section>
 
+        <!-- SLIDE 22: TAJNÝ REFERÁT NA 2 STRANY A4 (ODEMČENÍ ODPOVĚDÍ) -->
+        <section class="slide" data-slide="22">
+          <div class="slide-head">
+            <span class="slide-meta"><strong>22 / 22</strong> · Referát z přednášky</span>
+            <span class="pill pill--court">📄 2 strany A4 (odemknutí heslem)</span>
+          </div>
+
+          <div class="slide-body" style="gap: 12px;">
+            <h2 class="display-title stagger" style="--d: 0; font-size: clamp(1.65rem, 3.1vw, 2.55rem);">
+              Hotový <em>referát na 2 strany A4</em> za odměnu
+            </h2>
+
+            <!-- Zamčený stav -->
+            <div class="report-lock-card stagger" id="reportLockBox" style="--d: 1">
+              <span class="kicker">🔐 Kontrolní otázka pro odemčení</span>
+              <h3 style="margin: 0; font-size: 1.35rem;">Jak se jmenuje nástroj od Googlu na vytvoření programů?</h3>
+              <p style="margin: 0; color: var(--ink-soft); font-size: 0.92rem;">
+                Napiš správný název níže (nezáleží na tom, jestli napíšeš malá nebo velká písmena) a odemkne se ti celý referát ze dnešní přednášky připravený na 2 strany A4.
+              </p>
+              <form class="report-form" id="reportUnlockForm">
+                <input
+                  class="report-input"
+                  id="reportAnswerInput"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Napiš odpověď…"
+                  aria-label="Odpověď na kontrolní otázku"
+                />
+                <button class="cta-btn cta-btn--signal" type="submit">🔓 Odemknout referát</button>
+              </form>
+              <p class="report-error" id="reportError" hidden>To ještě není ono — vzpomeň si na slide „Co potřebujete: 3 nástroje zdarma“!</p>
+            </div>
+
+            <!-- Odemčený stav (2 strany A4) -->
+            <div class="report-unlocked" id="reportUnlockedBox" hidden>
+              <div class="report-toolbar">
+                <span class="kicker" style="color: var(--ok);">✅ Odemčeno · Připraveno k přečtení, zkopírování nebo tisku na 2× A4</span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button class="cta-btn cta-btn--signal" id="btnCopyReport" type="button" style="padding: 7px 14px;">📋 Zkopírovat text referátu</button>
+                  <button class="cta-btn cta-btn--court" id="btnPrintReport" type="button" style="padding: 7px 14px;">🖨️ Vytisknout / Uložit PDF (2× A4)</button>
+                  <button class="cta-btn cta-btn--ghost" id="btnLockReport" type="button" style="padding: 7px 12px;">🔒 Zamknout</button>
+                </div>
+              </div>
+
+              <div class="report-scroll-area" id="reportScrollArea">
+                <article class="report-a4-sheet">
+                  <span class="report-a4-badge">Strana 1 / 2 · Formát A4</span>
+                  <h3>Umělá inteligence, role Product Ownera a moderní tvorba aplikací</h3>
+                  <h4>1. Úvod: Kdo je Product Owner a proč je jako trenér</h4>
+                  <p>
+                    Svět informačních technologií může na první pohled působit složitě a plně jen řádků cizího kódu. Ve skutečnosti se ale velmi podobá týmovému sportu, například basketbalu. Na hřišti nastupuje pět hráčů s různými úkoly: v IT týmu jsou to typicky dva programátoři, frontend vývojář starající se o vzhled a ovládání, tester hledající chyby a UX specialista, který hlídá, aby se aplikace lidem dobře používala. Na lavičce pak stojí Product Owner, jehož role je téměř totožná s prací basketbalového trenéra.
+                  </p>
+                  <p>
+                    Trenér nechodí na palubovku házet všechny koše sám. Jeho úkolem je připravit tým na zápas po stránce dovedností, kondice i signálů, sestavit vhodnou sestavu, vymyslet taktiku během hry a tým správně motivovat. Úplně stejně funguje Product Owner ve firmě: sbírá informace od zákazníků, kolegů i z analytických dat o chování uživatelů, sleduje legislativní změny, určuje priority podle přínosu a ceny úprav, připravuje jasné zadání (kdo, co, kdy a proč) a hotové novinky prezentuje dál pomocí dokumentace a školení.
+                  </p>
+                  <h4>2. Hotová řešení a proměna rychlosti vývoje</h4>
+                  <p>
+                    Dobří tvůrci dnes nemusí všechno programovat od úplného základu. Podobně jako si na mobilu stáhneme aplikaci z obchodu App Store nebo Google Play, mohou firmy využívat cloudové katalogy podnikových řešení – například platformu AVAplace. Ta na jednom místě sdružuje ověřené nástroje napojené na firemní systémy, od vizuální AI automatizace Aiviro přes správu účtenek Fidoo a propojení s bankou až po týmovou komunikaci.
+                  </p>
+                  <p>
+                    Dříve znamenala tvorba jediné nové funkce týdny až měsíce poctivé ruční práce v šesti krocích: od analýzy dat přes psaní desítek stran zadání, ruční návrh obrazovek v UX a grafice, psaní tisíců řádků kódu až po zdlouhavé testování a sepisování dokumentace. Lidé v týmu odváděli špičkovou práci, ale obrovské množství času pohltila opakující se rutina. S příchodem umělé inteligence tým stále drží kormidlo i zodpovědnost, jen má po boku extrémně rychlého spoluhráče, který rutinní kroky zkracuje z týdnů na dny či hodiny.
+                  </p>
+                </article>
+
+                <article class="report-a4-sheet">
+                  <span class="report-a4-badge">Strana 2 / 2 · Formát A4</span>
+                  <h3>Nástroje AI, kritické myšlení a jak začít tvořit</h3>
+                  <h4>3. Nástroje, modely, automatizace a AI agenti</h4>
+                  <p>
+                    Umělou inteligenci dnes nepoužíváme jen jako jednoduché okno chatu pro rychlé otázky. Pro stavění aplikací a her slouží vývojářská studia (IDE, například Antigravity, Cursor nebo VS Code), kde AI vidí celý projekt a upravuje soubory přímo vedle nás, a také příkazový řádek (CLI) pro rychlé spouštění testů a skriptů. Zároveň rozlišujeme online modely běžící na obřích serverech v cloudu (ChatGPT, Gemini, Claude, Veo, Suno) a offline modely, které si lze stáhnout do vlastního počítače bez nutnosti internetu a se stoprocentním soukromím.
+                  </p>
+                  <p>
+                    Moderní modely dokážou tvořit nejen text a programy, ale také detailní obrázky a ilustrace, videa ze statických snímků nebo hudbu a syntetický hlas. Vyšší úroveň pak představují pravidelné AI automatizace běžící každé ráno podle jasného scénáře a autonomní AI agenti (jako cloudový ChatGPT Dots nebo otevřený Hermes Agent). Agent už nejede jen po jedné pevné koleji, ale má vlastní paměť, nástroje a dokáže si sám rozdělit cíl na kroky a vyřešit i nečekané situace.
+                  </p>
+                  <h4>4. Pravidla bezpečné hry a vlastní start</h4>
+                  <p>
+                    Přestože jsou dnešní systémy velmi schopné, umělá inteligence není neomylná – občas si dokáže sebevědomě vymyslet neexistující fakt. Proto platí tři základní pravidla trenéra: nebýt jen pasivní divák, nebát se první neúspěšné verze a hlavně si vždy zachovat roli trenéra, který myslí, ověřuje fakta a nikdy AI neposílá osobní údaje ani hesla.
+                  </p>
+                  <p>
+                    Nejdůležitější změnou dnešní doby je, že tvořit může opravdu každý – vlastní hru, školní pomůcku, web nebo grafiku. Stačí mít dobrý nápad, umět ho srozumitelně popsat jako trenér a využít bezplatné nástroje, na kterých běží i moderní webové projekty: Google Antigravity ve verzi zdarma pro návrh a tvorbu kódu, GitHub pro bezpečné ukládání verzí a Vercel pro zveřejnění hotové stránky na internetu.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <p class="speaker-note">Poznámka: Heslo je „Antigravity“ (nezáleží na velikosti písmen). Po odemčení si děti mohou celý referát na 2× A4 zkopírovat nebo rovnou uložit jako PDF!</p>
+        </section>
+
       </div>
     </main>
 
@@ -3803,6 +4008,7 @@
         <option value="18">19 · Tak co vytvoříš jako první?</option>
         <option value="19">20 · AI Šachy: Zápas &amp; živé sázení</option>
         <option value="20">21 · Řidičova výzva: vyhýbání překážkám</option>
+        <option value="21">22 · Referát na 2× A4 (heslem)</option>
       </select>
       <button class="nav-btn nav-btn--primary" id="btnNext" type="button">Další →</button>
     </nav>
@@ -5664,6 +5870,70 @@
           });
 
           drawScene();
+        })();
+
+        /* --- 16. Slide 22: Referát na 2 strany A4 (heslo Antigravity) --- */
+        (function initReportSlide() {
+          const form = document.getElementById('reportUnlockForm');
+          const input = document.getElementById('reportAnswerInput');
+          const errEl = document.getElementById('reportError');
+          const lockBox = document.getElementById('reportLockBox');
+          const unlockedBox = document.getElementById('reportUnlockedBox');
+          const btnCopy = document.getElementById('btnCopyReport');
+          const btnPrint = document.getElementById('btnPrintReport');
+          const btnLock = document.getElementById('btnLockReport');
+          const scrollArea = document.getElementById('reportScrollArea');
+
+          if (!form || !input || !lockBox || !unlockedBox) return;
+
+          function setUnlocked(open, celebrate = false) {
+            if (open) {
+              lockBox.hidden = true;
+              unlockedBox.hidden = false;
+              if (errEl) errEl.hidden = true;
+              if (celebrate) launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 50);
+            } else {
+              unlockedBox.hidden = true;
+              lockBox.hidden = false;
+              input.value = '';
+            }
+          }
+
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = (input.value || '').trim().toLowerCase();
+            if (val === 'antigravity') {
+              setUnlocked(true, true);
+            } else {
+              if (errEl) errEl.hidden = false;
+              input.focus();
+              input.select?.();
+            }
+          });
+
+          if (btnLock) {
+            btnLock.addEventListener('click', () => setUnlocked(false, false));
+          }
+
+          if (btnPrint) {
+            btnPrint.addEventListener('click', () => window.print());
+          }
+
+          if (btnCopy && scrollArea) {
+            btnCopy.addEventListener('click', () => {
+              const sheets = Array.from(scrollArea.querySelectorAll('.report-a4-sheet'));
+              const plainText = sheets.map((sheet) => {
+                const nodes = Array.from(sheet.querySelectorAll('h3, h4, p'));
+                return nodes.map((n) => n.textContent.trim()).join('\n\n');
+              }).join('\n\n---\n\n');
+              navigator.clipboard?.writeText(plainText).then(() => {
+                btnCopy.textContent = '✓ Referát zkopírován!';
+                setTimeout(() => { btnCopy.textContent = '📋 Zkopírovat text referátu'; }, 2200);
+              }).catch(() => {
+                btnCopy.textContent = 'Označ text a stiskni Ctrl+C';
+              });
+            });
+          }
         })();
       })();
     </script>
